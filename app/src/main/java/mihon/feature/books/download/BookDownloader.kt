@@ -2,7 +2,6 @@ package mihon.feature.books.download
 
 import android.content.Context
 import androidx.core.net.toUri
-import com.hippo.unifile.UniFile
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -19,13 +18,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import logcat.LogPriority
-import mihon.core.archive.epubReader
 import mihon.core.metro.AppCoroutineScope
 import mihon.domain.book.interactor.DownloadBookFile
 import mihon.domain.book.interactor.SetDownloadedBook
@@ -39,6 +35,7 @@ import mihon.domain.manga.interactor.ImportEpub
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.source.local.EpubConflict
+import tachiyomi.source.local.EpubProblem
 import java.io.File
 import java.util.UUID
 
@@ -61,6 +58,7 @@ sealed interface BookDownload {
 sealed interface BookDownloadError {
     data class Catalog(val error: BookCatalogError) : BookDownloadError
     data object NotABook : BookDownloadError
+    data object Protected : BookDownloadError
     data object NoFolder : BookDownloadError
     data object Import : BookDownloadError
 }
@@ -85,9 +83,6 @@ class BookDownloader(
     private val jobs = HashMap<String, Job>()
     private val conflictingFiles = HashMap<String, File>()
     private val permits = Semaphore(MAX_PARALLEL_DOWNLOADS)
-
-    // Imports pick a free folder name, so two at once could pick the same one
-    private val importing = Mutex()
 
     private val directory by lazy {
         File(context.cacheDir, "book_downloads").apply {
@@ -124,11 +119,7 @@ class BookDownloader(
                         }
                     }
                 }
-                if (!isEpub(target)) {
-                    fail(key, BookDownloadError.NotABook)
-                } else {
-                    isKept = import(key, target, EpubConflict.Ask)
-                }
+                isKept = import(key, target, EpubConflict.Ask)
             } finally {
                 if (!isKept) delete(target)
             }
@@ -180,10 +171,8 @@ class BookDownloader(
     private suspend fun import(key: String, file: File, onConflict: EpubConflict): Boolean {
         currentCoroutineContext().ensureActive()
         setState(key, BookDownload.Importing)
-        // Half an import would leave a broken entry behind, so it isn't cancelled
-        val result = withContext(NonCancellable) {
-            importing.withLock { importEpub(file.toUri(), onConflict) }
-        }
+        // Waiting its turn can't be cancelled either, so the entry is noted once the book is in
+        val result = withContext(NonCancellable) { importEpub(file.toUri(), onConflict) }
         return when (result) {
             is ImportEpub.Result.Imported -> {
                 setDownloadedBook.await(key, result.manga.id)
@@ -194,6 +183,15 @@ class BookDownloader(
                 conflictingFiles[key] = file
                 downloads.update { it + (key to BookDownload.Conflict(result.title)) }
                 true
+            }
+            is ImportEpub.Result.Rejected -> {
+                val error = if (result.problem == EpubProblem.Protected) {
+                    BookDownloadError.Protected
+                } else {
+                    BookDownloadError.NotABook
+                }
+                fail(key, error)
+                false
             }
             ImportEpub.Result.NoFolder -> {
                 fail(key, BookDownloadError.NoFolder)
@@ -214,18 +212,6 @@ class BookDownloader(
     private fun setState(key: String, state: BookDownload, job: Job?) {
         synchronized(lock) {
             if (job?.isActive == true && jobs[key] === job) downloads.update { it + (key to state) }
-        }
-    }
-
-    private suspend fun isEpub(file: File): Boolean = withContext(Dispatchers.IO) {
-        try {
-            UniFile.fromFile(file)!!.epubReader(context).use { epub ->
-                epub.packageDocument.select("*|item").isNotEmpty()
-            }
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            logcat(LogPriority.WARN, e)
-            false
         }
     }
 

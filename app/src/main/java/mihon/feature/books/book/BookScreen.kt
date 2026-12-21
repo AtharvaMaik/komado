@@ -311,6 +311,7 @@ private fun BookAction(
                 val message = when (val error = download.error) {
                     is BookDownloadError.Catalog -> error.error.messageRes
                     BookDownloadError.NotABook -> MR.strings.book_error_not_epub
+                    BookDownloadError.Protected -> MR.strings.epub_error_protected
                     BookDownloadError.NoFolder -> MR.strings.epub_import_pick_folder
                     BookDownloadError.Import -> MR.strings.book_error_import
                 }

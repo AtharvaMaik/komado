@@ -27,6 +27,7 @@ import kotlinx.datetime.atStartOfDayIn
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
 import logcat.LogPriority
+import mihon.core.archive.EpubReader
 import mihon.core.archive.archiveReader
 import mihon.core.archive.epubReader
 import nl.adaptivity.xmlutil.core.AndroidXmlReader
@@ -50,6 +51,7 @@ import tachiyomi.source.local.io.Archive
 import tachiyomi.source.local.io.Format
 import tachiyomi.source.local.io.LocalSourceFileSystem
 import tachiyomi.source.local.metadata.fillMetadata
+import java.io.DataInputStream
 import java.io.InputStream
 import java.nio.charset.StandardCharsets
 import java.util.concurrent.ConcurrentHashMap
@@ -356,7 +358,7 @@ class LocalSource(
 
     /**
      * Copies the epub at [uri] into the local source folder as `<title>/<title>.epub`, with its details and cover.
-     * A book already there under that title is only touched as [onConflict] says.
+     * A book already there is not copied again, and another one under its title is only touched as [onConflict] says.
      */
     suspend fun importEpub(
         uri: Uri,
@@ -364,14 +366,24 @@ class LocalSource(
     ): EpubImport = withContext(Dispatchers.IO) {
         val baseDirectory = fileSystem.getBaseDirectory() ?: return@withContext EpubImport.NoFolder
         val pickedFile = UniFile.fromUri(context, uri) ?: error("Failed to open $uri")
+        findProblem(pickedFile)?.let { return@withContext EpubImport.Rejected(it) }
         pickedFile.epubReader(context).use { epub ->
-            val bookTitle = epub.packageDocument.getElementsByTag("dc:title").first()?.text()
-                ?.takeIf { it.isNotBlank() }
-                ?: pickedFile.nameWithoutExtension.orEmpty()
-            val titleName = buildBookName(bookTitle)
+            val book = readBookIdentity(
+                packageDocument = epub.packageDocument,
+                fileName = pickedFile.nameWithoutExtension.orEmpty(),
+                size = pickedFile.length(),
+            )
+            if (onConflict != EpubConflict.Replace) {
+                findSameBook(baseDirectory, book)?.let { (name, fileName) ->
+                    val manga = epub.toSManga(name)
+                    return@withContext EpubImport.Imported(manga, "$name/$fileName", alreadyThere = true)
+                }
+            }
+
+            val titleName = buildBookName(book.title)
             val titleDirectory = baseDirectory.findFile(titleName)
             val isImported = titleDirectory?.findFile("$titleName$EPUB_EXTENSION") != null
-            if (isImported && onConflict == EpubConflict.Ask) return@withContext EpubImport.Exists(bookTitle)
+            if (isImported && onConflict == EpubConflict.Ask) return@withContext EpubImport.Exists(book.title)
 
             // A folder of other books under the same title isn't added to
             val needsOwnName = if (isImported) {
@@ -381,20 +393,119 @@ class LocalSource(
             }
             val name = if (needsOwnName) {
                 generateSequence(2) { it + 1 }
-                    .map { buildBookName(bookTitle, suffix = " ($it)") }
+                    .map { buildBookName(book.title, suffix = " ($it)") }
                     .first { baseDirectory.findFile(it) == null }
             } else {
                 titleName
             }
             copyBook(pickedFile, baseDirectory, name)
 
-            val manga = SManga.create().apply {
-                url = name
-                title = name
-                epub.fillMetadata(this, SChapter.create())
-                epub.getCoverImage()?.let { coverManager.update(this, epub.getInputStream(it)!!) }
+            val manga = epub.toSManga(name)
+            // The book is in place by now, and one without a cover is better than a failed import
+            try {
+                epub.getCoverImage()?.let { coverManager.update(manga, epub.getInputStream(it)!!) }
+            } catch (e: Exception) {
+                logcat(LogPriority.ERROR, e) { "Error saving cover of $name" }
             }
-            EpubImport.Imported(manga)
+            book.identifier?.let { rememberIdentifier(baseDirectory, it, name) }
+            EpubImport.Imported(manga, "$name/$name$EPUB_EXTENSION", alreadyThere = false)
+        }
+    }
+
+    private fun EpubReader.toSManga(name: String): SManga {
+        return SManga.create().also {
+            it.url = name
+            it.title = name
+            fillMetadata(it, SChapter.create())
+        }
+    }
+
+    private fun findProblem(file: UniFile): EpubProblem? {
+        val isZip = file.openInputStream().use { it.read() == 'P'.code && it.read() == 'K'.code }
+        if (!isZip) return EpubProblem.NotEpub
+        if (!hasZipEnd(readTail(file))) return EpubProblem.Damaged
+        return try {
+            file.archiveReader(context).use { reader ->
+                val entries = reader.useEntries { entries -> entries.map { it.name }.toSet() }
+                findEpubProblem(entries) { reader.getInputStream(it) }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logcat(LogPriority.WARN, e)
+            EpubProblem.Damaged
+        }
+    }
+
+    private fun readTail(file: UniFile): ByteArray {
+        // The end record is followed by a comment of at most 65535 bytes
+        val tail = ByteArray(minOf(file.length(), 65_557L).toInt())
+        DataInputStream(file.openInputStream()).use { input ->
+            var toSkip = file.length() - tail.size
+            while (toSkip > 0) {
+                val skipped = input.skip(toSkip)
+                if (skipped <= 0) break
+                toSkip -= skipped
+            }
+            input.readFully(tail)
+        }
+        return tail
+    }
+
+    /**
+     * The folder and file name of [book] if the library folder already has it. Only folders named after its title, and
+     * the one its identifier was last imported to, are opened, rather than every book.
+     */
+    private fun findSameBook(baseDirectory: UniFile, book: BookIdentity): Pair<String, String>? {
+        val rememberedName = book.identifier?.let { readIdentifiers(baseDirectory)[it] }
+        val candidates = baseDirectory.listFiles().orEmpty().filter {
+            val name = it.name.orEmpty()
+            val suffix = COPY_SUFFIX.find(name)?.value.orEmpty()
+            (name == rememberedName || name.equals(buildBookName(book.title, suffix), ignoreCase = true)) &&
+                it.isDirectory
+        }
+        for (directory in candidates) {
+            val files = directory.listFiles().orEmpty().filter { it.extension.equals("epub", true) }
+            for (file in files) {
+                val existing = try {
+                    file.epubReader(context).use {
+                        readBookIdentity(it.packageDocument, file.nameWithoutExtension.orEmpty(), file.length())
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logcat(LogPriority.WARN, e) { "Failed to read ${file.name}" }
+                    continue
+                }
+                if (isSameBook(book, existing)) return directory.name.orEmpty() to file.name.orEmpty()
+            }
+        }
+        return null
+    }
+
+    /** Folder names by book identifier. An entry may be out of date, so the folder is always checked. */
+    private fun readIdentifiers(baseDirectory: UniFile): Map<String, String> {
+        return try {
+            baseDirectory.findFile(IDENTIFIERS_FILE)
+                ?.openInputStream()
+                ?.use { json.decodeFromStream<Map<String, String>>(it) }
+                .orEmpty()
+        } catch (e: Exception) {
+            logcat(LogPriority.WARN, e)
+            emptyMap()
+        }
+    }
+
+    private fun rememberIdentifier(baseDirectory: UniFile, identifier: String, name: String) {
+        try {
+            val identifiers = readIdentifiers(baseDirectory) + (identifier to name)
+            // Writing over a file doesn't shorten it with every storage provider
+            baseDirectory.findFile(IDENTIFIERS_FILE)?.delete()
+            baseDirectory.createFile(IDENTIFIERS_FILE)
+                ?.openOutputStream()
+                ?.use { it.write(json.encodeToString(identifiers).toByteArray()) }
+        } catch (e: Exception) {
+            logcat(LogPriority.WARN, e)
         }
     }
 
@@ -508,6 +619,11 @@ class LocalSource(
         private val LATEST_THRESHOLD = 7.days.inWholeMilliseconds
 
         private const val EPUB_EXTENSION = ".epub"
+
+        private const val IDENTIFIERS_FILE = ".epub-identifiers.json"
+
+        /** The number given to a second book of the same title. */
+        private val COPY_SUFFIX = Regex(""" \(\d+\)$""")
     }
 }
 
