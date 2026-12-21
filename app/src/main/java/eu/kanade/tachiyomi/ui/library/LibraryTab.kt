@@ -34,6 +34,7 @@ import eu.kanade.tachiyomi.ui.home.ShowBottomNavEvent
 import eu.kanade.tachiyomi.ui.home.TopLevelRoute
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import eu.kanade.tachiyomi.ui.reader.ReaderActivity
+import eu.kanade.tachiyomi.ui.reader.epub.rememberImportEpub
 import eu.kanade.tachiyomi.util.system.workManager
 import kotlinx.coroutines.launch
 import mihon.core.navigation.CategoryRoute
@@ -68,6 +69,7 @@ fun LibraryTab() {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     val snackbarHostState = remember { SnackbarHostState() }
+    val onClickImportEpub = rememberImportEpub(snackbarHostState) { navigator.push(MangaRoute(it)) }
 
     val onClickRefresh: suspend (Category?) -> Boolean = { category ->
         val started = LibraryUpdateWorker.startNow(context.workManager, category)
@@ -133,6 +135,7 @@ fun LibraryTab() {
                         }
                     }
                 },
+                onClickImportEpub = onClickImportEpub,
                 searchQuery = state.searchQuery,
                 onSearchQueryChange = viewModel::search,
                 // For scroll overlay when no tab

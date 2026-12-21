@@ -114,6 +114,7 @@ data object SettingsDataScreen : SearchableSettings {
     @Composable
     fun storageLocationPicker(
         storageDirPref: tachiyomi.core.common.preference.Preference<String>,
+        onPicked: () -> Unit = {},
     ): ManagedActivityResultLauncher<Uri?, Uri?> {
         val context = LocalContext.current
 
@@ -138,6 +139,7 @@ data object SettingsDataScreen : SearchableSettings {
 
                 UniFile.fromUri(context, uri)?.let {
                     storageDirPref.set(it.uri.toString())
+                    onPicked()
                 }
             }
         }

@@ -297,7 +297,6 @@ dependencies {
 
     // UI libraries
     implementation(libs.material)
-    implementation(libs.photoView)
     implementation(libs.directionalViewPager) {
         exclude(group = "androidx.viewpager", module = "viewpager")
     }
@@ -310,6 +309,9 @@ dependencies {
     implementation(libs.reorderable)
     implementation(libs.bundles.markdown)
     implementation(libs.materialKolor)
+
+    // EPUB books. Its navigator embeds PhotoView 2.3.0, which the reader uses too, so PhotoView isn't added again
+    implementation(libs.bundles.readium)
 
     // Logging
     implementation(libs.logcat)

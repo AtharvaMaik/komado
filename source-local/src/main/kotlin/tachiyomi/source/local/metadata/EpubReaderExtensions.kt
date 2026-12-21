@@ -11,8 +11,7 @@ import java.util.Locale
  * Fills manga and chapter metadata using this epub file's metadata.
  */
 fun EpubReader.fillMetadata(manga: SManga, chapter: SChapter) {
-    val ref = getPackageHref()
-    val doc = getPackageDocument(ref)
+    val doc = packageDocument
 
     val title = doc.getElementsByTag("dc:title").first()
     val creator = doc.getElementsByTag("dc:creator").first()
