@@ -1,0 +1,34 @@
+CREATE TABLE book_annotation(
+    id INTEGER NOT NULL PRIMARY KEY,
+    chapter_id INTEGER NOT NULL,
+    type INTEGER NOT NULL,
+    locator TEXT NOT NULL,
+    color INTEGER NOT NULL,
+    note TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    FOREIGN KEY(chapter_id) REFERENCES chapter (id)
+    ON DELETE CASCADE
+);
+
+CREATE INDEX book_annotation_chapter_id_index ON book_annotation(chapter_id);
+
+getByChapterId:
+SELECT id, chapter_id, type, locator, color, note, created_at
+FROM book_annotation
+WHERE chapter_id = :chapterId
+ORDER BY created_at;
+
+insert:
+INSERT INTO book_annotation(chapter_id, type, locator, color, note, created_at)
+VALUES (:chapterId, :type, :locator, :color, :note, :createdAt);
+
+update:
+UPDATE book_annotation
+SET type = :type,
+    color = :color,
+    note = :note
+WHERE id = :id;
+
+delete:
+DELETE FROM book_annotation
+WHERE id = :id;

@@ -1,0 +1,14 @@
+-- Bookmarks, highlights and notes made in the book reader. The locator is Readium's JSON
+CREATE TABLE book_annotation(
+    id INTEGER NOT NULL PRIMARY KEY,
+    chapter_id INTEGER NOT NULL,
+    type INTEGER NOT NULL,
+    locator TEXT NOT NULL,
+    color INTEGER NOT NULL,
+    note TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    FOREIGN KEY(chapter_id) REFERENCES chapter (id)
+    ON DELETE CASCADE
+);
+
+CREATE INDEX book_annotation_chapter_id_index ON book_annotation(chapter_id);
