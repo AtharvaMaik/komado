@@ -1,0 +1,9 @@
+{
+  "uniqueId": "font:atkinson",
+  "name": "Atkinson Hyperlegible (font)",
+  "description": "Copyright 2020 Braille Institute of America, Inc.",
+  "website": "https://github.com/google/fonts/tree/main/ofl/atkinsonhyperlegible",
+  "licenses": [
+    "OFL-1.1-atkinson"
+  ]
+}

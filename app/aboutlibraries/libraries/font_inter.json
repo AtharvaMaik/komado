@@ -1,0 +1,9 @@
+{
+  "uniqueId": "font:inter",
+  "name": "Inter (font)",
+  "description": "Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)",
+  "website": "https://github.com/google/fonts/tree/main/ofl/inter",
+  "licenses": [
+    "OFL-1.1-inter"
+  ]
+}

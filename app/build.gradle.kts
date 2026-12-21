@@ -201,6 +201,13 @@ baselineProfile {
     mergeIntoMain = true
 }
 
+// Licences of the bundled book fonts, which no dependency declares
+aboutLibraries {
+    collect {
+        configPath = file("aboutlibraries")
+    }
+}
+
 dependencies {
     baselineProfile(projects.baselineProfile)
 

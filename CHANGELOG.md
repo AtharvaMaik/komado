@@ -12,6 +12,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 ### Added
+- Rework the book reader: a single quiet progress number that opens into a card, menus in the colors of the page, an "Aa" sheet with fonts, spacing, layout and freely picked text and page colors, search in the book, bookmarks, highlights and notes, and moving to the next book of an entry
 - Add the "Calm" look, the default theme for new installs: large titles that shrink as you scroll, a floating tab bar, settings in rounded groups, segmented tabs, rounder sheets and gentler animations, with "Show tab labels" and "Start screen" options under Settings → Appearance
 - Add nested folders to the library: categories can hold sub-folders, and with "Show categories as folders" in the library's display settings the library opens as folder tiles you tap into, with a path bar to go back up and "Move to folder" for selected entries
 - Read EPUB books with text in a new book reader with a table of contents, font, spacing, theme and page or scroll settings, show the cover the book declares, and add EPUB files to the library from the library menu with "Import EPUB"
