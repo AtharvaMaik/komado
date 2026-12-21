@@ -25,8 +25,8 @@ class WebtoonItems {
      * Updates the items with the given [chapters]. It handles setting a few pages of the
      * next/previous chapter to allow seamless transitions.
      */
-    fun setChapters(chapters: ViewerChapters, forceTransition: Boolean) {
+    fun setChapters(chapters: ViewerChapters, forceTransition: Boolean, showMissingChapters: Boolean) {
         currentChapter = chapters.currChapter
-        items = viewerItems(chapters, forceTransition)
+        items = viewerItems(chapters, forceTransition, showMissingChapters)
     }
 }

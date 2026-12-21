@@ -292,7 +292,7 @@ class ReaderActivity : BaseActivity() {
                     colorBlendMode = colorOverlayBlendMode,
                 )
 
-                if (!state.menuVisible && showPageNumber) {
+                if (!state.menuVisible && showPageNumber && !general.zenless) {
                     ReaderPageIndicator(
                         currentPage = state.currentPage,
                         totalPages = state.totalPages,
@@ -762,7 +762,7 @@ class ReaderActivity : BaseActivity() {
             // The end of the last chapter shows it too
             isAutoScrolling = false
             windowInsetsController.show(WindowInsetsCompat.Type.systemBars())
-        } else if (readerPreferences.fullscreen.get()) {
+        } else if (settingsViewModel.general.value.fullscreen) {
             windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
         }
     }

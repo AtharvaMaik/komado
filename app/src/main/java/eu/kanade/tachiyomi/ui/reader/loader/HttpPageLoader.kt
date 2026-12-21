@@ -31,6 +31,7 @@ internal class HttpPageLoader(
     private val chapterCache: ChapterCache,
     private val appScope: CoroutineScope,
     private val canLoadAhead: () -> Boolean,
+    private val loadsPagesBehind: () -> Boolean,
     private val isBeingRead: () -> Boolean,
 ) : PageLoader() {
 
@@ -131,6 +132,26 @@ internal class HttpPageLoader(
             .trackAsDownloadJob(pageIndex)
     }
 
+    override suspend fun loadAllPages() {
+        // A few at a time, so the chapter being read keeps most of the connections
+        chapter.pages.orEmpty()
+            .chunked(LOAD_ALL_CHUNK_SIZE)
+            .forEach { chunk ->
+                chunk.mapNotNull { page -> launchLoadOnce(page) }.joinAll()
+            }
+    }
+
+    override suspend fun releasePage(page: ReaderPage) {
+        val imageUrl = page.imageUrl ?: return
+        // A page still downloading would put its image back once done
+        if (page.status != Page.State.Ready) return
+        if (chapterCache.isImageInCache(imageUrl)) {
+            chapterCache.removeImage(imageUrl)
+        }
+        // Every viewer loads a queued page again once it's shown, rather than failing to open the deleted file
+        page.status = Page.State.Queue
+    }
+
     override fun recycle() {
         super.recycle()
         scope.cancel()
@@ -205,7 +226,9 @@ internal class HttpPageLoader(
     ) {
         val items = this
         // When loading ahead isn't allowed, only the pages around the one being read load
-        val window = if (canLoadAhead()) items.indices else (index - 1)..(index + LIMITED_PAGES_AHEAD)
+        // Pages far enough behind are released as soon as they load, so they aren't loaded at all
+        val firstIndex = if (loadsPagesBehind()) 0 else (index - ZENLESS_PAGES_KEPT_BEHIND).coerceAtLeast(0)
+        val window = if (canLoadAhead()) firstIndex..items.lastIndex else (index - 1)..(index + LIMITED_PAGES_AHEAD)
         val chunks = buildList {
             items.getOrNull(index)?.let(::add)
             // Next before previous, as reading goes forward
@@ -316,3 +339,10 @@ internal class HttpPageLoader(
 }
 
 private const val LIMITED_PAGES_AHEAD = 4
+
+private const val LOAD_ALL_CHUNK_SIZE = 3
+
+/**
+ * How many pages the zenless reader keeps behind the one being read before releasing them.
+ */
+internal const val ZENLESS_PAGES_KEPT_BEHIND = 3

@@ -90,6 +90,8 @@ class ReaderPreferences(
         true,
     )
 
+    val zenlessReader: Preference<Boolean> = preferenceStore.getBoolean("pref_zenless_reader", false)
+
     val cropBorders: Preference<Boolean> = preferenceStore.getBoolean("crop_borders", false)
 
     val navigateToPan: Preference<Boolean> = preferenceStore.getBoolean("navigate_pan", true)

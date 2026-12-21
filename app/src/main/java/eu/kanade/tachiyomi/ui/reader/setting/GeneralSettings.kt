@@ -17,6 +17,11 @@ data class GeneralSettings(
     val volumeKeysInverted: Boolean,
     val alwaysShowChapterTransition: Boolean,
     val navigationOverlayOnStart: Boolean,
+    /**
+     * Whether the zenless reader is on, which reads full screen and goes between loaded chapters without their
+     * transition.
+     */
+    val zenless: Boolean,
 ) {
     val automaticBackground: Boolean
         get() = theme == ReaderPreferences.ReaderTheme.AUTOMATIC

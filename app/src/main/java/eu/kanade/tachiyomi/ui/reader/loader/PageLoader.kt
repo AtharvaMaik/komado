@@ -41,6 +41,17 @@ abstract class PageLoader {
     open fun onPageSelected(page: ReaderPage) {}
 
     /**
+     * Loads every page of the chapter before it's read, returning once they've all been tried.
+     */
+    open suspend fun loadAllPages() {}
+
+    /**
+     * Frees what loading [page] kept around, once it's far enough behind the reader to not be needed. A page shown
+     * again loads anew.
+     */
+    open suspend fun releasePage(page: ReaderPage) {}
+
+    /**
      * Recycles this loader. Implementations must override this method to clean up any active
      * resources.
      */

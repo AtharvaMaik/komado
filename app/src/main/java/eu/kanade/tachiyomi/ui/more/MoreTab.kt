@@ -19,6 +19,7 @@ import eu.kanade.presentation.more.settings.screen.SettingsDataScreen
 import eu.kanade.presentation.more.settings.screen.openSettings
 import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.ui.home.TopLevelRoute
+import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -41,6 +42,8 @@ fun MoreTab() {
     val downloadQueueState by viewModel.downloadQueueState.collectAsState()
     MoreScreen(
         downloadQueueStateProvider = { downloadQueueState },
+        zenlessReader = viewModel.zenlessReader,
+        onZenlessReaderChange = { viewModel.zenlessReader = it },
         downloadedOnly = viewModel.downloadedOnly,
         onDownloadedOnlyChange = { viewModel.downloadedOnly = it },
         incognitoMode = viewModel.incognitoMode,
@@ -67,7 +70,10 @@ fun MoreTab() {
 class MoreViewModel(
     private val downloadManager: DownloadManager,
     preferences: BasePreferences,
+    readerPreferences: ReaderPreferences,
 ) : ViewModel() {
+
+    var zenlessReader by readerPreferences.zenlessReader.asState(viewModelScope)
 
     var downloadedOnly by preferences.downloadedOnly.asState(viewModelScope)
     var incognitoMode by preferences.incognitoMode.asState(viewModelScope)

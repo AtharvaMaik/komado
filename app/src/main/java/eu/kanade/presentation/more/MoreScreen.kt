@@ -1,14 +1,29 @@
 package eu.kanade.presentation.more
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.more.settings.widget.SwitchPreferenceWidget
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
 import eu.kanade.tachiyomi.ui.more.DownloadQueueState
 import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.automirroredrounded.ChromeReaderMode
 import mihon.icons.materialsymbols.automirroredrounded.Help
 import mihon.icons.materialsymbols.automirroredrounded.Label
 import mihon.icons.materialsymbols.rounded.CloudOff
@@ -29,6 +44,8 @@ import tachiyomi.presentation.core.i18n.stringResource
 @Composable
 fun MoreScreen(
     downloadQueueStateProvider: () -> DownloadQueueState,
+    zenlessReader: Boolean,
+    onZenlessReaderChange: (Boolean) -> Unit,
     downloadedOnly: Boolean,
     onDownloadedOnlyChange: (Boolean) -> Unit,
     incognitoMode: Boolean,
@@ -48,6 +65,12 @@ fun MoreScreen(
             item {
                 LogoHeader(
                     iconPadding = PaddingValues(vertical = 32.dp),
+                )
+            }
+            item {
+                ZenlessReaderItem(
+                    checked = zenlessReader,
+                    onCheckedChange = onZenlessReaderChange,
                 )
             }
             item {
@@ -153,5 +176,48 @@ fun MoreScreen(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun ZenlessReaderItem(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    var showInfo by remember { mutableStateOf(false) }
+
+    TextPreferenceWidget(
+        title = stringResource(MR.strings.label_zenless_reader),
+        subtitle = stringResource(MR.strings.zenless_reader_summary),
+        icon = MaterialSymbols.AutoMirroredRounded.ChromeReaderMode,
+        widget = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { showInfo = true }) {
+                    Icon(
+                        imageVector = MaterialSymbols.Rounded.Info,
+                        contentDescription = stringResource(MR.strings.zenless_reader_info_action),
+                    )
+                }
+                Switch(
+                    checked = checked,
+                    onCheckedChange = null,
+                    modifier = Modifier.padding(start = 8.dp),
+                )
+            }
+        },
+        onPreferenceClick = { onCheckedChange(!checked) },
+    )
+
+    if (showInfo) {
+        AlertDialog(
+            onDismissRequest = { showInfo = false },
+            confirmButton = {
+                TextButton(onClick = { showInfo = false }) {
+                    Text(text = stringResource(MR.strings.action_ok))
+                }
+            },
+            title = { Text(text = stringResource(MR.strings.label_zenless_reader)) },
+            text = { Text(text = stringResource(MR.strings.zenless_reader_info)) },
+        )
     }
 }

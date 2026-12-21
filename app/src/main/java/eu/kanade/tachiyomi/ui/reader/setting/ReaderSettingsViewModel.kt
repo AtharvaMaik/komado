@@ -80,21 +80,23 @@ class ReaderSettingsViewModel(
         preferences.readWithVolumeKeysInverted,
         preferences.alwaysShowChapterTransition,
         preferences.showNavigationOverlayOnStart,
+        preferences.zenlessReader,
     ) {
         GeneralSettings(
             theme = ReaderPreferences.ReaderTheme.fromValue(readerTheme.get()),
             keepScreenOn = keepScreenOn.get(),
             grayscale = grayscale.get(),
             invertedColors = invertedColors.get(),
-            fullscreen = fullscreen.get(),
+            fullscreen = fullscreen.get() || zenlessReader.get(),
             drawUnderCutout = drawUnderCutout.get(),
             longTapEnabled = readWithLongTap.get(),
             usePageTransitions = pageTransitions.get(),
             doubleTapAnimDuration = doubleTapAnimSpeed.get(),
             volumeKeysEnabled = readWithVolumeKeys.get(),
             volumeKeysInverted = readWithVolumeKeysInverted.get(),
-            alwaysShowChapterTransition = alwaysShowChapterTransition.get(),
+            alwaysShowChapterTransition = alwaysShowChapterTransition.get() && !zenlessReader.get(),
             navigationOverlayOnStart = showNavigationOverlayOnStart.get(),
+            zenless = zenlessReader.get(),
         )
     }
 

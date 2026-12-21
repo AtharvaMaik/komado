@@ -8,18 +8,22 @@ import eu.kanade.tachiyomi.ui.reader.model.ViewerChapters
 /**
  * The items of a viewer for [chapters], top to bottom: the previous chapter's pages, its transition, [currentPages],
  * then the next transition and chapter's pages, so moving between chapters is seamless. A transition is left out
- * when its chapter is loaded and adjacent, unless [forceTransition].
+ * when its chapter is loaded and adjacent, unless [forceTransition], or chapters are missing between them and
+ * [showMissingChapters].
  */
 fun viewerItems(
     chapters: ViewerChapters,
     forceTransition: Boolean,
+    showMissingChapters: Boolean,
     currentPages: List<ReaderPage>? = chapters.currChapter.pages,
 ): MutableList<Any> {
     val items = mutableListOf<Any>()
 
     // Forces chapter transition if there is missing chapters
-    val prevHasMissingChapters = calculateChapterGap(chapters.currChapter, chapters.prevChapter) > 0
-    val nextHasMissingChapters = calculateChapterGap(chapters.nextChapter, chapters.currChapter) > 0
+    val prevHasMissingChapters = showMissingChapters &&
+        calculateChapterGap(chapters.currChapter, chapters.prevChapter) > 0
+    val nextHasMissingChapters = showMissingChapters &&
+        calculateChapterGap(chapters.nextChapter, chapters.currChapter) > 0
 
     // Add previous chapter pages and transition
     chapters.prevChapter?.pages?.let(items::addAll)

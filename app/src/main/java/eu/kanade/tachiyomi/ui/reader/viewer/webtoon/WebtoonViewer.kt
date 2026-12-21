@@ -227,7 +227,7 @@ class WebtoonViewer(val activity: ReaderActivity, val isContinuous: Boolean = tr
      */
     override fun setChapters(chapters: ViewerChapters) {
         val forceTransition = general.alwaysShowChapterTransition || tracker.currentPage is ChapterTransition
-        adapter.setChapters(chapters, forceTransition)
+        adapter.setChapters(chapters, forceTransition, showMissingChapters = !general.zenless)
 
         if (recycler.isGone) {
             logcat { "Recycler first layout" }

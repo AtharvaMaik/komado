@@ -38,6 +38,7 @@ import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.ui.reader.loader.ChapterLoader
 import eu.kanade.tachiyomi.ui.reader.loader.DownloadPageLoader
 import eu.kanade.tachiyomi.ui.reader.loader.HttpPageLoader
+import eu.kanade.tachiyomi.ui.reader.loader.ZENLESS_PAGES_KEPT_BEHIND
 import eu.kanade.tachiyomi.ui.reader.model.InsertPage
 import eu.kanade.tachiyomi.ui.reader.model.ReaderChapter
 import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
@@ -208,6 +209,11 @@ class ReaderViewModel(
 
     private var chapterToDownload: Download? = null
 
+    /**
+     * Chapters the zenless reader showed in this session, the only downloads it deletes.
+     */
+    private val zenlessShownChapters = mutableSetOf<ReaderChapter>()
+
     private var unfilteredChapterList: List<Chapter>? = null
 
     private suspend fun getUnfilteredChapterList(): List<Chapter> {
@@ -339,6 +345,35 @@ class ReaderViewModel(
      */
     fun onActivityFinish() {
         deletePendingChapters()
+        if (isZenless()) {
+            releaseLoadedPages()
+            // The view model is cleared right after, which would cancel its own scope
+            deleteReadDownloads(kept = emptyList(), scope = appScope)
+        }
+    }
+
+    /**
+     * Deletes the pages the zenless reader loaded around the chapter being read, as it keeps nothing once the reader
+     * is left.
+     */
+    private fun releaseLoadedPages() {
+        val viewerChapters = state.value.viewerChapters ?: return
+        val loadedChapters = listOfNotNull(
+            viewerChapters.prevChapter,
+            viewerChapters.currChapter,
+            viewerChapters.nextChapter,
+        )
+        // Taken now, as clearing the view model recycles the chapters and drops their loaders and pages
+        val pagesByLoader = loadedChapters.mapNotNull { chapter ->
+            val pageLoader = chapter.pageLoader ?: return@mapNotNull null
+            pageLoader to chapter.pages.orEmpty()
+        }
+        // The view model is cleared right after, which would cancel its own scope
+        appScope.launch(Dispatchers.IO) {
+            pagesByLoader.forEach { (pageLoader, pages) ->
+                pages.forEach { page -> pageLoader.releasePage(page) }
+            }
+        }
     }
 
     /**
@@ -362,6 +397,7 @@ class ReaderViewModel(
                     chapterCache,
                     appScope,
                     ::canLoadAhead,
+                    { !isZenless() },
                     { it === activeChapter },
                     manga,
                     source,
@@ -409,6 +445,11 @@ class ReaderViewModel(
                     viewerChapters = newChapters,
                     bookmarked = newChapters.currChapter.chapter.bookmark,
                 )
+            }
+            if (isZenless()) {
+                // Chapters the viewers no longer hold, so nothing still shows a page of what's deleted
+                val kept = listOfNotNull(newChapters.prevChapter, newChapters.currChapter, newChapters.nextChapter)
+                deleteReadDownloads(kept, viewModelScope)
             }
         }
         return newChapters
@@ -465,7 +506,8 @@ class ReaderViewModel(
 
     /**
      * Preloads the next chapter of [chapters] once the current one has loaded, so it doesn't take bandwidth from the
-     * pages being read. Skipped when loading ahead isn't allowed on this network.
+     * pages being read. Skipped when loading ahead isn't allowed on this network. The zenless reader loads both
+     * chapters whole at once instead, so neither is waited on.
      */
     private fun preloadNextChapterAfter(chapters: ViewerChapters) {
         val nextChapter = chapters.nextChapter ?: return
@@ -474,12 +516,54 @@ class ReaderViewModel(
             if (!canLoadAhead()) return@launch
             val current = chapters.currChapter
             // Only online pages load in the background; other loaders load a page once it's shown
-            if (current.pageLoader is HttpPageLoader) {
+            if (!isZenless() && current.pageLoader is HttpPageLoader) {
                 current.pages.orEmpty().forEach { page ->
                     page.statusFlow.first { it == Page.State.Ready || it is Page.State.Error }
                 }
             }
             preload(nextChapter)
+            if (isZenless()) {
+                nextChapter.pageLoader?.loadAllPages()
+            }
+        }
+    }
+
+    private fun isZenless(): Boolean = readerPreferences.zenlessReader.get()
+
+    /**
+     * Lets go of the pages more than [ZENLESS_PAGES_KEPT_BEHIND] behind [page], the previous chapter's
+     * included, since the zenless reader doesn't keep what's been read.
+     */
+    private fun releasePagesBehind(page: ReaderPage) {
+        val chapter = page.chapter
+        val previousChapter = chapterList.getOrNull(chapterList.indexOf(chapter) - 1)
+        val pagesBehind = previousChapter?.pages.orEmpty() + chapter.pages.orEmpty().take(page.index)
+        // Released pages go back to the queue, so only those loaded since are looked at again
+        val pagesToRelease = pagesBehind
+            .dropLast(ZENLESS_PAGES_KEPT_BEHIND)
+            .filter { it.status == Page.State.Ready }
+        if (pagesToRelease.isEmpty()) return
+
+        viewModelScope.launch(Dispatchers.IO) {
+            pagesToRelease.forEach { pageBehind ->
+                pageBehind.chapter.pageLoader?.releasePage(pageBehind)
+            }
+        }
+    }
+
+    /**
+     * Deletes the downloads of the chapters the zenless reader showed and that are now read, other than [kept],
+     * which the viewers still hold. Only those it showed, so a download never opened here isn't lost.
+     */
+    private fun deleteReadDownloads(kept: List<ReaderChapter>, scope: CoroutineScope) {
+        val manga = manga ?: return
+        val source = state.value.source ?: return
+        val chaptersToDelete = zenlessShownChapters.filter { it !in kept && it.chapter.read }
+        if (chaptersToDelete.isEmpty()) return
+        zenlessShownChapters.removeAll(chaptersToDelete.toSet())
+
+        scope.launch(Dispatchers.IO) {
+            downloadManager.deleteChapters(chaptersToDelete.map { it.chapter }, manga, source)
         }
     }
 
@@ -487,7 +571,7 @@ class ReaderViewModel(
      * Whether online chapters may load past the pages near the one being read.
      */
     private fun canLoadAhead(): Boolean =
-        !readerPreferences.loadAheadOnlyOverWifi.get() || context.activeNetworkState().isWifi
+        isZenless() || !readerPreferences.loadAheadOnlyOverWifi.get() || context.activeNetworkState().isWifi
 
     /**
      * Called when the viewers decide it's a good time to preload a [chapter] and improve the UX so
@@ -546,6 +630,10 @@ class ReaderViewModel(
         val pages = selectedChapter.pages ?: return
         activeChapter = selectedChapter
         selectedChapter.pageLoader?.onPageSelected(page)
+        if (isZenless()) {
+            zenlessShownChapters.add(selectedChapter)
+            releasePagesBehind(page)
+        }
 
         // Save last page read and mark as read if needed
         updateChapterProgress(selectedChapter, page)

@@ -35,8 +35,8 @@ class PagerViewerAdapter(
      * next/previous chapter to allow seamless transitions and inverting the pages if the viewer
      * has R2L direction.
      */
-    fun setChapters(chapters: ViewerChapters, forceTransition: Boolean) {
-        val update = pagerItems.setChapters(chapters, forceTransition, viewer.pager.currentItem)
+    fun setChapters(chapters: ViewerChapters, forceTransition: Boolean, showMissingChapters: Boolean) {
+        val update = pagerItems.setChapters(chapters, forceTransition, showMissingChapters, viewer.pager.currentItem)
         notifyDataSetChanged()
 
         update.position?.let { viewer.pager.setCurrentItem(it, false) }
