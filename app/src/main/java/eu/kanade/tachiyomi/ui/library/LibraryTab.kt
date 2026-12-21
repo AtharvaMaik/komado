@@ -21,9 +21,11 @@ import androidx.navigation3.runtime.result.LocalResultEventBus
 import androidx.navigation3.runtime.result.ResultEffect
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.category.components.ChangeCategoryDialog
+import eu.kanade.presentation.category.components.MoveToFolderDialog
 import eu.kanade.presentation.library.DeleteLibraryMangaDialog
 import eu.kanade.presentation.library.LibrarySettingsDialog
 import eu.kanade.presentation.library.components.LibraryContent
+import eu.kanade.presentation.library.components.LibraryFolderContent
 import eu.kanade.presentation.library.components.LibraryToolbar
 import eu.kanade.presentation.manga.components.LibraryBottomActionMenu
 import eu.kanade.presentation.more.onboarding.GETTING_STARTED_URL
@@ -80,6 +82,27 @@ fun LibraryTab() {
         started
     }
 
+    val onContinueReadingClicked = { it: LibraryManga ->
+        scope.launch {
+            val chapter = viewModel.getNextUnreadChapter(it.manga)
+            if (chapter != null) {
+                context.startActivity(
+                    ReaderActivity.newIntent(context, chapter.mangaId, chapter.id),
+                )
+            } else {
+                snackbarHostState.showSnackbar(context.stringResource(MR.strings.no_next_chapter))
+            }
+        }
+        Unit
+    }.takeIf { state.showMangaContinueButton }
+    val onToggleRangeSelection = { category: Category, manga: LibraryManga ->
+        viewModel.toggleRangeSelection(category, manga)
+        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+    }
+    val onGlobalSearchClicked = {
+        navigator.push(GlobalSearchRoute(viewModel.state.value.searchQuery ?: ""))
+    }
+
     Scaffold(
         topBar = { scrollBehavior ->
             val title = state.getToolbarTitle(
@@ -94,6 +117,7 @@ fun LibraryTab() {
                 onClickUnselectAll = viewModel::clearSelection,
                 onClickSelectAll = viewModel::selectAll,
                 onClickInvertSelection = viewModel::invertSelection,
+                onClickMoveToFolder = viewModel::openMoveToFolderDialog.takeIf { state.folderView != null },
                 onClickFilter = viewModel::showSettingsDialog,
                 onClickRefresh = { scope.launch { val _ = onClickRefresh(state.activeCategory) } },
                 onClickGlobalUpdate = { scope.launch { val _ = onClickRefresh(null) } },
@@ -112,7 +136,7 @@ fun LibraryTab() {
                 searchQuery = state.searchQuery,
                 onSearchQueryChange = viewModel::search,
                 // For scroll overlay when no tab
-                scrollBehavior = scrollBehavior.takeIf { !state.showCategoryTabs },
+                scrollBehavior = scrollBehavior.takeIf { !state.showCategoryTabs || state.folderView != null },
             )
         },
         bottomBar = {
@@ -133,6 +157,7 @@ fun LibraryTab() {
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { contentPadding ->
+        val folderView = state.folderView
         when {
             state.isLoading -> {
                 LoadingScreen(Modifier.padding(contentPadding))
@@ -151,6 +176,24 @@ fun LibraryTab() {
                     ),
                 )
             }
+            folderView != null -> {
+                LibraryFolderContent(
+                    folderView = folderView,
+                    searchQuery = state.searchQuery,
+                    selection = state.selection,
+                    contentPadding = contentPadding,
+                    hasActiveFilters = state.hasActiveFilters,
+                    onClickFolder = viewModel::openFolder,
+                    onClickManga = { navigator.push(MangaRoute(it)) },
+                    onContinueReadingClicked = onContinueReadingClicked,
+                    onToggleSelection = viewModel::toggleSelection,
+                    onToggleRangeSelection = onToggleRangeSelection,
+                    onRefresh = { onClickRefresh(state.activeCategory) },
+                    onGlobalSearchClicked = onGlobalSearchClicked,
+                    getDisplayMode = viewModel::getDisplayMode,
+                    getColumnsForOrientation = viewModel::getColumnsForOrientation,
+                )
+            }
             else -> {
                 LibraryContent(
                     categories = state.displayedCategories,
@@ -162,28 +205,11 @@ fun LibraryTab() {
                     showPageTabs = state.showCategoryTabs || !state.searchQuery.isNullOrEmpty(),
                     onChangeCurrentPage = viewModel::updateActiveCategoryIndex,
                     onClickManga = { navigator.push(MangaRoute(it)) },
-                    onContinueReadingClicked = { it: LibraryManga ->
-                        scope.launch {
-                            val chapter = viewModel.getNextUnreadChapter(it.manga)
-                            if (chapter != null) {
-                                context.startActivity(
-                                    ReaderActivity.newIntent(context, chapter.mangaId, chapter.id),
-                                )
-                            } else {
-                                snackbarHostState.showSnackbar(context.stringResource(MR.strings.no_next_chapter))
-                            }
-                        }
-                        Unit
-                    }.takeIf { state.showMangaContinueButton },
+                    onContinueReadingClicked = onContinueReadingClicked,
                     onToggleSelection = viewModel::toggleSelection,
-                    onToggleRangeSelection = { category, manga ->
-                        viewModel.toggleRangeSelection(category, manga)
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    },
+                    onToggleRangeSelection = onToggleRangeSelection,
                     onRefresh = { onClickRefresh(state.activeCategory) },
-                    onGlobalSearchClicked = {
-                        navigator.push(GlobalSearchRoute(viewModel.state.value.searchQuery ?: ""))
-                    },
+                    onGlobalSearchClicked = onGlobalSearchClicked,
                     getItemCountForCategory = { state.getItemCountForCategory(it) },
                     getDisplayMode = { viewModel.getDisplayMode() },
                     getColumnsForOrientation = { viewModel.getColumnsForOrientation(it) },
@@ -216,6 +242,17 @@ fun LibraryTab() {
                 },
             )
         }
+        is LibraryViewModel.Dialog.MoveToFolder -> {
+            MoveToFolderDialog(
+                tree = dialog.tree,
+                initialFolderId = dialog.fromFolderId,
+                onDismissRequest = onDismissRequest,
+                onConfirm = { folderId ->
+                    viewModel.clearSelection()
+                    viewModel.moveToFolder(dialog.manga, dialog.fromFolderId, folderId)
+                },
+            )
+        }
         is LibraryViewModel.Dialog.DeleteManga -> {
             DeleteLibraryMangaDialog(
                 containsLocalManga = dialog.manga.any(Manga::isLocal),
@@ -229,10 +266,12 @@ fun LibraryTab() {
         null -> {}
     }
 
-    BackHandler(enabled = state.selectionMode || state.searchQuery != null) {
+    val isInFolder = state.folderView?.isRoot == false
+    BackHandler(enabled = state.selectionMode || state.searchQuery != null || isInFolder) {
         when {
             state.selectionMode -> viewModel.clearSelection()
             state.searchQuery != null -> viewModel.search(null)
+            isInFolder -> viewModel.openParentFolder()
         }
     }
 

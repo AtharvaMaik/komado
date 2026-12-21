@@ -135,6 +135,11 @@ class LibraryPreferences(
 
     val categoryNumberOfItems: Preference<Boolean> = preferenceStore.getBoolean("display_number_of_items", false)
 
+    val categoriesAsFolders: Preference<Boolean> = preferenceStore.getBoolean("display_categories_as_folders", false)
+
+    /** The folder open in the folder view, or -1 for the top level. */
+    val lastOpenedFolder: Preference<Long> = preferenceStore.getLong(Preference.appStateKey("last_opened_folder"), -1)
+
     val categorizedDisplaySettings: Preference<Boolean> = preferenceStore.getBoolean("categorized_display", false)
 
     val updateCategories: Preference<Set<String>> = preferenceStore.getStringSet(

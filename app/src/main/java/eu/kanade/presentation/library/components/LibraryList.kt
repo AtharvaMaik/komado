@@ -7,7 +7,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import eu.kanade.tachiyomi.ui.library.LibraryFolder
 import eu.kanade.tachiyomi.ui.library.LibraryItem
+import tachiyomi.domain.category.model.Category
 import tachiyomi.domain.library.model.LibraryManga
 import tachiyomi.domain.manga.model.MangaCover
 import tachiyomi.presentation.core.components.FastScrollLazyColumn
@@ -23,6 +25,8 @@ internal fun LibraryList(
     onClickContinueReading: ((LibraryManga) -> Unit)?,
     searchQuery: String?,
     onGlobalSearchClicked: () -> Unit,
+    folders: List<LibraryFolder> = emptyList(),
+    onClickFolder: (Category) -> Unit = {},
 ) {
     FastScrollLazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -38,8 +42,11 @@ internal fun LibraryList(
             }
         }
 
+        libraryFolderListItems(folders, onClickFolder)
+
         items(
             items = items,
+            key = { "manga-${it.id}" },
             contentType = { "library_list_item" },
         ) { libraryItem ->
             val manga = libraryItem.libraryManga.manga

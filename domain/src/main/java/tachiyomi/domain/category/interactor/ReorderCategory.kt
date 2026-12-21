@@ -14,13 +14,18 @@ class ReorderCategory(
 ) {
     private val mutex = Mutex()
 
-    suspend fun await(category: Category, newIndex: Int) = mutex.withLock {
+    /**
+     * Moves [category] to the position [target] has now, the way dragging one onto the other does. The position is
+     * read under the lock, so quick successive drags each see the order the previous one left.
+     */
+    suspend fun await(category: Category, target: Category) = mutex.withLock {
         val categories = categoryRepository.getAll()
             .filterNot(Category::isSystemCategory)
             .toMutableList()
 
         val currentIndex = categories.indexOfFirst { it.id == category.id }
-        if (currentIndex == -1) {
+        val newIndex = categories.indexOfFirst { it.id == target.id }
+        if (currentIndex == -1 || newIndex == -1) {
             return@withLock Result.Unchanged
         }
 

@@ -7,6 +7,8 @@ data class Category(
     val name: String,
     val order: Long,
     val flags: Long,
+    /** The folder this category is nested in, or null at the top level. */
+    val parentId: Long? = null,
 ) : Serializable {
 
     val isSystemCategory: Boolean = id == UNCATEGORIZED_ID

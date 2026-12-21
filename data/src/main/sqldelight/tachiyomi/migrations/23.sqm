@@ -1,0 +1,3 @@
+-- Nested folders. Deleting a folder deletes its sub-folders through the cascade, and their entries fall back to the
+-- default category as with any deleted category
+ALTER TABLE category ADD COLUMN parent_id INTEGER REFERENCES category(id) ON DELETE CASCADE;

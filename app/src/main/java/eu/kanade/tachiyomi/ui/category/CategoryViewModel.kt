@@ -24,10 +24,12 @@ import kotlinx.coroutines.launch
 import mihon.core.metro.AppCoroutineScope
 import tachiyomi.domain.category.interactor.CreateCategoryWithName
 import tachiyomi.domain.category.interactor.DeleteCategory
-import tachiyomi.domain.category.interactor.GetCategories
+import tachiyomi.domain.category.interactor.GetCategoryTree
+import tachiyomi.domain.category.interactor.MoveCategory
 import tachiyomi.domain.category.interactor.RenameCategory
 import tachiyomi.domain.category.interactor.ReorderCategory
 import tachiyomi.domain.category.model.Category
+import tachiyomi.domain.category.model.CategoryTree
 import tachiyomi.i18n.MR
 import kotlin.time.Duration.Companion.seconds
 
@@ -36,11 +38,12 @@ import kotlin.time.Duration.Companion.seconds
 @ContributesIntoMap(AppScope::class, binding = binding<ViewModel>())
 class CategoryViewModel(
     @AppCoroutineScope private val appScope: CoroutineScope,
-    private val getCategories: GetCategories,
+    private val getCategoryTree: GetCategoryTree,
     private val createCategoryWithName: CreateCategoryWithName,
     private val deleteCategory: DeleteCategory,
     private val reorderCategory: ReorderCategory,
     private val renameCategory: RenameCategory,
+    private val moveCategory: MoveCategory,
 ) : ViewModel() {
 
     private val _events: Channel<CategoryEvent> = Channel()
@@ -49,19 +52,19 @@ class CategoryViewModel(
     private val dialog = MutableStateFlow<CategoryDialog?>(null)
 
     val state: StateFlow<CategoryScreenState> = combine(
-        getCategories.subscribe(),
+        getCategoryTree.subscribe(),
         dialog,
-    ) { categories, dialog ->
+    ) { tree, dialog ->
         CategoryScreenState.Success(
-            categories = categories.filterNot(Category::isSystemCategory),
+            tree = tree,
             dialog = dialog,
         )
     }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5.seconds), CategoryScreenState.Loading)
 
-    fun createCategory(name: String) {
+    fun createCategory(name: String, parentId: Long? = null) {
         viewModelScope.launch {
-            when (createCategoryWithName.await(name)) {
+            when (createCategoryWithName.await(name, parentId)) {
                 is CreateCategoryWithName.Result.InternalError -> _events.send(CategoryEvent.InternalError)
                 else -> {}
             }
@@ -78,10 +81,20 @@ class CategoryViewModel(
         }
     }
 
-    fun changeOrder(category: Category, newIndex: Int) {
+    /** Puts [category] where [target] is, which is one of its siblings. */
+    fun changeOrder(category: Category, target: Category) {
         viewModelScope.launch {
-            when (reorderCategory.await(category, newIndex)) {
+            when (reorderCategory.await(category, target)) {
                 is ReorderCategory.Result.InternalError -> _events.send(CategoryEvent.InternalError)
+                else -> {}
+            }
+        }
+    }
+
+    fun moveCategory(category: Category, parentId: Long?) {
+        viewModelScope.launch {
+            when (moveCategory.await(category, parentId)) {
+                is MoveCategory.Result.InternalError -> _events.send(CategoryEvent.InternalError)
                 else -> {}
             }
         }
@@ -106,7 +119,8 @@ class CategoryViewModel(
 }
 
 sealed interface CategoryDialog {
-    data object Create : CategoryDialog
+    data class Create(val parent: Category? = null) : CategoryDialog
+    data class Move(val category: Category) : CategoryDialog
     data class Rename(val category: Category) : CategoryDialog
     data class Delete(val category: Category) : CategoryDialog
 }
@@ -123,9 +137,13 @@ sealed interface CategoryScreenState {
 
     @Immutable
     data class Success(
-        val categories: List<Category>,
+        val tree: CategoryTree,
         val dialog: CategoryDialog? = null,
     ) : CategoryScreenState {
+
+        val categories: List<Category> = tree.categories.filterNot(Category::isSystemCategory)
+
+        val nodes: List<CategoryTree.Node> = tree.flatten()
 
         val isEmpty: Boolean
             get() = categories.isEmpty()

@@ -11,9 +11,12 @@ import eu.kanade.presentation.category.CategoryScreen
 import eu.kanade.presentation.category.components.CategoryCreateDialog
 import eu.kanade.presentation.category.components.CategoryDeleteDialog
 import eu.kanade.presentation.category.components.CategoryRenameDialog
+import eu.kanade.presentation.category.components.MoveToFolderDialog
 import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.flow.collectLatest
 import mihon.core.navigation.LocalNavigator
+import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
 
 @Composable
@@ -33,20 +36,36 @@ fun CategoryScreen() {
 
     CategoryScreen(
         state = successState,
-        onClickCreate = { viewModel.showDialog(CategoryDialog.Create) },
+        onClickCreate = { viewModel.showDialog(CategoryDialog.Create()) },
         onClickRename = { viewModel.showDialog(CategoryDialog.Rename(it)) },
         onClickDelete = { viewModel.showDialog(CategoryDialog.Delete(it)) },
+        onClickCreateSubFolder = { viewModel.showDialog(CategoryDialog.Create(parent = it)) },
+        onClickMove = { viewModel.showDialog(CategoryDialog.Move(it)) },
         onChangeOrder = viewModel::changeOrder,
         navigateUp = navigator::pop,
     )
 
     when (val dialog = successState.dialog) {
         null -> {}
-        CategoryDialog.Create -> {
+        is CategoryDialog.Create -> {
             CategoryCreateDialog(
                 onDismissRequest = viewModel::dismissDialog,
-                onCreate = viewModel::createCategory,
+                onCreate = { viewModel.createCategory(it, dialog.parent?.id) },
                 categories = successState.categories.fastMap { it.name },
+                title = if (dialog.parent != null) {
+                    stringResource(MR.strings.action_new_sub_folder_in, dialog.parent.name)
+                } else {
+                    stringResource(MR.strings.action_add_category)
+                },
+            )
+        }
+        is CategoryDialog.Move -> {
+            MoveToFolderDialog(
+                tree = successState.tree,
+                initialFolderId = dialog.category.parentId,
+                onDismissRequest = viewModel::dismissDialog,
+                onConfirm = { viewModel.moveCategory(dialog.category, it) },
+                disabledIds = successState.tree.descendantIds(dialog.category.id) + dialog.category.id,
             )
         }
         is CategoryDialog.Rename -> {

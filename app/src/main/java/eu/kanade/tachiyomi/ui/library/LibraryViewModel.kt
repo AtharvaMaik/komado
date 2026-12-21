@@ -54,8 +54,10 @@ import tachiyomi.core.common.util.lang.SubscriberGate
 import tachiyomi.core.common.util.lang.compareToWithCollator
 import tachiyomi.core.common.util.lang.pausedWhileUnsubscribed
 import tachiyomi.domain.category.interactor.GetCategories
+import tachiyomi.domain.category.interactor.GetCategoryTree
 import tachiyomi.domain.category.interactor.SetMangaCategories
 import tachiyomi.domain.category.model.Category
+import tachiyomi.domain.category.model.CategoryTree
 import tachiyomi.domain.chapter.interactor.GetBookmarkedChaptersByMangaId
 import tachiyomi.domain.chapter.interactor.GetChaptersByMangaId
 import tachiyomi.domain.chapter.model.Chapter
@@ -85,6 +87,7 @@ class LibraryViewModel(
     @AppCoroutineScope private val appScope: CoroutineScope,
     private val getLibraryManga: GetLibraryManga,
     private val getCategories: GetCategories,
+    private val getCategoryTree: GetCategoryTree,
     private val getTracksPerManga: GetTracksPerManga,
     private val getNextChapters: GetNextChapters,
     private val getChaptersByMangaId: GetChaptersByMangaId,
@@ -110,6 +113,8 @@ class LibraryViewModel(
     private val dialog = MutableStateFlow<Dialog?>(null)
 
     private val activeCategoryIndex = MutableStateFlow(libraryPreferences.lastUsedCategory.get())
+
+    private val openFolderId = MutableStateFlow(libraryPreferences.lastOpenedFolder.get().takeIf { it >= 0 })
 
     private val displayPreferences = combine(
         libraryPreferences.categoryTabs.changes(),
@@ -148,11 +153,11 @@ class LibraryViewModel(
     // first query result
     private val library = combine(
         searchQuery.debounce(0.25.seconds),
-        getCategories.subscribe(),
+        combine(getCategoryTree.subscribe(), libraryPreferences.categoriesAsFolders.changes(), ::Pair),
         getFavoritesFlow(),
         combine(tracks, getTrackingFiltersFlow(), ::Pair),
         getLibraryItemPreferencesFlow(),
-    ) { searchQuery, categories, favorites, (tracksMap, trackingFilters), itemPreferences ->
+    ) { searchQuery, (categoryTree, showFolders), favorites, (tracksMap, trackingFilters), itemPreferences ->
         val showSystemCategory = favorites.any { it.libraryManga.categories.contains(0) }
         val filteredFavorites = favorites
             .applyFilters(tracksMap, trackingFilters, itemPreferences)
@@ -168,7 +173,10 @@ class LibraryViewModel(
         LibraryData(
             isInitialized = true,
             showSystemCategory = showSystemCategory,
-            categories = categories,
+            categories = categoryTree.categories,
+            categoryTree = categoryTree,
+            showFolders = showFolders,
+            searchQuery = searchQuery,
             favorites = filteredFavorites,
             tracksMap = tracksMap,
             loggedInTrackerIds = trackingFilters.keys,
@@ -176,23 +184,44 @@ class LibraryViewModel(
     }
         .distinctUntilChanged()
         .map { data ->
+            // The folder view lists the default category's entries at the top level even when it's empty
+            val groupedFavorites = data.favorites
+                .applyGrouping(data.categories, data.showSystemCategory || data.showFolders)
+                .applySort(data.favoritesById, data.tracksMap, data.loggedInTrackerIds)
+            val folders = if (data.showFolders) {
+                LibraryFolders.build(
+                    tree = data.categoryTree,
+                    entriesByCategory = groupedFavorites.mapKeys { it.key.id },
+                    favoritesById = data.favoritesById,
+                )
+            } else {
+                null
+            }
             Library(
                 data = data,
-                groupedFavorites = data.favorites
-                    .applyGrouping(data.categories, data.showSystemCategory)
-                    .applySort(data.favoritesById, data.tracksMap, data.loggedInTrackerIds),
+                groupedFavorites = groupedFavorites,
+                folders = folders,
             )
         }
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope + subscriberGate, SharingStarted.Eagerly, null)
 
+    // Derived apart from [state] so that selection and dialog changes don't rebuild the open folder's lists
+    private val folderView = combine(library, openFolderId) { library, folderId ->
+        val folders = library?.folders ?: return@combine null
+        folders.view(folderId, isSearching = !library.data.searchQuery.isNullOrEmpty())
+    }
+        .flowOn(Dispatchers.Default)
+
     val state: StateFlow<State> = combine(
-        library,
+        combine(library, folderView, ::Pair),
         combine(searchQuery, selection, dialog, ::Triple),
         combine(activeCategoryIndex, displayPreferences, hasActiveFilters, ::Triple),
-    ) { library, (searchQuery, selection, dialog), (activeCategoryIndex, display, hasActiveFilters) ->
+    ) { (library, folderView), (searchQuery, selection, dialog), (activeCategoryIndex, display, hasActiveFilters) ->
+        // The folder view is derived from the library, so it can briefly lag behind it
+        val showFolders = library?.data?.showFolders == true
         State(
-            isLoading = library == null,
+            isLoading = library == null || (showFolders && folderView == null),
             searchQuery = searchQuery,
             selection = selection,
             hasActiveFilters = hasActiveFilters,
@@ -203,6 +232,7 @@ class LibraryViewModel(
             libraryData = library?.data ?: LibraryData(),
             activeCategoryIndex = activeCategoryIndex,
             groupedFavorites = library?.groupedFavorites.orEmpty(),
+            folderView = folderView.takeIf { showFolders },
         )
     }
         .stateIn(viewModelScope + subscriberGate, subscriberGate.whileSubscribed(5.seconds), State())
@@ -216,6 +246,7 @@ class LibraryViewModel(
     private data class Library(
         val data: LibraryData,
         val groupedFavorites: Map<Category, List</* LibraryItem */ Long>>,
+        val folders: LibraryFolders?,
     )
 
     private fun List<LibraryItem>.applyFilters(
@@ -618,7 +649,7 @@ class LibraryViewModel(
 
     fun getRandomLibraryItemForCurrentCategory(): LibraryItem? {
         val state = state.value
-        return state.getItemsForCategoryId(state.activeCategory?.id).randomOrNull()
+        return state.getVisibleItems().randomOrNull()
     }
 
     fun showSettingsDialog() {
@@ -662,7 +693,7 @@ class LibraryViewModel(
         val state = state.value
         selection.update { selection ->
             val newSelection = selection.mutate { list ->
-                val items = state.getItemsForCategoryId(category.id).fastMap { it.id }
+                val items = (state.folderView?.items ?: state.getItemsForCategoryId(category.id)).fastMap { it.id }
                 val lastMangaIndex = lastSelection
                     ?.takeIf { it.categoryId == category.id && it.mangaId in list }
                     ?.let { items.indexOf(it.mangaId) }
@@ -689,7 +720,7 @@ class LibraryViewModel(
         val state = state.value
         selection.update { selection ->
             selection.mutate { list ->
-                state.getItemsForCategoryId(state.activeCategory?.id).map { it.id }.let(list::addAll)
+                state.getVisibleItems().map { it.id }.let(list::addAll)
             }
         }
     }
@@ -699,7 +730,7 @@ class LibraryViewModel(
         val state = state.value
         selection.update { selection ->
             selection.mutate { list ->
-                val itemIds = state.getItemsForCategoryId(state.activeCategory?.id).fastMap { it.id }
+                val itemIds = state.getVisibleItems().fastMap { it.id }
                 val (toRemove, toAdd) = itemIds.partition { it in list }
                 list.removeAll(toRemove)
                 list.addAll(toAdd)
@@ -717,6 +748,39 @@ class LibraryViewModel(
         // and would still hold the previous index at this point.
         val lastIndex = state.value.displayedCategories.lastIndex.coerceAtLeast(0)
         libraryPreferences.lastUsedCategory.set(index.coerceIn(0, lastIndex))
+    }
+
+    /** Opens [folderId] in the folder view, or the top level when it's null. */
+    fun openFolder(folderId: Long?) {
+        openFolderId.update { folderId }
+        libraryPreferences.lastOpenedFolder.set(folderId ?: -1)
+    }
+
+    fun openParentFolder() {
+        val path = state.value.folderView?.path ?: return
+        openFolder(path.getOrNull(path.lastIndex - 1)?.id)
+    }
+
+    fun openMoveToFolderDialog() {
+        val state = state.value
+        val folder = state.folderView?.folder ?: return
+        dialog.update {
+            Dialog.MoveToFolder(
+                manga = selectedManga,
+                tree = state.libraryData.categoryTree,
+                fromFolderId = folder.id.takeUnless { folder.isSystemCategory },
+            )
+        }
+    }
+
+    /** Moves [mangaList] out of [fromFolderId] into [toFolderId], where null is the top level. */
+    fun moveToFolder(mangaList: List<Manga>, fromFolderId: Long?, toFolderId: Long?) {
+        if (fromFolderId == toFolderId) return
+        setMangaCategories(
+            mangaList = mangaList,
+            addCategories = listOfNotNull(toFolderId),
+            removeCategories = listOfNotNull(fromFolderId),
+        )
     }
 
     fun openChangeCategoryDialog() {
@@ -759,6 +823,11 @@ class LibraryViewModel(
         ) : Dialog
 
         data class DeleteManga(val manga: List<Manga>) : Dialog
+        data class MoveToFolder(
+            val manga: List<Manga>,
+            val tree: CategoryTree,
+            val fromFolderId: Long?,
+        ) : Dialog
     }
 
     @Immutable
@@ -783,6 +852,9 @@ class LibraryViewModel(
         val isInitialized: Boolean = false,
         val showSystemCategory: Boolean = false,
         val categories: List<Category> = emptyList(),
+        val categoryTree: CategoryTree = CategoryTree(emptyList()),
+        val showFolders: Boolean = false,
+        val searchQuery: String? = null,
         val favorites: List<LibraryItem> = emptyList(),
         val tracksMap: Map</* Manga */ Long, List<Track>> = emptyMap(),
         val loggedInTrackerIds: Set<Long> = emptySet(),
@@ -804,6 +876,8 @@ class LibraryViewModel(
         val libraryData: LibraryData = LibraryData(),
         private val activeCategoryIndex: Int = 0,
         private val groupedFavorites: Map<Category, List</* LibraryItem */ Long>> = emptyMap(),
+        /** Set when the library shows categories as folders. */
+        val folderView: LibraryFolderView? = null,
     ) {
         val displayedCategories: List<Category> = groupedFavorites.keys.toList()
 
@@ -812,7 +886,7 @@ class LibraryViewModel(
             maximumValue = displayedCategories.lastIndex.coerceAtLeast(0),
         )
 
-        val activeCategory: Category? = displayedCategories.getOrNull(coercedActiveCategoryIndex)
+        val activeCategory: Category? = folderView?.folder ?: displayedCategories.getOrNull(coercedActiveCategoryIndex)
 
         val isLibraryEmpty = libraryData.favorites.isEmpty()
 
@@ -824,6 +898,11 @@ class LibraryViewModel(
             if (categoryId == null) return emptyList()
             val category = displayedCategories.find { it.id == categoryId } ?: return emptyList()
             return getItemsForCategory(category)
+        }
+
+        /** The entries on screen, which select all, invert selection and random entry act on. */
+        fun getVisibleItems(): List<LibraryItem> {
+            return folderView?.items ?: getItemsForCategoryId(activeCategory?.id)
         }
 
         fun getItemsForCategory(category: Category): List<LibraryItem> {
@@ -839,6 +918,11 @@ class LibraryViewModel(
             defaultCategoryTitle: String,
             page: Int,
         ): LibraryToolbarTitle {
+            if (folderView != null) {
+                val title = if (folderView.isRoot) defaultTitle else folderView.folder.name
+                val count = folderView.items.size.takeIf { showMangaCount || !searchQuery.isNullOrEmpty() }
+                return LibraryToolbarTitle(title, count)
+            }
             val category = displayedCategories.getOrNull(page) ?: return LibraryToolbarTitle(defaultTitle)
             val categoryName = category.let {
                 if (it.isSystemCategory) defaultCategoryTitle else it.name

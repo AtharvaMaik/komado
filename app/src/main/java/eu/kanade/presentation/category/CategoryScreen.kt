@@ -21,6 +21,7 @@ import eu.kanade.tachiyomi.ui.category.CategoryScreenState
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import tachiyomi.domain.category.model.Category
+import tachiyomi.domain.category.model.CategoryTree
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.padding
@@ -35,7 +36,9 @@ fun CategoryScreen(
     onClickCreate: () -> Unit,
     onClickRename: (Category) -> Unit,
     onClickDelete: (Category) -> Unit,
-    onChangeOrder: (Category, Int) -> Unit,
+    onClickCreateSubFolder: (Category) -> Unit,
+    onClickMove: (Category) -> Unit,
+    onChangeOrder: (Category, Category) -> Unit,
     navigateUp: () -> Unit,
 ) {
     val lazyListState = rememberLazyListState()
@@ -63,11 +66,13 @@ fun CategoryScreen(
         }
 
         CategoryContent(
-            categories = state.categories,
+            nodes = state.nodes,
             lazyListState = lazyListState,
             paddingValues = paddingValues,
             onClickRename = onClickRename,
             onClickDelete = onClickDelete,
+            onClickCreateSubFolder = onClickCreateSubFolder,
+            onClickMove = onClickMove,
             onChangeOrder = onChangeOrder,
         )
     }
@@ -75,24 +80,29 @@ fun CategoryScreen(
 
 @Composable
 private fun CategoryContent(
-    categories: List<Category>,
+    nodes: List<CategoryTree.Node>,
     lazyListState: LazyListState,
     paddingValues: PaddingValues,
     onClickRename: (Category) -> Unit,
     onClickDelete: (Category) -> Unit,
-    onChangeOrder: (Category, Int) -> Unit,
+    onClickCreateSubFolder: (Category) -> Unit,
+    onClickMove: (Category) -> Unit,
+    onChangeOrder: (Category, Category) -> Unit,
 ) {
-    val categoriesState = remember { categories.toMutableStateList() }
+    val nodesState = remember { nodes.toMutableStateList() }
     val reorderableState = rememberReorderableLazyListState(lazyListState, paddingValues) { from, to ->
-        val item = categoriesState.removeAt(from.index)
-        categoriesState.add(to.index, item)
-        onChangeOrder(item, to.index)
+        val item = nodesState[from.index]
+        val target = nodesState[to.index]
+        // Dragging only reorders a folder among its siblings, moving it elsewhere is done through "Move to"
+        if (item.category.parentId != target.category.parentId) return@rememberReorderableLazyListState
+        nodesState.add(to.index, nodesState.removeAt(from.index))
+        onChangeOrder(item.category, target.category)
     }
 
-    LaunchedEffect(categories) {
+    LaunchedEffect(nodes) {
         if (!reorderableState.isAnyItemDragging) {
-            categoriesState.clear()
-            categoriesState.addAll(categories)
+            nodesState.clear()
+            nodesState.addAll(nodes)
         }
     }
 
@@ -105,15 +115,18 @@ private fun CategoryContent(
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.padding.small),
     ) {
         items(
-            items = categoriesState,
-            key = { category -> category.key },
-        ) { category ->
+            items = nodesState,
+            key = { node -> node.category.key },
+        ) { (category, depth) ->
             ReorderableItem(reorderableState, category.key) {
                 CategoryListItem(
                     modifier = Modifier.animateItem(),
                     category = category,
+                    depth = depth,
                     onRename = { onClickRename(category) },
                     onDelete = { onClickDelete(category) },
+                    onCreateSubFolder = { onClickCreateSubFolder(category) },
+                    onMove = { onClickMove(category) },
                 )
             }
         }

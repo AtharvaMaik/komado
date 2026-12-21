@@ -4,6 +4,7 @@ import dev.zacsweers.metro.Inject
 import logcat.LogPriority
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.category.model.Category
+import tachiyomi.domain.category.model.CategoryTree
 import tachiyomi.domain.category.repository.CategoryRepository
 import tachiyomi.domain.download.service.DownloadPreferences
 import tachiyomi.domain.library.service.LibraryPreferences
@@ -16,6 +17,8 @@ class DeleteCategory(
 ) {
 
     suspend fun await(categoryId: Long): Result {
+        // Sub-folders go with the folder through the database cascade, so their settings are cleaned up too
+        val deletedIds = CategoryTree(categoryRepository.getAll()).descendantIds(categoryId) + categoryId
         try {
             categoryRepository.delete(categoryId)
         } catch (e: Exception) {
@@ -28,7 +31,7 @@ class DeleteCategory(
             .map { it.id }
 
         val defaultCategory = libraryPreferences.defaultCategory.get()
-        if (defaultCategory == categoryId.toInt()) {
+        if (deletedIds.any { it.toInt() == defaultCategory }) {
             libraryPreferences.defaultCategory.delete()
         }
 
@@ -39,11 +42,11 @@ class DeleteCategory(
             downloadPreferences.downloadNewChapterCategories,
             downloadPreferences.downloadNewChapterCategoriesExclude,
         )
-        val categoryIdString = categoryId.toString()
+        val deletedIdStrings = deletedIds.map { it.toString() }.toSet()
         categoryPreferences.forEach { preference ->
             val ids = preference.get()
-            if (categoryIdString !in ids) return@forEach
-            preference.set(ids.minus(categoryIdString))
+            if (ids.none { it in deletedIdStrings }) return@forEach
+            preference.set(ids.minus(deletedIdStrings))
         }
 
         return try {

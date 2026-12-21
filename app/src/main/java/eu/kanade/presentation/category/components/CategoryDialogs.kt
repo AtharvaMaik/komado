@@ -14,6 +14,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TriStateCheckbox
@@ -27,10 +28,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import eu.kanade.core.preference.asToggleableState
 import eu.kanade.presentation.category.visualName
 import tachiyomi.core.common.preference.CheckboxState
 import tachiyomi.domain.category.model.Category
+import tachiyomi.domain.category.model.CategoryTree
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
@@ -40,6 +44,7 @@ fun CategoryCreateDialog(
     onDismissRequest: () -> Unit,
     onCreate: (String) -> Unit,
     categories: List<String>,
+    title: String = stringResource(MR.strings.action_add_category),
 ) {
     val nameState = rememberTextFieldState()
     val name = nameState.text.toString()
@@ -66,7 +71,7 @@ fun CategoryCreateDialog(
             }
         },
         title = {
-            Text(text = stringResource(MR.strings.action_add_category))
+            Text(text = title)
         },
         text = {
             OutlinedTextField(
@@ -213,7 +218,13 @@ fun ChangeCategoryDialog(
         )
         return
     }
-    var selection by remember { mutableStateOf(initialSelection) }
+    val tree = remember(initialSelection) { CategoryTree(initialSelection.map { it.value }) }
+    val depthById = remember(tree) { tree.flatten().associate { it.category.id to it.depth } }
+    var selection by remember {
+        // Folders are listed under their parent, and anything outside the tree keeps its place at the top
+        val treeOrder = depthById.keys.withIndex().associate { (index, id) -> id to index }
+        mutableStateOf(initialSelection.sortedBy { treeOrder[it.value.id] ?: -1 })
+    }
     AlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = {
@@ -264,7 +275,8 @@ fun ChangeCategoryDialog(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onChange(checkbox) },
+                            .clickable { onChange(checkbox) }
+                            .padding(start = FolderIndent * (depthById[checkbox.value.id] ?: 0)),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         when (checkbox) {
@@ -292,3 +304,94 @@ fun ChangeCategoryDialog(
         },
     )
 }
+
+/**
+ * Picks the folder to move something into, with the top level first and the folders indented under their parents.
+ * [disabledIds] can't be picked, such as a folder and its own sub-folders when moving it.
+ */
+@Composable
+fun MoveToFolderDialog(
+    tree: CategoryTree,
+    initialFolderId: Long?,
+    onDismissRequest: () -> Unit,
+    onConfirm: (Long?) -> Unit,
+    disabledIds: Set<Long> = emptySet(),
+) {
+    var selectedId by remember { mutableStateOf(initialFolderId) }
+    val nodes = remember(tree) { tree.flatten() }
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    onDismissRequest()
+                    onConfirm(selectedId)
+                },
+            ) {
+                Text(text = stringResource(MR.strings.action_ok))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismissRequest) {
+                Text(text = stringResource(MR.strings.action_cancel))
+            }
+        },
+        title = {
+            Text(text = stringResource(MR.strings.action_move_to_folder))
+        },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                FolderRadioRow(
+                    name = stringResource(MR.strings.label_top_level),
+                    depth = 0,
+                    selected = selectedId == null,
+                    enabled = true,
+                    onClick = { selectedId = null },
+                )
+                nodes.forEach { (category, depth) ->
+                    FolderRadioRow(
+                        name = category.name,
+                        depth = depth + 1,
+                        selected = selectedId == category.id,
+                        enabled = category.id !in disabledIds,
+                        onClick = { selectedId = category.id },
+                    )
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun FolderRadioRow(
+    name: String,
+    depth: Int,
+    selected: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(start = FolderIndent * depth),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = onClick, enabled = enabled)
+        Text(
+            text = name,
+            modifier = Modifier.padding(horizontal = MaterialTheme.padding.medium),
+            color = if (enabled) {
+                Color.Unspecified
+            } else {
+                MaterialTheme.colorScheme.onSurface.copy(
+                    alpha = DISABLED_ALPHA,
+                )
+            },
+        )
+    }
+}
+
+private val FolderIndent = 24.dp
+
+private const val DISABLED_ALPHA = 0.38f

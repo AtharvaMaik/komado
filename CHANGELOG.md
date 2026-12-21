@@ -12,6 +12,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 ### Added
+- Add nested folders to the library: categories can hold sub-folders, and with "Show categories as folders" in the library's display settings the library opens as folder tiles you tap into, with a path bar to go back up and "Move to folder" for selected entries
 - Add a "Zenless reader" switch at the top of the More tab that works with any reading mode: it loads the chapter you open and the next one in full, goes between chapters without the transition screen, reads full screen without the page number, and deletes pages once you're past them and when you leave the reader
 - Add experimental high quality reader renderer (Settings → Advanced → Use high quality renderer) with better image scaling, page transition animations, dual page view and display cutout handling ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3388](https://github.com/mihonapp/mihon/pull/3388))
   - Match background and transition page colors to the old reader ([@AntsyLich](https://github.com/AntsyLich)) ([#3765](https://github.com/mihonapp/mihon/pull/3765))
