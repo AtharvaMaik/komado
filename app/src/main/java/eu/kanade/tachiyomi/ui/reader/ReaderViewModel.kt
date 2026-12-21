@@ -61,14 +61,20 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -96,6 +102,8 @@ import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.source.local.LocalSource
 import tachiyomi.source.local.image.LocalCoverManager
 import tachiyomi.source.local.isLocal
+import java.io.IOException
+import java.util.WeakHashMap
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
@@ -146,6 +154,23 @@ class ReaderViewModel(
 
     private val mutableState = MutableStateFlow(State())
     val state = mutableState.asStateFlow()
+
+    private val selectedPage = MutableStateFlow<ReaderPage?>(null)
+
+    private val pageEdgeColors = WeakHashMap<ReaderPage, Int>()
+
+    /**
+     * The colour around the selected page for the match page background, or null with any other background. It
+     * keeps the previous page's colour while the next one's is worked out, so the background doesn't flash.
+     */
+    val pageBackgroundColor: StateFlow<Int?> = readerPreferences.readerTheme.changes()
+        .map { it == ReaderPreferences.ReaderTheme.MATCH_PAGE.value }
+        .distinctUntilChanged()
+        .flatMapLatest { matchPage ->
+            if (!matchPage) return@flatMapLatest flowOf(null)
+            selectedPage.filterNotNull().mapLatest(::getPageEdgeColor).filterNotNull()
+        }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /**
      * Ids of the manga and chapter the reader was launched with, taken from the activity intent.
@@ -635,6 +660,7 @@ class ReaderViewModel(
         if (page is InsertPage) {
             return
         }
+        selectedPage.value = page
 
         val selectedChapter = page.chapter
         val pages = selectedChapter.pages ?: return
@@ -659,6 +685,22 @@ class ReaderViewModel(
         }
 
         eventChannel.trySend(Event.PageChanged)
+    }
+
+    private suspend fun getPageEdgeColor(page: ReaderPage): Int? {
+        pageEdgeColors[page]?.let { return it }
+        page.statusFlow.first { it == Page.State.Ready }
+        val openStream = page.stream ?: return null
+        val color = withContext(Dispatchers.IO) {
+            try {
+                pageEdgeColor(openStream)
+            } catch (e: IOException) {
+                logcat(LogPriority.WARN, e) { "Failed to sample the page's edge color" }
+                null
+            }
+        } ?: return null
+        pageEdgeColors[page] = color
+        return color
     }
 
     private fun downloadNextChapters() {

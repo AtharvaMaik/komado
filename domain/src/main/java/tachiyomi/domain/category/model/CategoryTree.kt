@@ -48,6 +48,13 @@ class CategoryTree(val categories: List<Category>) {
         return result
     }
 
+    /** This tree without [categoryIds] and everything nested in them. */
+    fun without(categoryIds: Set<Long>): CategoryTree {
+        if (categoryIds.isEmpty()) return this
+        val removedIds = categoryIds.flatMapTo(categoryIds.toHashSet()) { descendantIds(it) }
+        return CategoryTree(categories.filterNot { it.id in removedIds })
+    }
+
     /** Every user category depth-first, each with its nesting depth starting at 0. */
     fun flatten(): List<Node> {
         val result = mutableListOf<Node>()

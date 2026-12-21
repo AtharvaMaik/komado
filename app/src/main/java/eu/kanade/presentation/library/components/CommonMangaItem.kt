@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -30,7 +29,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -76,7 +77,9 @@ fun MangaCompactGridItem(
     isSelected: Boolean = false,
     title: String? = null,
     onClickContinueReading: (() -> Unit)? = null,
+    continueReadingAtStart: Boolean = false,
     coverAlpha: Float = 1f,
+    coverShape: Shape = MaterialTheme.shapes.extraSmall,
     coverBadgeStart: @Composable (RowScope.() -> Unit)? = null,
     coverBadgeEnd: @Composable (RowScope.() -> Unit)? = null,
 ) {
@@ -86,12 +89,14 @@ fun MangaCompactGridItem(
         onLongClick = onLongClick,
     ) {
         MangaGridCover(
+            shape = coverShape,
             cover = {
                 MangaCover.Book(
                     modifier = Modifier
                         .fillMaxWidth()
                         .alpha(if (isSelected) GRID_SELECTED_COVER_ALPHA else coverAlpha),
                     data = coverData,
+                    shape = RectangleShape,
                 )
             },
             badgesStart = coverBadgeStart,
@@ -101,6 +106,7 @@ fun MangaCompactGridItem(
                     CoverTextOverlay(
                         title = title,
                         onClickContinueReading = onClickContinueReading,
+                        continueReadingAtStart = continueReadingAtStart,
                     )
                 } else if (onClickContinueReading != null) {
                     ContinueReadingButton(
@@ -109,7 +115,7 @@ fun MangaCompactGridItem(
                         onClick = onClickContinueReading,
                         modifier = Modifier
                             .padding(ContinueReadingButtonGridPadding)
-                            .align(Alignment.BottomEnd),
+                            .align(if (continueReadingAtStart) Alignment.BottomStart else Alignment.BottomEnd),
                     )
                 }
             },
@@ -123,11 +129,11 @@ fun MangaCompactGridItem(
 @Composable
 private fun BoxScope.CoverTextOverlay(
     title: String,
-    onClickContinueReading: (() -> Unit)? = null,
+    onClickContinueReading: (() -> Unit)?,
+    continueReadingAtStart: Boolean,
 ) {
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(bottomStart = 4.dp, bottomEnd = 4.dp))
             .background(
                 Brush.verticalGradient(
                     0f to Color.Transparent,
@@ -142,6 +148,17 @@ private fun BoxScope.CoverTextOverlay(
         modifier = Modifier.align(Alignment.BottomStart),
         verticalAlignment = Alignment.Bottom,
     ) {
+        if (onClickContinueReading != null && continueReadingAtStart) {
+            ContinueReadingButton(
+                size = ContinueReadingButtonSizeSmall,
+                iconSize = ContinueReadingButtonIconSizeSmall,
+                onClick = onClickContinueReading,
+                modifier = Modifier.padding(
+                    start = ContinueReadingButtonGridPadding,
+                    bottom = ContinueReadingButtonGridPadding,
+                ),
+            )
+        }
         GridItemTitle(
             modifier = Modifier
                 .weight(1f)
@@ -156,7 +173,7 @@ private fun BoxScope.CoverTextOverlay(
             ),
             minLines = 1,
         )
-        if (onClickContinueReading != null) {
+        if (onClickContinueReading != null && !continueReadingAtStart) {
             ContinueReadingButton(
                 size = ContinueReadingButtonSizeSmall,
                 iconSize = ContinueReadingButtonIconSizeSmall,
@@ -182,9 +199,11 @@ fun MangaComfortableGridItem(
     isSelected: Boolean = false,
     titleMaxLines: Int = 2,
     coverAlpha: Float = 1f,
+    coverShape: Shape = MaterialTheme.shapes.extraSmall,
     coverBadgeStart: (@Composable RowScope.() -> Unit)? = null,
     coverBadgeEnd: (@Composable RowScope.() -> Unit)? = null,
     onClickContinueReading: (() -> Unit)? = null,
+    continueReadingAtStart: Boolean = false,
 ) {
     GridItemSelectable(
         isSelected = isSelected,
@@ -193,12 +212,14 @@ fun MangaComfortableGridItem(
     ) {
         Column {
             MangaGridCover(
+                shape = coverShape,
                 cover = {
                     MangaCover.Book(
                         modifier = Modifier
                             .fillMaxWidth()
                             .alpha(if (isSelected) GRID_SELECTED_COVER_ALPHA else coverAlpha),
                         data = coverData,
+                        shape = RectangleShape,
                     )
                 },
                 badgesStart = coverBadgeStart,
@@ -211,7 +232,7 @@ fun MangaComfortableGridItem(
                             onClick = onClickContinueReading,
                             modifier = Modifier
                                 .padding(ContinueReadingButtonGridPadding)
-                                .align(Alignment.BottomEnd),
+                                .align(if (continueReadingAtStart) Alignment.BottomStart else Alignment.BottomEnd),
                         )
                     }
                 },
@@ -228,10 +249,11 @@ fun MangaComfortableGridItem(
 }
 
 /**
- * Common cover layout to add contents to be drawn on top of the cover.
+ * Common cover layout to add contents to be drawn on top of the cover, all clipped to [shape].
  */
 @Composable
 private fun MangaGridCover(
+    shape: Shape,
     modifier: Modifier = Modifier,
     cover: @Composable BoxScope.() -> Unit = {},
     badgesStart: (@Composable RowScope.() -> Unit)? = null,
@@ -241,7 +263,8 @@ private fun MangaGridCover(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .aspectRatio(MangaCover.Book.ratio),
+            .aspectRatio(MangaCover.Book.ratio)
+            .clip(shape),
     ) {
         cover()
         content?.invoke(this)

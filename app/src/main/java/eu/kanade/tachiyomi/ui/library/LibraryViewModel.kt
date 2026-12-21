@@ -153,7 +153,7 @@ class LibraryViewModel(
     // first query result
     private val library = combine(
         searchQuery.debounce(0.25.seconds),
-        combine(getCategoryTree.subscribe(), libraryPreferences.categoriesAsFolders.changes(), ::Pair),
+        combine(getVisibleCategoryTree(), libraryPreferences.categoriesAsFolders.changes(), ::Pair),
         getFavoritesFlow(),
         combine(tracks, getTrackingFiltersFlow(), ::Pair),
         getLibraryItemPreferencesFlow(),
@@ -410,6 +410,12 @@ class LibraryViewModel(
                 .thenComparator(sortAlphabetically)
 
             manga.sortedWith(comparator).map { it.id }
+        }
+    }
+
+    private fun getVisibleCategoryTree(): Flow<CategoryTree> {
+        return combine(getCategoryTree.subscribe(), libraryPreferences.hiddenCategories.changes()) { tree, hiddenIds ->
+            tree.without(hiddenIds.mapNotNullTo(HashSet()) { it.toLongOrNull() })
         }
     }
 
@@ -788,8 +794,9 @@ class LibraryViewModel(
             // Create a copy of selected manga
             val mangaList = selectedManga
 
-            // Hide the default category because it has a different behavior than the ones from db.
-            val categories = state.value.displayedCategories.filter { it.id != 0L }
+            // Hide the default category because it has a different behavior than the ones from db. Hidden
+            // categories are listed too, since the library is the only place to put entries in them
+            val categories = getCategories.await().filterNot(Category::isSystemCategory)
 
             val mangaCategoryIds = mangaList.map { getCategoryIds(it) }
             val common = mangaCategoryIds.reduceOrNull { set1, set2 -> set1 intersect set2 }.orEmpty()

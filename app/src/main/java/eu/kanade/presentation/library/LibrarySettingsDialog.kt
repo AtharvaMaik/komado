@@ -224,6 +224,23 @@ private val displayModes = listOf(
     MR.strings.action_display_list to LibraryDisplayMode.List,
 )
 
+private val gridSpacings = listOf(
+    MR.strings.library_grid_spacing_compact to LibraryPreferences.GridSpacing.Compact,
+    MR.strings.library_grid_spacing_comfortable to LibraryPreferences.GridSpacing.Comfortable,
+)
+
+private val coverCornerRadii = listOf(
+    MR.strings.library_cover_corners_square to LibraryPreferences.CoverCornerRadius.Square,
+    MR.strings.library_cover_corners_small to LibraryPreferences.CoverCornerRadius.Small,
+    MR.strings.library_cover_corners_medium to LibraryPreferences.CoverCornerRadius.Medium,
+    MR.strings.library_cover_corners_large to LibraryPreferences.CoverCornerRadius.Large,
+)
+
+private val continueReadingPositions = listOf(
+    MR.strings.position_left to LibraryPreferences.ContinueReadingButtonPosition.Start,
+    MR.strings.position_right to LibraryPreferences.ContinueReadingButtonPosition.End,
+)
+
 @Composable
 private fun ColumnScope.DisplayPage(
     viewModel: LibrarySettingsViewModel,
@@ -262,6 +279,28 @@ private fun ColumnScope.DisplayPage(
             onChange = columnPreference::set,
             pillColor = MaterialTheme.colorScheme.surfaceContainerHighest,
         )
+
+        val gridSpacing by viewModel.libraryPreferences.gridSpacing.collectAsState()
+        SettingsChipRow(MR.strings.pref_library_grid_spacing) {
+            gridSpacings.forEach { (titleRes, spacing) ->
+                FilterChip(
+                    selected = gridSpacing == spacing,
+                    onClick = { viewModel.libraryPreferences.gridSpacing.set(spacing) },
+                    label = { Text(stringResource(titleRes)) },
+                )
+            }
+        }
+
+        val coverCornerRadius by viewModel.libraryPreferences.coverCornerRadius.collectAsState()
+        SettingsChipRow(MR.strings.pref_library_cover_corners) {
+            coverCornerRadii.forEach { (titleRes, radius) ->
+                FilterChip(
+                    selected = coverCornerRadius == radius,
+                    onClick = { viewModel.libraryPreferences.coverCornerRadius.set(radius) },
+                    label = { Text(stringResource(titleRes)) },
+                )
+            }
+        }
     }
 
     HeadingItem(MR.strings.overlay_header)
@@ -285,6 +324,19 @@ private fun ColumnScope.DisplayPage(
         label = stringResource(MR.strings.action_display_show_continue_reading_button),
         pref = viewModel.libraryPreferences.showContinueReadingButton,
     )
+    val showContinueReadingButton by viewModel.libraryPreferences.showContinueReadingButton.collectAsState()
+    if (showContinueReadingButton && displayMode != LibraryDisplayMode.List) {
+        val position by viewModel.libraryPreferences.continueReadingButtonPosition.collectAsState()
+        SettingsChipRow(MR.strings.pref_continue_reading_button_position) {
+            continueReadingPositions.forEach { (titleRes, value) ->
+                FilterChip(
+                    selected = position == value,
+                    onClick = { viewModel.libraryPreferences.continueReadingButtonPosition.set(value) },
+                    label = { Text(stringResource(titleRes)) },
+                )
+            }
+        }
+    }
 
     HeadingItem(MR.strings.tabs_header)
     CheckboxItem(

@@ -30,6 +30,7 @@ import tachiyomi.domain.category.interactor.RenameCategory
 import tachiyomi.domain.category.interactor.ReorderCategory
 import tachiyomi.domain.category.model.Category
 import tachiyomi.domain.category.model.CategoryTree
+import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.i18n.MR
 import kotlin.time.Duration.Companion.seconds
 
@@ -44,6 +45,7 @@ class CategoryViewModel(
     private val reorderCategory: ReorderCategory,
     private val renameCategory: RenameCategory,
     private val moveCategory: MoveCategory,
+    private val libraryPreferences: LibraryPreferences,
 ) : ViewModel() {
 
     private val _events: Channel<CategoryEvent> = Channel()
@@ -53,10 +55,12 @@ class CategoryViewModel(
 
     val state: StateFlow<CategoryScreenState> = combine(
         getCategoryTree.subscribe(),
+        libraryPreferences.hiddenCategories.changes(),
         dialog,
-    ) { tree, dialog ->
+    ) { tree, hiddenIds, dialog ->
         CategoryScreenState.Success(
             tree = tree,
+            hiddenIds = hiddenIds.mapNotNullTo(HashSet()) { it.toLongOrNull() },
             dialog = dialog,
         )
     }
@@ -109,6 +113,12 @@ class CategoryViewModel(
         }
     }
 
+    fun toggleHidden(category: Category) {
+        val id = category.id.toString()
+        val hiddenIds = libraryPreferences.hiddenCategories.get()
+        libraryPreferences.hiddenCategories.set(if (id in hiddenIds) hiddenIds - id else hiddenIds + id)
+    }
+
     fun showDialog(dialog: CategoryDialog) {
         this.dialog.update { dialog }
     }
@@ -138,6 +148,8 @@ sealed interface CategoryScreenState {
     @Immutable
     data class Success(
         val tree: CategoryTree,
+        /** Categories hidden from the library. */
+        val hiddenIds: Set<Long> = emptySet(),
         val dialog: CategoryDialog? = null,
     ) : CategoryScreenState {
 

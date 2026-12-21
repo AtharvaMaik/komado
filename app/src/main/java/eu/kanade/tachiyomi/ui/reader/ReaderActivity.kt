@@ -15,7 +15,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.compose.foundation.background
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -44,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
@@ -71,6 +72,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import dev.zacsweers.metro.Inject
 import eu.kanade.domain.base.BasePreferences
+import eu.kanade.presentation.manga.components.MangaCoverTheme
 import eu.kanade.presentation.reader.DisplayRefreshHost
 import eu.kanade.presentation.reader.OrientationSelectDialog
 import eu.kanade.presentation.reader.ReaderContentOverlay
@@ -231,7 +233,15 @@ class ReaderActivity : BaseActivity() {
                 }
             val navigation = settingsViewModel.navigation.collectAsState().value
 
-            val backgroundColor = remember(general.theme) { Color(baseContext.readerBackgroundColor(general.theme)) }
+            val themeBackgroundColor = remember(general.theme) {
+                Color(baseContext.readerBackgroundColor(general.theme))
+            }
+            val pageBackgroundColor by viewModel.pageBackgroundColor.collectAsState()
+            // Read only while drawing, so a fading page colour doesn't recompose the reader
+            val backgroundColor = animateColorAsState(
+                targetValue = pageBackgroundColor?.let(::Color) ?: themeBackgroundColor,
+                label = "readerBackground",
+            )
             val colorOverlayBlendMode = remember(colorOverlayMode) {
                 ReaderPreferences.ColorFilterMode.getOrNull(colorOverlayMode)?.second
             }
@@ -256,7 +266,7 @@ class ReaderActivity : BaseActivity() {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(backgroundColor)
+                    .drawBehind { drawRect(backgroundColor.value) }
                     .onPreviewKeyEvent { onKeyEvent(it, keyEasing, keyScope) }
                     .focusRequester(focusRequester)
                     .focusable()
@@ -309,7 +319,9 @@ class ReaderActivity : BaseActivity() {
 
                 ReaderNavigationOverlay(state = navigationOverlayState)
 
-                AppBars(state = state)
+                MangaCoverTheme(manga = state.manga) {
+                    AppBars(state = state)
+                }
             }
 
             if (state.isLoadingAdjacentChapter) {
@@ -331,12 +343,14 @@ class ReaderActivity : BaseActivity() {
             val onDismissRequest = viewModel::closeDialog
             when (val dialog = state.dialog) {
                 is ReaderViewModel.Dialog.Settings -> {
-                    ReaderSettingsDialog(
-                        onDismissRequest = onDismissRequest,
-                        onShowMenus = { setMenuVisibility(true) },
-                        onHideMenus = { setMenuVisibility(false) },
-                        viewModel = settingsViewModel,
-                    )
+                    MangaCoverTheme(manga = state.manga) {
+                        ReaderSettingsDialog(
+                            onDismissRequest = onDismissRequest,
+                            onShowMenus = { setMenuVisibility(true) },
+                            onHideMenus = { setMenuVisibility(false) },
+                            viewModel = settingsViewModel,
+                        )
+                    }
                 }
                 is ReaderViewModel.Dialog.ReadingModeSelect -> {
                     ReadingModeSelectDialog(

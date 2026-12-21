@@ -54,6 +54,13 @@ class CategoryTreeTest {
     }
 
     @Test
+    fun `leaves out categories with everything nested in them`() {
+        val visible = tree.without(setOf(3L))
+        visible.categories.map { it.id } shouldContainExactly listOf(0L, 1L, 2L, 5L)
+        visible.children(1).map { it.id } shouldContainExactly listOf(5L)
+    }
+
+    @Test
     fun `finds descendants`() {
         tree.descendantIds(1) shouldBe setOf(3L, 4L, 5L)
         tree.isDescendant(categoryId = 4, ancestorId = 1) shouldBe true

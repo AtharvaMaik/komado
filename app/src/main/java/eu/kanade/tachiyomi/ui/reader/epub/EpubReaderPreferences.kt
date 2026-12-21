@@ -101,7 +101,9 @@ class EpubReaderPreferences(
             ReaderPreferences.ReaderTheme.WHITE -> Theme.LIGHT
             ReaderPreferences.ReaderTheme.BLACK -> Theme.BLACK
             ReaderPreferences.ReaderTheme.GRAY -> Theme.DARK
-            ReaderPreferences.ReaderTheme.AUTOMATIC -> if (context.isNightMode()) Theme.DARK else Theme.LIGHT
+            ReaderPreferences.ReaderTheme.AUTOMATIC,
+            ReaderPreferences.ReaderTheme.MATCH_PAGE,
+            -> if (context.isNightMode()) Theme.DARK else Theme.LIGHT
         }
     }
 

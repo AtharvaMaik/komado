@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -42,6 +43,7 @@ import tachiyomi.presentation.core.i18n.stringResource
 
 internal fun LazyGridScope.libraryFolderGridItems(
     folders: List<LibraryFolder>,
+    coverShape: Shape,
     onClickFolder: (Category) -> Unit,
 ) {
     items(
@@ -50,7 +52,7 @@ internal fun LazyGridScope.libraryFolderGridItems(
         contentType = { "library_folder_grid_item" },
     ) { index ->
         val folder = folders[index]
-        LibraryFolderGridItem(folder = folder, onClick = { onClickFolder(folder.category) })
+        LibraryFolderGridItem(folder = folder, coverShape = coverShape, onClick = { onClickFolder(folder.category) })
     }
 }
 
@@ -71,6 +73,7 @@ internal fun LazyListScope.libraryFolderListItems(
 @Composable
 private fun LibraryFolderGridItem(
     folder: LibraryFolder,
+    coverShape: Shape,
     onClick: () -> Unit,
 ) {
     Column(
@@ -83,7 +86,7 @@ private fun LibraryFolderGridItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(MangaCover.Book.ratio)
-                .clip(MaterialTheme.shapes.extraSmall)
+                .clip(coverShape)
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh),
         ) {
             FolderCoverMosaic(folder)

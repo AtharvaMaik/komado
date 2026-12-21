@@ -1404,7 +1404,9 @@ open class WebGpuViewer(
             }
         }
 
-        val backgroundColor = if (general.automaticBackground) null else readerBackgroundColor()
+        // Without a colour, the renderer picks one from each page, as it does for the automatic background
+        val samplesBackground = general.automaticBackground || general.matchPageBackground
+        val backgroundColor = if (samplesBackground) null else readerBackgroundColor()
 
         // SDR only: HDR skips Image's tone mapping; a gain map may need float textures.
         var previewing = streaming && !dec.isHdr && dec.hdrKind != ImageDecoder.HdrKind.GAINMAP

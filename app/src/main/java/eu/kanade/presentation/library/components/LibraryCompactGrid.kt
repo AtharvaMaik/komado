@@ -26,13 +26,15 @@ internal fun LibraryCompactGrid(
     folders: List<LibraryFolder> = emptyList(),
     onClickFolder: (Category) -> Unit = {},
 ) {
+    val style = rememberLibraryItemStyle()
     LazyLibraryGrid(
         modifier = Modifier.fillMaxSize(),
         columns = columns,
         contentPadding = contentPadding,
+        spacing = style.gridSpacing,
     ) {
         globalSearchItem(searchQuery, onGlobalSearchClicked)
-        libraryFolderGridItems(folders, onClickFolder)
+        libraryFolderGridItems(folders, style.coverShape, onClickFolder)
 
         items(
             items = items,
@@ -50,6 +52,7 @@ internal fun LibraryCompactGrid(
                     url = manga.thumbnailUrl,
                     lastModified = manga.coverLastModified,
                 ),
+                coverShape = style.coverShape,
                 coverBadgeStart = {
                     DownloadsBadge(count = libraryItem.badges.downloadCount)
                     UnreadBadge(count = libraryItem.badges.unreadCount)
@@ -67,6 +70,7 @@ internal fun LibraryCompactGrid(
                 } else {
                     null
                 },
+                continueReadingAtStart = style.continueReadingAtStart,
             )
         }
     }

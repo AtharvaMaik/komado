@@ -302,6 +302,9 @@ class ReaderPreferences(
         BLACK(1),
         GRAY(2),
         AUTOMATIC(3),
+
+        /** The colour around the page on screen, sampled from its edges. */
+        MATCH_PAGE(4),
         ;
 
         companion object {

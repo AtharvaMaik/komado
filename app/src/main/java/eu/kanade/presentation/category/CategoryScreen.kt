@@ -38,6 +38,7 @@ fun CategoryScreen(
     onClickDelete: (Category) -> Unit,
     onClickCreateSubFolder: (Category) -> Unit,
     onClickMove: (Category) -> Unit,
+    onClickToggleHidden: (Category) -> Unit,
     onChangeOrder: (Category, Category) -> Unit,
     navigateUp: () -> Unit,
 ) {
@@ -67,12 +68,14 @@ fun CategoryScreen(
 
         CategoryContent(
             nodes = state.nodes,
+            hiddenIds = state.hiddenIds,
             lazyListState = lazyListState,
             paddingValues = paddingValues,
             onClickRename = onClickRename,
             onClickDelete = onClickDelete,
             onClickCreateSubFolder = onClickCreateSubFolder,
             onClickMove = onClickMove,
+            onClickToggleHidden = onClickToggleHidden,
             onChangeOrder = onChangeOrder,
         )
     }
@@ -81,12 +84,14 @@ fun CategoryScreen(
 @Composable
 private fun CategoryContent(
     nodes: List<CategoryTree.Node>,
+    hiddenIds: Set<Long>,
     lazyListState: LazyListState,
     paddingValues: PaddingValues,
     onClickRename: (Category) -> Unit,
     onClickDelete: (Category) -> Unit,
     onClickCreateSubFolder: (Category) -> Unit,
     onClickMove: (Category) -> Unit,
+    onClickToggleHidden: (Category) -> Unit,
     onChangeOrder: (Category, Category) -> Unit,
 ) {
     val nodesState = remember { nodes.toMutableStateList() }
@@ -123,10 +128,12 @@ private fun CategoryContent(
                     modifier = Modifier.animateItem(),
                     category = category,
                     depth = depth,
+                    isHidden = category.id in hiddenIds,
                     onRename = { onClickRename(category) },
                     onDelete = { onClickDelete(category) },
                     onCreateSubFolder = { onClickCreateSubFolder(category) },
                     onMove = { onClickMove(category) },
+                    onToggleHidden = { onClickToggleHidden(category) },
                 )
             }
         }

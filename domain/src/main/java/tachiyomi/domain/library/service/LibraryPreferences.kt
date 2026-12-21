@@ -66,6 +66,24 @@ class LibraryPreferences(
         false,
     )
 
+    val continueReadingButtonPosition: Preference<ContinueReadingButtonPosition> = preferenceStore.getEnum(
+        "display_continue_reading_button_position",
+        ContinueReadingButtonPosition.End,
+    )
+
+    val coverCornerRadius: Preference<CoverCornerRadius> = preferenceStore.getEnum(
+        "library_cover_corner_radius",
+        CoverCornerRadius.Medium,
+    )
+
+    val gridSpacing: Preference<GridSpacing> = preferenceStore.getEnum("library_grid_spacing", GridSpacing.Compact)
+
+    /** Colours the manga page and the reader's menus from the entry's cover. */
+    val coverBasedColors: Preference<Boolean> = preferenceStore.getBoolean("cover_based_colors", false)
+
+    /** Shows a wide cover whole in the manga page header instead of cropping it to a book cover. */
+    val panoramaCovers: Preference<Boolean> = preferenceStore.getBoolean("panorama_covers", false)
+
     val markDuplicateReadChapterAsRead: Preference<Set<String>> = preferenceStore.getStringSet(
         "mark_duplicate_read_chapter_read",
         emptySet(),
@@ -134,6 +152,12 @@ class LibraryPreferences(
     val categoryTabs: Preference<Boolean> = preferenceStore.getBoolean("display_category_tabs", true)
 
     val categoryNumberOfItems: Preference<Boolean> = preferenceStore.getBoolean("display_number_of_items", false)
+
+    /** Categories left out of the library's tabs and folders, which still update and stay in category management. */
+    val hiddenCategories: Preference<Set<String>> = preferenceStore.getStringSet(
+        HIDDEN_CATEGORIES_PREF_KEY,
+        emptySet(),
+    )
 
     val categoriesAsFolders: Preference<Boolean> = preferenceStore.getBoolean("display_categories_as_folders", false)
 
@@ -234,6 +258,23 @@ class LibraryPreferences(
 
     // endregion
 
+    enum class ContinueReadingButtonPosition {
+        Start,
+        End,
+    }
+
+    enum class CoverCornerRadius {
+        Square,
+        Small,
+        Medium,
+        Large,
+    }
+
+    enum class GridSpacing {
+        Compact,
+        Comfortable,
+    }
+
     enum class ChapterSwipeAction {
         ToggleRead,
         ToggleBookmark,
@@ -257,10 +298,12 @@ class LibraryPreferences(
         const val DEFAULT_CATEGORY_PREF_KEY = "default_category"
         private const val LIBRARY_UPDATE_CATEGORIES_PREF_KEY = "library_update_categories"
         private const val LIBRARY_UPDATE_CATEGORIES_EXCLUDE_PREF_KEY = "library_update_categories_exclude"
+        private const val HIDDEN_CATEGORIES_PREF_KEY = "library_hidden_categories"
         val categoryPreferenceKeys = setOf(
             DEFAULT_CATEGORY_PREF_KEY,
             LIBRARY_UPDATE_CATEGORIES_PREF_KEY,
             LIBRARY_UPDATE_CATEGORIES_EXCLUDE_PREF_KEY,
+            HIDDEN_CATEGORIES_PREF_KEY,
         )
     }
 }

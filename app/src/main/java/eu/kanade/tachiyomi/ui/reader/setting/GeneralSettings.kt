@@ -25,4 +25,7 @@ data class GeneralSettings(
 ) {
     val automaticBackground: Boolean
         get() = theme == ReaderPreferences.ReaderTheme.AUTOMATIC
+
+    val matchPageBackground: Boolean
+        get() = theme == ReaderPreferences.ReaderTheme.MATCH_PAGE
 }

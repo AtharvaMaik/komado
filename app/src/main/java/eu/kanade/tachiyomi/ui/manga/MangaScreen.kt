@@ -28,6 +28,7 @@ import eu.kanade.presentation.manga.EditCoverAction
 import eu.kanade.presentation.manga.MangaScreen
 import eu.kanade.presentation.manga.components.DeleteChaptersDialog
 import eu.kanade.presentation.manga.components.MangaCoverDialog
+import eu.kanade.presentation.manga.components.MangaCoverTheme
 import eu.kanade.presentation.manga.components.ScanlatorFilterDialog
 import eu.kanade.presentation.manga.components.SetIntervalDialog
 import eu.kanade.presentation.more.settings.screen.SettingsTrackingScreen
@@ -107,208 +108,210 @@ fun MangaScreen(
         }
     }
 
-    MangaScreen(
-        state = successState,
-        snackbarHostState = viewModel.snackbarHostState,
-        nextUpdate = successState.manga.expectedNextUpdate,
-        isTabletUi = isTabletUi(),
-        chapterSwipeStartAction = viewModel.chapterSwipeStartAction,
-        chapterSwipeEndAction = viewModel.chapterSwipeEndAction,
-        navigateUp = navigator::pop,
-        onChapterClicked = { openChapter(context, it) },
-        onDownloadChapter = viewModel::runChapterDownloadActions.takeIf { !successState.source.isLocalOrStub() },
-        downloadProgressProvider = viewModel::getDownloadProgress,
-        onAddToLibraryClicked = {
-            if (successState.manga.favorite) {
-                viewModel.showRemoveFromLibraryDialog()
-            } else {
-                viewModel.toggleFavorite()
-            }
-            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-        },
-        onWebViewClicked = {
-            openMangaInWebView(
-                navigator,
-                viewModel.manga,
-                viewModel.source,
-            )
-        }.takeIf { isHttpSource },
-        onWebViewLongClicked = {
-            copyMangaUrl(
-                context,
-                viewModel.manga,
-                viewModel.source,
-            )
-        }.takeIf { isHttpSource },
-        onTrackingClicked = {
-            if (!successState.hasLoggedInTrackers) {
-                navigator.openSettings(SettingsTrackingScreen, isTabletUi)
-            } else {
-                navigator.push(
-                    TrackInfoDialogRoute(
-                        mangaId = successState.manga.id,
-                        mangaTitle = successState.manga.title,
-                        sourceId = successState.source.id,
-                    ),
+    MangaCoverTheme(manga = successState.manga) {
+        MangaScreen(
+            state = successState,
+            snackbarHostState = viewModel.snackbarHostState,
+            nextUpdate = successState.manga.expectedNextUpdate,
+            isTabletUi = isTabletUi(),
+            chapterSwipeStartAction = viewModel.chapterSwipeStartAction,
+            chapterSwipeEndAction = viewModel.chapterSwipeEndAction,
+            navigateUp = navigator::pop,
+            onChapterClicked = { openChapter(context, it) },
+            onDownloadChapter = viewModel::runChapterDownloadActions.takeIf { !successState.source.isLocalOrStub() },
+            downloadProgressProvider = viewModel::getDownloadProgress,
+            onAddToLibraryClicked = {
+                if (successState.manga.favorite) {
+                    viewModel.showRemoveFromLibraryDialog()
+                } else {
+                    viewModel.toggleFavorite()
+                }
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            },
+            onWebViewClicked = {
+                openMangaInWebView(
+                    navigator,
+                    viewModel.manga,
+                    viewModel.source,
+                )
+            }.takeIf { isHttpSource },
+            onWebViewLongClicked = {
+                copyMangaUrl(
+                    context,
+                    viewModel.manga,
+                    viewModel.source,
+                )
+            }.takeIf { isHttpSource },
+            onTrackingClicked = {
+                if (!successState.hasLoggedInTrackers) {
+                    navigator.openSettings(SettingsTrackingScreen, isTabletUi)
+                } else {
+                    navigator.push(
+                        TrackInfoDialogRoute(
+                            mangaId = successState.manga.id,
+                            mangaTitle = successState.manga.title,
+                            sourceId = successState.source.id,
+                        ),
+                    )
+                }
+            },
+            onTagSearch = { performGenreSearch(navigator, resultEventBus, it, viewModel.source!!) },
+            onFilterButtonClicked = viewModel::showSettingsDialog,
+            onRefresh = viewModel::fetchAllFromSource,
+            onContinueReading = { continueReading(context, viewModel.getNextUnreadChapter()) },
+            onSearch = { query, global -> performSearch(navigator, resultEventBus, query, global) },
+            onCoverClicked = viewModel::showCoverDialog,
+            onShareClicked = { shareManga(context, viewModel.manga, viewModel.source) }.takeIf { isHttpSource },
+            onDownloadActionClicked = viewModel::runDownloadAction.takeIf { !successState.source.isLocalOrStub() },
+            onEditCategoryClicked = viewModel::showChangeCategoryDialog.takeIf { successState.manga.favorite },
+            onEditFetchIntervalClicked = viewModel::showSetFetchIntervalDialog.takeIf {
+                successState.manga.favorite
+            },
+            onMigrateClicked = {
+                navigator.push(MigrationConfigRoute(successState.manga.id))
+            }.takeIf { successState.manga.favorite },
+            onEditNotesClicked = { navigator.push(MangaNotesRoute(mangaId = successState.manga.id)) },
+            onMultiBookmarkClicked = viewModel::bookmarkChapters,
+            onMultiMarkAsReadClicked = viewModel::markChaptersRead,
+            onMarkPreviousAsReadClicked = viewModel::markPreviousChapterRead,
+            onMultiDeleteClicked = viewModel::showDeleteChapterDialog,
+            onChapterSwipe = viewModel::chapterSwipe,
+            onChapterSelected = viewModel::toggleSelection,
+            onAllChapterSelected = viewModel::toggleAllSelection,
+            onInvertSelection = viewModel::invertSelection,
+        )
+
+        var showScanlatorsDialog by remember { mutableStateOf(false) }
+
+        val onDismissRequest = { viewModel.dismissDialog() }
+        when (val dialog = successState.dialog) {
+            null -> {}
+            MangaViewModel.Dialog.RemoveFromLibrary -> {
+                RemoveMangaDialog(
+                    onDismissRequest = onDismissRequest,
+                    onConfirm = {
+                        if (successState.manga.favorite) viewModel.toggleFavorite()
+                    },
+                    mangaToRemove = successState.manga,
                 )
             }
-        },
-        onTagSearch = { performGenreSearch(navigator, resultEventBus, it, viewModel.source!!) },
-        onFilterButtonClicked = viewModel::showSettingsDialog,
-        onRefresh = viewModel::fetchAllFromSource,
-        onContinueReading = { continueReading(context, viewModel.getNextUnreadChapter()) },
-        onSearch = { query, global -> performSearch(navigator, resultEventBus, query, global) },
-        onCoverClicked = viewModel::showCoverDialog,
-        onShareClicked = { shareManga(context, viewModel.manga, viewModel.source) }.takeIf { isHttpSource },
-        onDownloadActionClicked = viewModel::runDownloadAction.takeIf { !successState.source.isLocalOrStub() },
-        onEditCategoryClicked = viewModel::showChangeCategoryDialog.takeIf { successState.manga.favorite },
-        onEditFetchIntervalClicked = viewModel::showSetFetchIntervalDialog.takeIf {
-            successState.manga.favorite
-        },
-        onMigrateClicked = {
-            navigator.push(MigrationConfigRoute(successState.manga.id))
-        }.takeIf { successState.manga.favorite },
-        onEditNotesClicked = { navigator.push(MangaNotesRoute(mangaId = successState.manga.id)) },
-        onMultiBookmarkClicked = viewModel::bookmarkChapters,
-        onMultiMarkAsReadClicked = viewModel::markChaptersRead,
-        onMarkPreviousAsReadClicked = viewModel::markPreviousChapterRead,
-        onMultiDeleteClicked = viewModel::showDeleteChapterDialog,
-        onChapterSwipe = viewModel::chapterSwipe,
-        onChapterSelected = viewModel::toggleSelection,
-        onAllChapterSelected = viewModel::toggleAllSelection,
-        onInvertSelection = viewModel::invertSelection,
-    )
-
-    var showScanlatorsDialog by remember { mutableStateOf(false) }
-
-    val onDismissRequest = { viewModel.dismissDialog() }
-    when (val dialog = successState.dialog) {
-        null -> {}
-        MangaViewModel.Dialog.RemoveFromLibrary -> {
-            RemoveMangaDialog(
-                onDismissRequest = onDismissRequest,
-                onConfirm = {
-                    if (successState.manga.favorite) viewModel.toggleFavorite()
-                },
-                mangaToRemove = successState.manga,
-            )
-        }
-        is MangaViewModel.Dialog.ChangeCategory -> {
-            ChangeCategoryDialog(
-                initialSelection = dialog.initialSelection,
-                onDismissRequest = onDismissRequest,
-                onEditCategories = { navigator.push(CategoryRoute) },
-                onConfirm = { include, _ ->
-                    viewModel.moveMangaToCategoriesAndAddToLibrary(dialog.manga, include)
-                },
-            )
-        }
-        is MangaViewModel.Dialog.DeleteChapters -> {
-            DeleteChaptersDialog(
-                onDismissRequest = onDismissRequest,
-                onConfirm = {
-                    viewModel.toggleAllSelection(false)
-                    viewModel.deleteChapters(dialog.chapters)
-                },
-            )
-        }
-
-        is MangaViewModel.Dialog.DuplicateManga -> {
-            DuplicateMangaDialog(
-                duplicates = dialog.duplicates,
-                onDismissRequest = onDismissRequest,
-                onConfirm = { viewModel.toggleFavorite(onRemoved = {}, checkDuplicate = false) },
-                onOpenManga = { navigator.push(MangaRoute(it.id)) },
-                onMigrate = { viewModel.showMigrateDialog(it) },
-            )
-        }
-
-        is MangaViewModel.Dialog.Migrate -> {
-            MigrateMangaDialog(
-                current = dialog.current,
-                target = dialog.target,
-                // Initiated from the context of [dialog.target] so we show [dialog.current].
-                onClickTitle = { navigator.push(MangaRoute(dialog.current.id)) },
-                onDismissRequest = onDismissRequest,
-            )
-        }
-        MangaViewModel.Dialog.SettingsSheet -> ChapterSettingsDialog(
-            onDismissRequest = onDismissRequest,
-            manga = successState.manga,
-            downloadedOnly = successState.downloadedOnly,
-            onDownloadFilterChanged = viewModel::setDownloadedFilter,
-            onUnreadFilterChanged = viewModel::setUnreadFilter,
-            onBookmarkedFilterChanged = viewModel::setBookmarkedFilter,
-            onSortModeChanged = viewModel::setSorting,
-            onDisplayModeChanged = viewModel::setDisplayMode,
-            onChapterThumbnailChanged = viewModel::setChapterThumbnail,
-            onSetAsDefault = viewModel::setCurrentSettingsAsDefault,
-            onResetToDefault = viewModel::resetToDefaultSettings,
-            scanlatorFilterActive = successState.scanlatorFilterActive,
-            onScanlatorFilterClicked = { showScanlatorsDialog = true },
-        )
-        MangaViewModel.Dialog.FullCover -> {
-            val vm =
-                assistedMetroViewModel<MangaCoverViewModel, MangaCoverViewModel.Factory> {
-                    create(mangaId = mangaId)
-                }
-            val manga by vm.state.collectAsStateWithLifecycle()
-            if (manga != null) {
-                val getContent = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) {
-                    if (it == null) return@rememberLauncherForActivityResult
-                    vm.editCover(context, it)
-                }
-                val requestStoragePermission =
-                    rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-                        if (granted) {
-                            vm.saveCover(context)
-                        } else {
-                            context.toast(MR.strings.missing_storage_permission)
-                        }
-                    }
-                MangaCoverDialog(
-                    manga = manga!!,
-                    snackbarHostState = vm.snackbarHostState,
-                    isCustomCover = remember(manga) { vm.hasCustomCover() },
-                    onShareClick = { vm.shareCover(context) },
-                    onSaveClick = {
-                        if (context.hasLegacyStoragePermission()) {
-                            vm.saveCover(context)
-                        } else {
-                            requestStoragePermission.launch(LEGACY_STORAGE_PERMISSION)
-                        }
+            is MangaViewModel.Dialog.ChangeCategory -> {
+                ChangeCategoryDialog(
+                    initialSelection = dialog.initialSelection,
+                    onDismissRequest = onDismissRequest,
+                    onEditCategories = { navigator.push(CategoryRoute) },
+                    onConfirm = { include, _ ->
+                        viewModel.moveMangaToCategoriesAndAddToLibrary(dialog.manga, include)
                     },
-                    onEditClick = {
-                        when (it) {
-                            EditCoverAction.EDIT -> getContent.launchOrToast(context, "image/*")
-                            EditCoverAction.DELETE -> vm.deleteCustomCover(context)
-                            EditCoverAction.ADD_TO_LIBRARY -> vm.addToLibraryWarning(context)
-                        }
+                )
+            }
+            is MangaViewModel.Dialog.DeleteChapters -> {
+                DeleteChaptersDialog(
+                    onDismissRequest = onDismissRequest,
+                    onConfirm = {
+                        viewModel.toggleAllSelection(false)
+                        viewModel.deleteChapters(dialog.chapters)
                     },
+                )
+            }
+
+            is MangaViewModel.Dialog.DuplicateManga -> {
+                DuplicateMangaDialog(
+                    duplicates = dialog.duplicates,
+                    onDismissRequest = onDismissRequest,
+                    onConfirm = { viewModel.toggleFavorite(onRemoved = {}, checkDuplicate = false) },
+                    onOpenManga = { navigator.push(MangaRoute(it.id)) },
+                    onMigrate = { viewModel.showMigrateDialog(it) },
+                )
+            }
+
+            is MangaViewModel.Dialog.Migrate -> {
+                MigrateMangaDialog(
+                    current = dialog.current,
+                    target = dialog.target,
+                    // Initiated from the context of [dialog.target] so we show [dialog.current].
+                    onClickTitle = { navigator.push(MangaRoute(dialog.current.id)) },
                     onDismissRequest = onDismissRequest,
                 )
-            } else {
-                LoadingScreen(Modifier.systemBarsPadding())
+            }
+            MangaViewModel.Dialog.SettingsSheet -> ChapterSettingsDialog(
+                onDismissRequest = onDismissRequest,
+                manga = successState.manga,
+                downloadedOnly = successState.downloadedOnly,
+                onDownloadFilterChanged = viewModel::setDownloadedFilter,
+                onUnreadFilterChanged = viewModel::setUnreadFilter,
+                onBookmarkedFilterChanged = viewModel::setBookmarkedFilter,
+                onSortModeChanged = viewModel::setSorting,
+                onDisplayModeChanged = viewModel::setDisplayMode,
+                onChapterThumbnailChanged = viewModel::setChapterThumbnail,
+                onSetAsDefault = viewModel::setCurrentSettingsAsDefault,
+                onResetToDefault = viewModel::resetToDefaultSettings,
+                scanlatorFilterActive = successState.scanlatorFilterActive,
+                onScanlatorFilterClicked = { showScanlatorsDialog = true },
+            )
+            MangaViewModel.Dialog.FullCover -> {
+                val vm =
+                    assistedMetroViewModel<MangaCoverViewModel, MangaCoverViewModel.Factory> {
+                        create(mangaId = mangaId)
+                    }
+                val manga by vm.state.collectAsStateWithLifecycle()
+                if (manga != null) {
+                    val getContent = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) {
+                        if (it == null) return@rememberLauncherForActivityResult
+                        vm.editCover(context, it)
+                    }
+                    val requestStoragePermission =
+                        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+                            if (granted) {
+                                vm.saveCover(context)
+                            } else {
+                                context.toast(MR.strings.missing_storage_permission)
+                            }
+                        }
+                    MangaCoverDialog(
+                        manga = manga!!,
+                        snackbarHostState = vm.snackbarHostState,
+                        isCustomCover = remember(manga) { vm.hasCustomCover() },
+                        onShareClick = { vm.shareCover(context) },
+                        onSaveClick = {
+                            if (context.hasLegacyStoragePermission()) {
+                                vm.saveCover(context)
+                            } else {
+                                requestStoragePermission.launch(LEGACY_STORAGE_PERMISSION)
+                            }
+                        },
+                        onEditClick = {
+                            when (it) {
+                                EditCoverAction.EDIT -> getContent.launchOrToast(context, "image/*")
+                                EditCoverAction.DELETE -> vm.deleteCustomCover(context)
+                                EditCoverAction.ADD_TO_LIBRARY -> vm.addToLibraryWarning(context)
+                            }
+                        },
+                        onDismissRequest = onDismissRequest,
+                    )
+                } else {
+                    LoadingScreen(Modifier.systemBarsPadding())
+                }
+            }
+            is MangaViewModel.Dialog.SetFetchInterval -> {
+                SetIntervalDialog(
+                    interval = dialog.manga.fetchInterval,
+                    nextUpdate = dialog.manga.expectedNextUpdate,
+                    onDismissRequest = onDismissRequest,
+                    onValueChanged = { interval: Int -> viewModel.setFetchInterval(dialog.manga, interval) }
+                        .takeIf { viewModel.isUpdateIntervalEnabled },
+                )
             }
         }
-        is MangaViewModel.Dialog.SetFetchInterval -> {
-            SetIntervalDialog(
-                interval = dialog.manga.fetchInterval,
-                nextUpdate = dialog.manga.expectedNextUpdate,
-                onDismissRequest = onDismissRequest,
-                onValueChanged = { interval: Int -> viewModel.setFetchInterval(dialog.manga, interval) }
-                    .takeIf { viewModel.isUpdateIntervalEnabled },
+
+        if (showScanlatorsDialog) {
+            ScanlatorFilterDialog(
+                availableScanlators = successState.availableScanlators,
+                excludedScanlators = successState.excludedScanlators,
+                onDismissRequest = { showScanlatorsDialog = false },
+                onConfirm = viewModel::setExcludedScanlators,
             )
         }
-    }
-
-    if (showScanlatorsDialog) {
-        ScanlatorFilterDialog(
-            availableScanlators = successState.availableScanlators,
-            excludedScanlators = successState.excludedScanlators,
-            onDismissRequest = { showScanlatorsDialog = false },
-            onConfirm = viewModel::setExcludedScanlators,
-        )
     }
 }
 

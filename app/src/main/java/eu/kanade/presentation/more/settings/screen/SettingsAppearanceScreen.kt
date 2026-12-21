@@ -23,6 +23,7 @@ import kotlinx.serialization.Serializable
 import mihon.app.di.appGraph
 import mihon.core.navigation.AppLanguageRoute
 import mihon.core.navigation.LocalNavigator
+import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
@@ -43,6 +44,7 @@ data object SettingsAppearanceScreen : SearchableSettings {
         return listOf(
             getThemeGroup(uiPreferences = uiPreferences),
             getDisplayGroup(uiPreferences = uiPreferences),
+            getEntryPageGroup(libraryPreferences = remember { context.appGraph.libraryPreferences }),
         )
     }
 
@@ -154,6 +156,25 @@ data object SettingsAppearanceScreen : SearchableSettings {
                 Preference.PreferenceItem.SwitchPreference(
                     preference = uiPreferences.imagesInDescription,
                     title = stringResource(MR.strings.pref_display_images_description),
+                ),
+            ),
+        )
+    }
+
+    @Composable
+    private fun getEntryPageGroup(libraryPreferences: LibraryPreferences): Preference.PreferenceGroup {
+        return Preference.PreferenceGroup(
+            title = stringResource(MR.strings.pref_category_entry_page),
+            preferenceItems = listOf(
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = libraryPreferences.coverBasedColors,
+                    title = stringResource(MR.strings.pref_cover_based_colors),
+                    subtitle = stringResource(MR.strings.pref_cover_based_colors_summary),
+                ),
+                Preference.PreferenceItem.SwitchPreference(
+                    preference = libraryPreferences.panoramaCovers,
+                    title = stringResource(MR.strings.pref_panorama_covers),
+                    subtitle = stringResource(MR.strings.pref_panorama_covers_summary),
                 ),
             ),
         )

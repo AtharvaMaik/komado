@@ -7,6 +7,7 @@ import androidx.compose.animation.graphics.res.animatedVectorResource
 import androidx.compose.animation.graphics.res.rememberAnimatedVectorPainter
 import androidx.compose.animation.graphics.vector.AnimatedImageVector
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -37,6 +39,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,8 +49,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -55,6 +61,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -107,6 +114,7 @@ import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.clickableNoIndication
+import tachiyomi.presentation.core.util.collectAsState
 import tachiyomi.presentation.core.util.secondaryItemAlpha
 import kotlin.math.roundToInt
 import kotlin.time.Clock
@@ -149,9 +157,33 @@ fun MangaInfoBox(
                 .alpha(0.2f),
         )
 
+        val context = LocalContext.current
+        val panoramaCovers by remember { context.appGraph.libraryPreferences.panoramaCovers }.collectAsState()
+        // Known only once the cover loads, so a wide cover first shows as a book cover
+        var coverAspectRatio by remember(manga.id, manga.thumbnailUrl, manga.coverLastModified) {
+            mutableFloatStateOf(0f)
+        }
+        val onCoverSize: ((Size) -> Unit)? = if (panoramaCovers) {
+            { size -> if (size.isSpecified && size.height > 0f) coverAspectRatio = size.width / size.height }
+        } else {
+            null
+        }
+
         // Manga & source info
         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
-            if (!isTabletUi) {
+            if (panoramaCovers && coverAspectRatio > 1f) {
+                MangaAndSourceTitlesPanorama(
+                    appBarPadding = appBarPadding,
+                    coverAspectRatio = coverAspectRatio,
+                    manga = manga,
+                    source = source,
+                    sourceName = sourceName,
+                    isStubSource = isStubSource,
+                    onCoverClick = onCoverClick,
+                    onCoverSize = onCoverSize,
+                    doSearch = doSearch,
+                )
+            } else if (!isTabletUi) {
                 MangaAndSourceTitlesSmall(
                     appBarPadding = appBarPadding,
                     manga = manga,
@@ -159,6 +191,7 @@ fun MangaInfoBox(
                     sourceName = sourceName,
                     isStubSource = isStubSource,
                     onCoverClick = onCoverClick,
+                    onCoverSize = onCoverSize,
                     doSearch = doSearch,
                 )
             } else {
@@ -169,6 +202,7 @@ fun MangaInfoBox(
                     sourceName = sourceName,
                     isStubSource = isStubSource,
                     onCoverClick = onCoverClick,
+                    onCoverSize = onCoverSize,
                     doSearch = doSearch,
                 )
             }
@@ -346,6 +380,55 @@ fun ExpandableMangaDescription(
     }
 }
 
+/** The header for a wide cover, which shows whole across the top instead of cropped beside the titles. */
+@Composable
+private fun MangaAndSourceTitlesPanorama(
+    appBarPadding: Dp,
+    coverAspectRatio: Float,
+    manga: Manga,
+    source: Source,
+    sourceName: String,
+    isStubSource: Boolean,
+    onCoverClick: () -> Unit,
+    onCoverSize: ((Size) -> Unit)?,
+    doSearch: (query: String, global: Boolean) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, top = appBarPadding + 16.dp, end = 16.dp),
+    ) {
+        AsyncImage(
+            model = ImageRequest.Builder(LocalContext.current)
+                .data(manga)
+                .crossfade(true)
+                .build(),
+            contentDescription = stringResource(MR.strings.manga_cover),
+            contentScale = ContentScale.Crop,
+            onSuccess = onCoverSize?.let { { state -> it(state.painter.intrinsicSize) } },
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(coverAspectRatio.coerceAtMost(MAX_PANORAMA_ASPECT_RATIO))
+                .clip(MaterialTheme.shapes.medium)
+                .clickable(role = Role.Button, onClick = onCoverClick),
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        MangaContentInfo(
+            title = manga.title,
+            author = manga.author,
+            artist = manga.artist,
+            status = manga.status,
+            source = source,
+            sourceName = sourceName,
+            isStubSource = isStubSource,
+            doSearch = doSearch,
+        )
+    }
+}
+
+// Wider covers are cropped at the sides so the header stays a sensible height
+private const val MAX_PANORAMA_ASPECT_RATIO = 2.5f
+
 @Composable
 private fun MangaAndSourceTitlesLarge(
     appBarPadding: Dp,
@@ -354,6 +437,7 @@ private fun MangaAndSourceTitlesLarge(
     sourceName: String,
     isStubSource: Boolean,
     onCoverClick: () -> Unit,
+    onCoverSize: ((Size) -> Unit)?,
     doSearch: (query: String, global: Boolean) -> Unit,
 ) {
     Column(
@@ -370,6 +454,7 @@ private fun MangaAndSourceTitlesLarge(
                 .build(),
             contentDescription = stringResource(MR.strings.manga_cover),
             onClick = onCoverClick,
+            onImageSize = onCoverSize,
         )
         Spacer(modifier = Modifier.height(16.dp))
         MangaContentInfo(
@@ -394,6 +479,7 @@ private fun MangaAndSourceTitlesSmall(
     sourceName: String,
     isStubSource: Boolean,
     onCoverClick: () -> Unit,
+    onCoverSize: ((Size) -> Unit)?,
     doSearch: (query: String, global: Boolean) -> Unit,
 ) {
     Row(
@@ -413,6 +499,7 @@ private fun MangaAndSourceTitlesSmall(
                 .build(),
             contentDescription = stringResource(MR.strings.manga_cover),
             onClick = onCoverClick,
+            onImageSize = onCoverSize,
         )
         Column(
             verticalArrangement = Arrangement.spacedBy(2.dp),
