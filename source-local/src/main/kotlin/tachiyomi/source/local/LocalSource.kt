@@ -356,33 +356,84 @@ class LocalSource(
 
     /**
      * Copies the epub at [uri] into the local source folder as `<title>/<title>.epub`, with its details and cover.
-     * Returns null when there's no local source folder to copy it to.
+     * A book already there under that title is only touched as [onConflict] says.
      */
-    suspend fun importEpub(uri: Uri): SManga? = withContext(Dispatchers.IO) {
-        val baseDirectory = fileSystem.getBaseDirectory() ?: return@withContext null
+    suspend fun importEpub(
+        uri: Uri,
+        onConflict: EpubConflict = EpubConflict.Ask,
+    ): EpubImport = withContext(Dispatchers.IO) {
+        val baseDirectory = fileSystem.getBaseDirectory() ?: return@withContext EpubImport.NoFolder
         val pickedFile = UniFile.fromUri(context, uri) ?: error("Failed to open $uri")
         pickedFile.epubReader(context).use { epub ->
             val bookTitle = epub.packageDocument.getElementsByTag("dc:title").first()?.text()
                 ?.takeIf { it.isNotBlank() }
                 ?: pickedFile.nameWithoutExtension.orEmpty()
-            val name = DiskUtil.buildValidFilename(
-                bookTitle,
-                maxBytes = DiskUtil.MAX_FILE_NAME_BYTES - EPUB_EXTENSION.length,
-            )
-            val mangaDirectory = baseDirectory.createDirectory(name) ?: error("Failed to create $name")
-            val bookFileName = "$name$EPUB_EXTENSION"
-            val bookFile = mangaDirectory.findFile(bookFileName)
-                ?: mangaDirectory.createFile(bookFileName)
-                ?: error("Failed to create $bookFileName")
-            pickedFile.openInputStream().use { input ->
-                bookFile.openOutputStream().use { output -> input.copyTo(output) }
-            }
+            val titleName = buildBookName(bookTitle)
+            val titleDirectory = baseDirectory.findFile(titleName)
+            val isImported = titleDirectory?.findFile("$titleName$EPUB_EXTENSION") != null
+            if (isImported && onConflict == EpubConflict.Ask) return@withContext EpubImport.Exists(bookTitle)
 
-            SManga.create().apply {
+            // A folder of other books under the same title isn't added to
+            val needsOwnName = if (isImported) {
+                onConflict == EpubConflict.KeepBoth
+            } else {
+                titleDirectory?.listFiles().orEmpty().any(::isBookFile)
+            }
+            val name = if (needsOwnName) {
+                generateSequence(2) { it + 1 }
+                    .map { buildBookName(bookTitle, suffix = " ($it)") }
+                    .first { baseDirectory.findFile(it) == null }
+            } else {
+                titleName
+            }
+            copyBook(pickedFile, baseDirectory, name)
+
+            val manga = SManga.create().apply {
                 url = name
                 title = name
                 epub.fillMetadata(this, SChapter.create())
                 epub.getCoverImage()?.let { coverManager.update(this, epub.getInputStream(it)!!) }
+            }
+            EpubImport.Imported(manga)
+        }
+    }
+
+    private fun buildBookName(title: String, suffix: String = ""): String {
+        val maxBytes = DiskUtil.MAX_FILE_NAME_BYTES - EPUB_EXTENSION.length - suffix.length
+        return DiskUtil.buildValidFilename(title, maxBytes = maxBytes) + suffix
+    }
+
+    private fun isBookFile(file: UniFile): Boolean {
+        return file.isDirectory || Archive.isSupported(file) || file.extension.equals("epub", true)
+    }
+
+    /** Copies the book next to the one it replaces, which is only deleted once the new one is in place. */
+    private fun copyBook(source: UniFile, baseDirectory: UniFile, name: String) {
+        val isNewDirectory = baseDirectory.findFile(name) == null
+        val directory = baseDirectory.createDirectory(name) ?: error("Failed to create $name")
+        val fileName = "$name$EPUB_EXTENSION"
+        val partialName = "$fileName.part"
+        val replacedName = "$fileName.old"
+        directory.findFile(partialName)?.delete()
+        var replaced: UniFile? = null
+        var isCopied = false
+        try {
+            val partial = directory.createFile(partialName) ?: error("Failed to create $partialName")
+            source.openInputStream().use { input ->
+                partial.openOutputStream().use { output -> input.copyTo(output) }
+            }
+            directory.findFile(fileName)?.let { existing ->
+                directory.findFile(replacedName)?.delete()
+                check(existing.renameTo(replacedName)) { "Failed to rename $fileName" }
+                replaced = existing
+            }
+            check(partial.renameTo(fileName)) { "Failed to rename $partialName" }
+            isCopied = true
+            replaced?.delete()
+        } finally {
+            if (!isCopied) {
+                if (isNewDirectory) directory.delete() else directory.findFile(partialName)?.delete()
+                replaced?.renameTo(fileName)
             }
         }
     }

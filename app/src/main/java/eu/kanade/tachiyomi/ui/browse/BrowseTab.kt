@@ -17,6 +17,7 @@ import eu.kanade.tachiyomi.ui.home.TopLevelRoute
 import eu.kanade.tachiyomi.ui.main.MainActivity
 import mihon.core.navigation.GlobalSearchRoute
 import mihon.core.navigation.LocalNavigator
+import mihon.feature.books.booksTab
 import tachiyomi.i18n.MR
 
 @Composable
@@ -30,6 +31,7 @@ fun BrowseTab() {
 
     val tabs = listOf(
         sourcesTab(),
+        booksTab(),
         extensionsTab(extensionsViewModel),
         migrateSourceTab(),
     )
@@ -49,7 +51,7 @@ fun BrowseTab() {
     }
 
     ResultEffect<BrowseShowExtensionsEvent> {
-        state.scrollToPage(1)
+        state.scrollToPage(tabs.indexOfFirst { it.titleRes == MR.strings.label_extensions })
     }
 
     ResultEffect<Unit>(resultKey = TopLevelRoute.Browse.reselectEventKey) {

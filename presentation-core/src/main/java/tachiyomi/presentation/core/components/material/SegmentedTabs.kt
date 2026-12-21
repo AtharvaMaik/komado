@@ -5,12 +5,11 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +25,7 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,14 +34,15 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
+import androidx.compose.ui.util.lerp
 
 /**
  * Tabs for a pager as a segmented control: equal segments on a rounded track, with a thumb that follows the pager
@@ -107,6 +109,13 @@ private fun SegmentedControlLayout(
     } else {
         MaterialTheme.colorScheme.surfaceBright
     }
+    val scrollState = rememberScrollState()
+    val segmentEdges = remember(segmentCount) { IntArray(segmentCount + 1) }
+    LaunchedEffect(selectedIndex, segmentCount, scrollState.maxValue) {
+        if (scrollState.maxValue == 0 || selectedIndex !in 0..<segmentCount) return@LaunchedEffect
+        val centre = (segmentEdges[selectedIndex] + segmentEdges[selectedIndex + 1]) / 2
+        scrollState.animateScrollTo(centre - scrollState.viewportSize / 2)
+    }
     Box(
         modifier = modifier
             .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -116,44 +125,72 @@ private fun SegmentedControlLayout(
             .background(trackColor)
             .padding(2.dp),
     ) {
-        Box(
+        Layout(
             modifier = Modifier
-                .fillMaxHeight()
-                .fillMaxWidth(1f / segmentCount.coerceAtLeast(1))
-                // Reads the position only while placing, so the thumb moves without recomposing
-                .layout { measurable, constraints ->
-                    val placeable = measurable.measure(constraints)
-                    layout(placeable.width, placeable.height) {
-                        val x = thumbPosition().coerceIn(0f, lastIndex) * placeable.width
-                        placeable.placeRelative(x.roundToInt(), 0)
-                    }
-                }
-                .shadow(elevation = 1.dp, shape = CircleShape)
-                .background(thumbColor, CircleShape),
-        )
-        Row(modifier = Modifier.fillMaxSize()) {
-            repeat(segmentCount) { index ->
-                val selected = index == selectedIndex
+                .fillMaxSize()
+                // Only scrolls when the labels don't fit side by side, such as with large text
+                .horizontalScroll(scrollState),
+            content = {
                 Box(
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .clip(CircleShape)
-                        .clickable { onSegmentClick(index) }
-                        .semantics {
-                            role = Role.Tab
-                            this.selected = selected
+                        .shadow(elevation = 1.dp, shape = CircleShape)
+                        .background(thumbColor, CircleShape),
+                )
+                repeat(segmentCount) { index ->
+                    val selected = index == selectedIndex
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .clickable { onSegmentClick(index) }
+                            .semantics {
+                                role = Role.Tab
+                                this.selected = selected
+                            }
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        TabLabel(selected = selected, color = MaterialTheme.colorScheme.onSurface) {
+                            segment(index, selected)
                         }
-                        .padding(horizontal = 8.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    TabLabel(selected = selected, color = MaterialTheme.colorScheme.onSurface) {
-                        segment(index, selected)
                     }
                 }
+            },
+        ) { measurables, constraints ->
+            // Scrolling leaves the width unbounded, so the track's width arrives as the minimum
+            val trackWidth = constraints.minWidth
+            val height = constraints.maxHeight
+            val segments = measurables.drop(1)
+            val widths = segmentWidths(segments.map { it.maxIntrinsicWidth(height) }, trackWidth)
+            widths.forEachIndexed { index, width -> segmentEdges[index + 1] = segmentEdges[index] + width }
+            val placeables = segments.mapIndexed { index, measurable ->
+                measurable.measure(Constraints.fixed(widths[index], height))
+            }
+
+            val position = thumbPosition().coerceIn(0f, lastIndex)
+            val from = position.toInt()
+            val to = (from + 1).coerceAtMost(lastIndex.toInt())
+            val fraction = position - from
+            val thumbStart = lerp(segmentEdges[from], segmentEdges[to], fraction)
+            val thumbWidth = lerp(widths.getOrElse(from) { 0 }, widths.getOrElse(to) { 0 }, fraction)
+            val thumb = measurables[0].measure(Constraints.fixed(thumbWidth, height))
+
+            layout(maxOf(trackWidth, widths.sum()), height) {
+                thumb.placeRelative(thumbStart, 0)
+                placeables.forEachIndexed { index, placeable -> placeable.placeRelative(segmentEdges[index], 0) }
             }
         }
     }
+}
+
+/**
+ * Equal widths when every label fits in one, otherwise widths that follow the labels, sharing what's left over.
+ */
+private fun segmentWidths(labelWidths: List<Int>, trackWidth: Int): List<Int> {
+    if (labelWidths.isEmpty()) return labelWidths
+    val equalWidth = trackWidth / labelWidths.size
+    if (labelWidths.all { it <= equalWidth }) return List(labelWidths.size) { equalWidth }
+    val spare = (trackWidth - labelWidths.sum()).coerceAtLeast(0) / labelWidths.size
+    return labelWidths.map { it + spare }
 }
 
 /**

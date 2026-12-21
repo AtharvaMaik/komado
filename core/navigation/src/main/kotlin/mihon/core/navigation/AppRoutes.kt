@@ -142,3 +142,25 @@ data object SettingsSearchRoute : NavKey
 data object WorkerInfoRoute : NavKey {
     const val TITLE = "Worker info"
 }
+
+@Serializable
+data class BookCatalogEditRoute(val catalogId: String? = null) : NavKey
+
+/** A page of a book catalog: its front page, the page at [url], or the results for [query]. */
+@Serializable
+data class BookCatalogRoute(
+    val catalogId: String,
+    val url: String? = null,
+    val title: String? = null,
+    val query: String? = null,
+) : NavKey
+
+/** A book's page. [book] is the catalog's book as JSON, as this module can't see its type. */
+@Serializable
+data class BookRoute(
+    val catalogId: String,
+    val book: String,
+) : NavKey
+
+@Serializable
+data object BookSearchRoute : NavKey
