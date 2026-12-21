@@ -558,6 +558,8 @@ class ReaderViewModel(
             }
             preload(nextChapter)
             if (isZenless()) {
+                // The viewer can have started loading it first
+                nextChapter.stateFlow.first { it is ReaderChapter.State.Loaded || it is ReaderChapter.State.Error }
                 nextChapter.pageLoader?.loadAllPages()
             }
         }
@@ -694,7 +696,7 @@ class ReaderViewModel(
         val color = withContext(Dispatchers.IO) {
             try {
                 pageEdgeColor(openStream)
-            } catch (e: IOException) {
+            } catch (e: Exception) {
                 logcat(LogPriority.WARN, e) { "Failed to sample the page's edge color" }
                 null
             }

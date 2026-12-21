@@ -73,6 +73,11 @@ class WebtoonPageHolder(
      */
     private var loadJob: Job? = null
 
+    /**
+     * Whether the page's image is on screen. The zenless reader can let go of a page while a short one still shows.
+     */
+    private var isImageShown = false
+
     init {
         refreshLayoutParams()
 
@@ -109,6 +114,7 @@ class WebtoonPageHolder(
     override fun recycle() {
         loadJob?.cancel()
         loadJob = null
+        isImageShown = false
 
         removeErrorLayout()
         frame.recycle()
@@ -131,6 +137,7 @@ class WebtoonPageHolder(
                 loader.loadPage(page)
             }
             page.statusFlow.collectLatest { state ->
+                if (isImageShown && state != Page.State.Ready && state !is Page.State.Error) return@collectLatest
                 when (state) {
                     Page.State.Queue -> setQueued()
                     Page.State.LoadPage -> setLoading()
@@ -214,6 +221,7 @@ class WebtoonPageHolder(
      * Called when the page has an error.
      */
     private fun setError(error: Throwable?) {
+        isImageShown = false
         progressContainer.isVisible = false
         initErrorLayout(error)
     }
@@ -222,6 +230,7 @@ class WebtoonPageHolder(
      * Called when the image is decoded and going to be displayed.
      */
     private fun onImageDecoded() {
+        isImageShown = true
         progressContainer.isVisible = false
         removeErrorLayout()
     }
