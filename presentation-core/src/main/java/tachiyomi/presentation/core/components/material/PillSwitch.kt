@@ -1,11 +1,14 @@
 package tachiyomi.presentation.core.components.material
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
 /**
  * A switch with a full-size white thumb in both states and no outline, on an accent or grey track.
@@ -23,8 +26,8 @@ fun PillSwitch(
         onCheckedChange = onCheckedChange,
         modifier = modifier,
         enabled = enabled,
-        // Any thumb content keeps the thumb at full size when unchecked
-        thumbContent = {},
+        // Thumb content keeps the thumb at full size when unchecked, but only if it takes up space
+        thumbContent = { Spacer(modifier = Modifier.size(1.dp)) },
         colors = SwitchDefaults.colors(
             checkedThumbColor = Color.White,
             checkedTrackColor = colorScheme.primary,

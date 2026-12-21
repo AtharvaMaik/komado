@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,6 +32,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -98,13 +100,20 @@ private fun SegmentedControlLayout(
     segment: @Composable (index: Int, selected: Boolean) -> Unit,
 ) {
     val lastIndex = (segmentCount - 1).coerceAtLeast(0).toFloat()
+    val trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+    // Dark schemes have no surface clearly lighter than the track, so the thumb is lifted from the track instead
+    val thumbColor = if (isSystemInDarkTheme()) {
+        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.24f).compositeOver(trackColor)
+    } else {
+        MaterialTheme.colorScheme.surfaceBright
+    }
     Box(
         modifier = modifier
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .fillMaxWidth()
             .height(36.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .background(trackColor)
             .padding(2.dp),
     ) {
         Box(
@@ -120,7 +129,7 @@ private fun SegmentedControlLayout(
                     }
                 }
                 .shadow(elevation = 1.dp, shape = CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceBright, CircleShape),
+                .background(thumbColor, CircleShape),
         )
         Row(modifier = Modifier.fillMaxSize()) {
             repeat(segmentCount) { index ->
