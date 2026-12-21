@@ -8,9 +8,11 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
@@ -21,18 +23,22 @@ import eu.kanade.presentation.more.settings.screen.SettingsDataScreen
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import logcat.LogPriority
+import mihon.domain.book.service.EPUB_MEDIA_TYPE
 import mihon.domain.manga.interactor.ImportEpub
+import mihon.feature.books.components.BookConflictDialog
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.storage.service.StorageManager
 import tachiyomi.domain.storage.service.StoragePreferences
 import tachiyomi.i18n.MR
-
-private const val EPUB_MEDIA_TYPE = "application/epub+zip"
+import tachiyomi.source.local.EpubConflict
 
 @Inject
 @ViewModelKey
@@ -55,11 +61,27 @@ class ImportEpubViewModel(
         }
     }
 
-    fun import(uri: Uri) {
+    /** The picked book waiting to hear what to do with the one already in the library under its title. */
+    val conflict: StateFlow<Conflict?>
+        field = MutableStateFlow<Conflict?>(null)
+
+    fun resolveConflict(onConflict: EpubConflict?) {
+        val pending = conflict.getAndUpdate { null } ?: return
+        if (onConflict != null) import(pending.uri, onConflict)
+    }
+
+    fun import(uri: Uri, onConflict: EpubConflict = EpubConflict.Ask) {
         viewModelScope.launch {
             eventChannel.send(Event.Importing)
             val event = try {
-                importEpub(uri)?.let { Event.Imported(it.id) } ?: Event.PickFolder
+                when (val result = importEpub(uri, onConflict)) {
+                    is ImportEpub.Result.Imported -> Event.Imported(result.manga.id)
+                    is ImportEpub.Result.Exists -> {
+                        conflict.value = Conflict(uri, result.title)
+                        Event.Waiting
+                    }
+                    ImportEpub.Result.NoFolder -> Event.PickFolder
+                }
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 logcat(LogPriority.ERROR, e)
@@ -69,10 +91,13 @@ class ImportEpubViewModel(
         }
     }
 
+    data class Conflict(val uri: Uri, val title: String)
+
     sealed interface Event {
         data object PickFolder : Event
         data object PickBook : Event
         data object Importing : Event
+        data object Waiting : Event
         data class Imported(val mangaId: Long) : Event
         data object Error : Event
     }
@@ -117,12 +142,23 @@ fun rememberImportEpub(snackbarHostState: SnackbarHostState, onImported: (Long) 
                     snackbarHostState.currentSnackbarData?.dismiss()
                     onImported(event.mangaId)
                 }
+                ImportEpubViewModel.Event.Waiting -> snackbarHostState.currentSnackbarData?.dismiss()
                 ImportEpubViewModel.Event.Error -> launch {
                     snackbarHostState.currentSnackbarData?.dismiss()
                     snackbarHostState.showSnackbar(context.stringResource(MR.strings.epub_import_error))
                 }
             }
         }
+    }
+
+    val conflict by viewModel.conflict.collectAsStateWithLifecycle()
+    conflict?.let {
+        BookConflictDialog(
+            title = it.title,
+            onReplace = { viewModel.resolveConflict(EpubConflict.Replace) },
+            onKeepBoth = { viewModel.resolveConflict(EpubConflict.KeepBoth) },
+            onDismiss = { viewModel.resolveConflict(null) },
+        )
     }
 
     return remember(viewModel) { viewModel::start }

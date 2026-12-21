@@ -1,0 +1,48 @@
+{
+  "metadata": { "title": "Home Shelf", "numberOfItems": 2 },
+  "links": [
+    { "rel": "self", "href": "/opds/v2", "type": "application/opds+json" },
+    { "rel": "search", "href": "/opds/v2/search{?query,title}", "type": "application/opds+json", "templated": true },
+    { "rel": "next", "href": "/opds/v2?page=2", "type": "application/opds+json" }
+  ],
+  "navigation": [
+    { "title": "Recently added", "href": "recent", "type": "application/opds+json" }
+  ],
+  "facets": [
+    {
+      "metadata": { "title": "Language" },
+      "links": [
+        { "title": "All", "href": "/opds/v2", "rel": "self" },
+        { "title": "English", "href": "/opds/v2?lang=en" }
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "metadata": {
+        "identifier": "urn:uuid:1",
+        "title": "The Glass Orchard",
+        "author": [ { "name": "Ada Fenwick" }, "Ben Okafor" ],
+        "description": "<p>A keeper of <b>orchards</b>.</p><script>alert(1)</script><p>Second part.</p>",
+        "language": "en",
+        "published": "2019-04-02",
+        "subject": [ "Fantasy", { "name": "Gardens" } ]
+      },
+      "links": [
+        { "rel": "http://opds-spec.org/acquisition/open-access", "href": "books/1.epub", "type": "application/epub+zip", "length": 1048576 },
+        { "rel": "http://opds-spec.org/acquisition/buy", "href": "books/1-buy.epub", "type": "application/epub+zip" },
+        { "rel": "http://opds-spec.org/acquisition", "href": "books/1.pdf", "type": "application/pdf" }
+      ],
+      "images": [
+        { "href": "covers/1-small.jpg", "width": 100 },
+        { "href": "covers/1.jpg", "width": 600 }
+      ]
+    },
+    {
+      "metadata": { "identifier": "urn:uuid:2", "title": "Borrowed Light" },
+      "links": [
+        { "rel": "http://opds-spec.org/acquisition/borrow", "href": "books/2.epub", "type": "application/epub+zip" }
+      ]
+    }
+  ]
+}

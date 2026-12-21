@@ -43,6 +43,10 @@ import eu.kanade.tachiyomi.ui.more.NewUpdateScreen
 import eu.kanade.tachiyomi.ui.more.OnboardingScreen
 import eu.kanade.tachiyomi.ui.stats.StatsScreen
 import eu.kanade.tachiyomi.ui.webview.WebViewScreen
+import mihon.feature.books.book.BookScreen
+import mihon.feature.books.catalog.BookCatalogScreen
+import mihon.feature.books.edit.BookCatalogEditScreen
+import mihon.feature.books.search.BookSearchScreen
 import mihon.feature.migration.config.MigrationConfigScreen
 import mihon.feature.migration.list.MigrationListScreen
 import mihon.feature.support.SupportUsScreen
@@ -113,6 +117,18 @@ fun EntryProviderScope<NavKey>.appEntries() {
     }
     entry<MigrationListRoute> { route ->
         MigrationListScreen(route.mangaIds, route.extraSearchQuery)
+    }
+    entry<BookCatalogEditRoute> { route ->
+        BookCatalogEditScreen(route.catalogId)
+    }
+    entry<BookCatalogRoute> { route ->
+        BookCatalogScreen(route)
+    }
+    entry<BookRoute> { route ->
+        BookScreen(route)
+    }
+    entry<BookSearchRoute> {
+        BookSearchScreen()
     }
     entry<SourcesFilterRoute> {
         SourcesFilterScreen()
