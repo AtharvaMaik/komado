@@ -56,6 +56,12 @@ fun BookReaderOverlay(
     val matchIndex = search?.openedIndex?.takeIf { panel == null && state.selection == null }
     val pageInFront = panel == null && state.selection == null && state.editingId == null
     val menuShown = state.menuVisible && pageInFront
+    val readAloud = state.readAloud
+    val handsFree = state.handsFree
+    // Paused scrolling or page turning keeps its controls up, to carry on from
+    val pausedHandsFree = handsFree?.takeIf { !it.running && pageInFront && matchIndex == null }
+    val scrolls by preferences.scroll.collectAsState()
+    val bottomBarShown = menuShown && handsFree == null
 
     BackHandler(
         enabled = !pageInFront || state.cardOpen || search?.openedIndex != null,
@@ -63,9 +69,14 @@ fun BookReaderOverlay(
 
     BookTheme(colors) {
         Box(modifier = Modifier.fillMaxSize()) {
+            if (panel == null) {
+                RulerBand(state, preferences, Color(colors.text))
+            }
+
             val bottomInsets = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
             Box(modifier = Modifier.fillMaxSize().windowInsetsPadding(bottomInsets)) {
-                val bottomSpace = if (menuShown || matchIndex != null) BottomBarSpace else 0.dp
+                val barShown = menuShown || matchIndex != null || pausedHandsFree != null
+                val bottomSpace = if (barShown) BottomBarSpace else 0.dp
 
                 val numberWanted = cornerNumber != CornerNumber.OFF && !zenless
                 AnimatedVisibility(
@@ -98,12 +109,24 @@ fun BookReaderOverlay(
                 }
 
                 AnimatedVisibility(
-                    visible = menuShown && !state.cardOpen && matchIndex == null,
+                    visible = bottomBarShown && !state.cardOpen && matchIndex == null,
                     enter = slideInVertically(barSlideSpec) { it } + fadeIn(barFadeSpec),
                     exit = slideOutVertically(barSlideSpec) { it } + fadeOut(barFadeSpec),
                     modifier = Modifier.align(Alignment.BottomCenter),
                 ) {
-                    BookBottomBar(actions, Modifier.padding(bottom = 12.dp))
+                    if (readAloud != null) {
+                        ReadAloudPill(readAloud, actions, Modifier.padding(bottom = 12.dp))
+                    } else {
+                        BookBottomBar(actions, Modifier.padding(bottom = 12.dp))
+                    }
+                }
+
+                if (pausedHandsFree != null && !state.cardOpen) {
+                    HandsFreePill(
+                        handsFree = pausedHandsFree,
+                        actions = actions,
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp),
+                    )
                 }
 
                 if (search != null && matchIndex != null && !state.cardOpen) {
@@ -133,7 +156,7 @@ fun BookReaderOverlay(
                 exit = slideOutVertically(barSlideSpec) { -it } + fadeOut(barFadeSpec),
                 modifier = Modifier.align(Alignment.TopCenter),
             ) {
-                BookTopBar(state, actions)
+                BookTopBar(state, actions, scrolls)
             }
 
             ReaderPanel(
@@ -170,6 +193,10 @@ fun BookReaderOverlay(
             }
 
             AnnotationOverlays(state, preferences, actions)
+
+            state.brightnessShown?.let {
+                BrightnessLevel(it, Modifier.align(Alignment.Center))
+            }
         }
     }
 }

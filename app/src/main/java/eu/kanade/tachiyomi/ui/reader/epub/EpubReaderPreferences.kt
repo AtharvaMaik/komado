@@ -93,6 +93,26 @@ class EpubReaderPreferences(
 
     val highlightColor: Preference<Int> = preferenceStore.getInt("pref_book_highlight_color", HIGHLIGHT_COLORS[0])
 
+    /** The screen's brightness in the book reader as a percentage, or [AUTO] for the phone's own. */
+    val brightness: Preference<Int> = preferenceStore.getInt("pref_book_brightness", AUTO)
+
+    /** How strongly the page is warmed, as a percentage. */
+    val warmth: Preference<Int> = preferenceStore.getInt("pref_book_warmth", 0)
+
+    /** Whether dragging along the left edge of the page changes the brightness. */
+    val edgeBrightness: Preference<Boolean> = preferenceStore.getBoolean("pref_book_edge_brightness", false)
+
+    /** The lines the reading ruler covers, or 0 without it. */
+    val rulerLines: Preference<Int> = preferenceStore.getInt("pref_book_ruler", 0)
+
+    val handsFreeSpeed: Preference<Int> = preferenceStore.getInt("pref_book_hands_free_speed", 4)
+
+    /** The speed of reading aloud as a percentage of the voice's own. */
+    val readAloudSpeed: Preference<Int> = preferenceStore.getInt("pref_book_read_aloud_speed", 100)
+
+    /** The name of the picked voice, used for books it can read. */
+    val readAloudVoice: Preference<String> = preferenceStore.getString("pref_book_read_aloud_voice", "")
+
     /** The reader's own pace, as measured by [ReadingPace]. */
     val pace: Preference<String> = preferenceStore.getString(Preference.appStateKey("epub_pace"), "")
 
@@ -174,7 +194,10 @@ class EpubReaderPreferences(
     }
 
     fun resetColors() {
-        listOf(theme, customText, customPage, matchSystem, lightTheme, darkTheme, dimImages).forEach { it.delete() }
+        listOf(
+            theme, customText, customPage, matchSystem, lightTheme, darkTheme, dimImages, brightness, warmth,
+            edgeBrightness, rulerLines,
+        ).forEach { it.delete() }
     }
 
     fun toEpubPreferences(systemDark: Boolean, landscape: Boolean): EpubPreferences {
