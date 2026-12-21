@@ -10,6 +10,7 @@ enum class BookCatalogError {
     Server,
     NotACatalog,
     TooLarge,
+    Storage,
 }
 
 class BookCatalogException(val error: BookCatalogError, cause: Throwable? = null) : Exception(error.name, cause)

@@ -807,6 +807,7 @@
     <string name="book_error_server">The catalog\'s server had a problem. Try again later.</string>
     <string name="book_error_not_catalog">This isn\'t a book catalog. Look for its OPDS address.</string>
     <string name="book_error_too_large">This page of the catalog is too large to open.</string>
+    <string name="book_error_storage">The book couldn\'t be saved. Check that your phone has free space.</string>
     <string name="book_error_not_epub">The downloaded file isn\'t an EPUB book.</string>
     <string name="book_error_import">Couldn\'t add the book to your library.</string>
     <string name="book_nothing_here">Nothing here</string>

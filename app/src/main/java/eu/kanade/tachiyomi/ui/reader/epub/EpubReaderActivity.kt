@@ -24,6 +24,7 @@ import androidx.fragment.app.commitNow
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withStarted
 import eu.kanade.presentation.reader.book.BookReaderOverlay
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
@@ -279,7 +280,8 @@ class EpubReaderActivity : BaseActivity() {
             .map { it.publication }
             .filterNotNull()
             .distinctUntilChanged()
-            .onEach(::attachNavigator)
+            // A book can finish opening after the app was left, when fragments can't be added
+            .onEach { publication -> withStarted { attachNavigator(publication) } }
             .launchIn(lifecycleScope)
 
         viewModel.state
@@ -383,6 +385,10 @@ class EpubReaderActivity : BaseActivity() {
             .drop(1)
             .onEach(viewModel::onLocatorChange)
             .launchIn(lifecycleScope)
+        // The marks can have loaded first
+        lifecycleScope.launch {
+            applyDecorations(viewModel.state.value.annotations, viewModel.state.value.searchHighlight)
+        }
     }
 
     private fun navigatorConfiguration(): EpubNavigatorFragment.Configuration {
@@ -590,11 +596,14 @@ class EpubReaderActivity : BaseActivity() {
 
         // While it reads aloud the volume keys are for the voice
         val useVolumeKeys = preferences.volumeKeys.get() && !state.menuVisible && state.readAloud?.playing != true
+        val rightToLeft = navigator?.overflow?.value?.readingProgression == ReadingProgression.RTL
         val forward = when (event.keyCode) {
             KeyEvent.KEYCODE_VOLUME_DOWN -> true.takeIf { useVolumeKeys }
             KeyEvent.KEYCODE_VOLUME_UP -> false.takeIf { useVolumeKeys }
-            KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_SPACE -> true
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_PAGE_UP -> false
+            KeyEvent.KEYCODE_DPAD_RIGHT -> !rightToLeft
+            KeyEvent.KEYCODE_DPAD_LEFT -> rightToLeft
+            KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_SPACE -> true
+            KeyEvent.KEYCODE_PAGE_UP -> false
             else -> null
         } ?: return super.dispatchKeyEvent(event)
 

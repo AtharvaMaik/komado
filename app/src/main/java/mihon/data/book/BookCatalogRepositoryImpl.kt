@@ -148,7 +148,11 @@ class BookCatalogRepositoryImpl(
                                 ensureActive()
                                 val count = input.read(buffer)
                                 if (count < 0) break
-                                output.write(buffer, 0, count)
+                                try {
+                                    output.write(buffer, 0, count)
+                                } catch (e: IOException) {
+                                    throw BookCatalogException(BookCatalogError.Storage, e)
+                                }
                                 received += count
                                 onProgress(received, total)
                             }

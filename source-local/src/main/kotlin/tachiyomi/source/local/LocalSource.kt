@@ -465,7 +465,9 @@ class LocalSource(
         val candidates = baseDirectory.listFiles().orEmpty().filter {
             val name = it.name.orEmpty()
             val suffix = COPY_SUFFIX.find(name)?.value.orEmpty()
-            (name == rememberedName || name.equals(buildBookName(book.title, suffix), ignoreCase = true)) &&
+            // The title can end in a number of its own
+            val titleNames = setOf(buildBookName(book.title), buildBookName(book.title, suffix))
+            (name == rememberedName || titleNames.any { title -> title.equals(name, ignoreCase = true) }) &&
                 it.isDirectory
         }
         for (directory in candidates) {

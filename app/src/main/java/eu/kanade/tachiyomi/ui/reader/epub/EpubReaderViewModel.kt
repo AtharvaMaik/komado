@@ -203,7 +203,17 @@ class EpubReaderViewModel(
         val index = books.indexOfFirst { it.id == chapterId }
         if (index == -1) return
 
-        suspend fun List<Chapter>.firstTextBook() = firstOrNull { localSource.isTextBook(it.toSChapter()) }
+        suspend fun List<Chapter>.firstTextBook() = firstOrNull {
+            try {
+                localSource.isTextBook(it.toSChapter())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A damaged or missing file next to this one is only skipped
+                logcat(LogPriority.WARN, e)
+                false
+            }
+        }
 
         val next = books.drop(index + 1).firstTextBook()
         val previous = books.take(index).asReversed().firstTextBook()

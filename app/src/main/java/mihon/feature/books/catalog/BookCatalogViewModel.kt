@@ -65,6 +65,9 @@ class BookCatalogViewModel(
 
     private var loading: Job? = null
 
+    /** The pages of the list on screen, as a catalog that links them in a circle would otherwise never end. */
+    private val loadedUrls = mutableSetOf<String>()
+
     /** The page shown when not searching. */
     private var browseUrl = route.url ?: catalog?.url.orEmpty()
 
@@ -117,12 +120,12 @@ class BookCatalogViewModel(
         loading = viewModelScope.launch {
             try {
                 val feed = getBookFeed.await(catalog, nextUrl)
+                loadedUrls += nextUrl
                 state.update { previous ->
                     previous.copy(
                         sections = (previous.sections + feed.sections).distinctBy { it.url },
                         books = (previous.books + feed.books).distinctBy { it.key },
-                        // A catalog that points a page back at itself would otherwise never end
-                        nextUrl = feed.nextUrl.takeUnless { it == nextUrl },
+                        nextUrl = feed.nextUrl.takeUnless { it in loadedUrls },
                         loadingMore = false,
                     )
                 }
@@ -164,6 +167,8 @@ class BookCatalogViewModel(
         loading = viewModelScope.launch {
             try {
                 val feed = getBookFeed.await(catalog, pageUrl, fresh)
+                loadedUrls.clear()
+                loadedUrls += pageUrl
                 state.update {
                     it.copy(
                         sections = feed.sections.distinctBy { section -> section.url },
