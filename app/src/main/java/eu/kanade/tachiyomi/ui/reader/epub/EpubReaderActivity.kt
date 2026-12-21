@@ -417,13 +417,16 @@ class EpubReaderActivity : BaseActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state
                     .map {
-                        Triple(it.publication, it.readAloud?.sentence, it.selection != null || it.editingId != null)
+                        val sentence = it.readAloud?.sentence ?: it.heard
+                        Triple(it.publication, sentence, it.selection != null || it.editingId != null) to
+                            (it.readAloud != null)
                     }
                     .distinctUntilChanged()
-                    .collectLatest { (publication, sentence, busy) ->
+                    .collectLatest { (page, aloud) ->
+                        val (publication, sentence, busy) = page
                         if (publication == null) return@collectLatest
                         val navigator = navigator ?: return@collectLatest
-                        val marks = listOfNotNull(sentence).map {
+                        val marks = listOfNotNull(sentence.takeIf { aloud }).map {
                             val style = Decoration.Style.Highlight(tint = READ_ALOUD_TINT)
                             Decoration(id = READ_ALOUD_GROUP, locator = it, style = style)
                         }

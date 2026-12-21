@@ -12,6 +12,8 @@ interface ChapterRepository {
 
     suspend fun updateAll(chapterUpdates: List<ChapterUpdate>)
 
+    suspend fun updateUrl(id: Long, url: String)
+
     suspend fun updateFromRemote(
         removedIds: List<Long>,
         added: List<Chapter>,

@@ -39,15 +39,24 @@ class BookProgressSaver(
 ) {
     private val mutex = Mutex()
 
-    /** Saves [totalProgression] of the book, between 0 and 1. [atEnd] is whether its last page is showing. */
-    suspend fun save(mangaId: Long, chapterId: Long, totalProgression: Double, atEnd: Boolean) {
+    /**
+     * Saves [totalProgression] of the book, between 0 and 1. [atEnd] is whether its last page is showing. Being near
+     * the end only marks the book as read if it [canFinish], as a look at the last chapter doesn't.
+     */
+    suspend fun save(
+        mangaId: Long,
+        chapterId: Long,
+        totalProgression: Double,
+        atEnd: Boolean,
+        canFinish: Boolean = true,
+    ) {
         // A save cancelled halfway, as by the reader closing, would be lost
         withContext(NonCancellable) {
             mutex.withLock {
                 val chapter = getChapter.await(chapterId) ?: return@withLock
                 val percent = (totalProgression * 100).roundToInt()
                 // A short book's last page can start well before the end of it
-                val read = chapter.read || percent >= READ_PERCENT || atEnd
+                val read = chapter.read || (canFinish && (percent >= READ_PERCENT || atEnd))
                 if (chapter.lastPageRead == percent && chapter.read == read) return@withLock
                 updateChapter.await(
                     ChapterUpdate(chapter.id) {
@@ -73,3 +82,10 @@ class BookProgressSaver(
         const val READ_PERCENT = 98
     }
 }
+
+/**
+ * Whether a saved location at [progression] of the book, between 0 and 1, was left behind by progress since reset, as by
+ * marking the book as unread.
+ */
+fun isLocationOutdated(progression: Double?, read: Boolean, percent: Int): Boolean =
+    !read && percent == 0 && (progression ?: 0.0) >= 0.01

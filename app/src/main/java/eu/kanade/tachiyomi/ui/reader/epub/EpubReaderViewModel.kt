@@ -128,6 +128,9 @@ class EpubReaderViewModel(
     /** Location changes until then come from a jump rather than from turning pages. */
     private var jumpSettlesAt: TimeMark? = null
 
+    /** Whether no page was turned since a jump, so being near the end doesn't mean the book was read. */
+    private var onlyJumped = false
+
     /** The book's positions by resource, for placing a point reached by scrolling. */
     private var places: List<List<BookPlace>> = emptyList()
 
@@ -211,6 +214,12 @@ class EpubReaderViewModel(
         val savedLocator = preferences.locator(chapter.id).get()
             .takeIf { it.isNotEmpty() }
             ?.let { Locator.fromJSON(JSONObject(it)) }
+        val outdated = isLocationOutdated(
+            progression = savedLocator?.locations?.totalProgression,
+            read = chapter.read,
+            percent = chapter.lastPageRead,
+        )
+        if (outdated) return null
         if (savedLocator != null) return savedLocator
         // Progress without a location, such as from a backup, is a percentage of the book
         if (chapter.read || chapter.lastPageRead <= 0) return null
@@ -238,10 +247,12 @@ class EpubReaderViewModel(
             if (!jumping && !byItself && position == previousPosition + 1) recordPace()
             positionShownAt = TimeSource.Monotonic.markNow()
         }
+        val turnedPage = !jumping && position != previousPosition
+        if (turnedPage) onlyJumped = false
         mutableState.update {
-            val turnedPage = !jumping && position != previousPosition
             it.copy(
                 locator = locator,
+                heard = it.heard.takeIf { aloud },
                 cardOpen = it.cardOpen && !turnedPage,
                 jumpOrigin = it.jumpOrigin.takeUnless { turnedPage },
                 selection = null,
@@ -272,6 +283,7 @@ class EpubReaderViewModel(
 
     private fun jump(locator: Locator) {
         jumpSettlesAt = TimeSource.Monotonic.markNow() + JUMP_SETTLE_TIME
+        onlyJumped = true
         interruptPace()
         commandChannel.trySend(Command.Go(locator))
     }
@@ -531,13 +543,17 @@ class EpubReaderViewModel(
         if (incognitoMode || positionReadAloud) return
         val current = state.value
         val totalProgression = current.locator?.locations?.totalProgression ?: return
-        saver.save(mangaId, chapterId, totalProgression, current.atEnd)
+        saver.save(mangaId, chapterId, totalProgression, current.atEnd, canFinish = !onlyJumped)
     }
 
     private fun onReadAloudChange(aloud: ReadAloudState?) {
         val wasPlaying = state.value.readAloud?.playing == true
         val playing = aloud?.playing == true
-        mutableState.update { it.copy(readAloud = aloud) }
+        // It can end with the screen off, leaving the page where it was
+        val heard = state.value.readAloud?.sentence.takeIf { aloud == null && positionReadAloud }
+        mutableState.update {
+            it.copy(readAloud = aloud, heard = heard ?: it.heard, locator = heard ?: it.locator)
+        }
         if (playing) {
             positionReadAloud = true
             pendingProgressSave?.cancel()
@@ -685,6 +701,8 @@ class EpubReaderViewModel(
         val previousBook: Chapter? = null,
         /** Reading of this book aloud, if it's on. */
         val readAloud: ReadAloudState? = null,
+        /** The last sentence read aloud, once that has ended and until the page is turned. */
+        val heard: Locator? = null,
         val handsFree: HandsFree? = null,
         val pageTop: Int = 0,
         val pageBottom: Int = 0,

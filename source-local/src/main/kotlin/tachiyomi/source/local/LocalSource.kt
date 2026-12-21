@@ -52,6 +52,7 @@ import tachiyomi.source.local.io.Format
 import tachiyomi.source.local.io.LocalSourceFileSystem
 import tachiyomi.source.local.metadata.fillMetadata
 import java.io.DataInputStream
+import java.io.FileNotFoundException
 import java.io.InputStream
 import java.nio.charset.StandardCharsets
 import java.util.concurrent.ConcurrentHashMap
@@ -297,7 +298,10 @@ class LocalSource(
 
     // Chapters
     private suspend fun getChapterList(manga: SManga): List<SChapter> = withContext(Dispatchers.IO) {
-        val chapters = fileSystem.getFilesInMangaDirectory(manga.url)
+        // An empty list would remove the chapters with their progress, over a folder that may only be out of reach
+        val files = fileSystem.getMangaDirectory(manga.url)?.listFiles()
+            ?: throw FileNotFoundException(context.stringResource(MR.strings.local_folder_not_found))
+        val chapters = files.toList()
             // Only keep supported formats
             .filterNot { it.name.orEmpty().startsWith('.') }
             .filter { it.isDirectory || Archive.isSupported(it) || it.extension.equals("epub", true) }

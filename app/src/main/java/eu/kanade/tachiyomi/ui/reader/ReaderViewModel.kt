@@ -238,9 +238,9 @@ class ReaderViewModel(
     private var chapterToDownload: Download? = null
 
     /**
-     * Chapters the zenless reader showed in this session, the only downloads it deletes.
+     * Chapters whose last page the zenless reader showed in this session, the only downloads it deletes.
      */
-    private val zenlessShownChapters = mutableSetOf<ReaderChapter>()
+    private val zenlessFinishedChapters = mutableSetOf<ReaderChapter>()
 
     private var unfilteredChapterList: List<Chapter>? = null
 
@@ -587,15 +587,15 @@ class ReaderViewModel(
     }
 
     /**
-     * Deletes the downloads of the chapters the zenless reader showed and that are now read, other than [kept],
-     * which the viewers still hold. Only those it showed, so a download never opened here isn't lost.
+     * Deletes the downloads of the chapters finished in the zenless reader and marked as read, other than [kept],
+     * which the viewers still hold. Opening a chapter that was already read isn't enough to lose its download.
      */
     private fun deleteReadDownloads(kept: List<ReaderChapter>, scope: CoroutineScope) {
         val manga = manga ?: return
         val source = state.value.source ?: return
-        val chaptersToDelete = zenlessShownChapters.filter { it !in kept && it.chapter.read }
+        val chaptersToDelete = zenlessFinishedChapters.filter { it !in kept && it.chapter.read }
         if (chaptersToDelete.isEmpty()) return
-        zenlessShownChapters.removeAll(chaptersToDelete.toSet())
+        zenlessFinishedChapters.removeAll(chaptersToDelete.toSet())
 
         scope.launch(Dispatchers.IO) {
             downloadManager.deleteChapters(chaptersToDelete.map { it.chapter }, manga, source)
@@ -667,7 +667,7 @@ class ReaderViewModel(
         activeChapter = selectedChapter
         selectedChapter.pageLoader?.onPageSelected(page)
         if (isZenless()) {
-            zenlessShownChapters.add(selectedChapter)
+            if (page.index == pages.lastIndex) zenlessFinishedChapters.add(selectedChapter)
             releasePagesBehind(page)
         }
 
