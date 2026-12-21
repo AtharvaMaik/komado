@@ -3,6 +3,7 @@ package tachiyomi.presentation.core.components.material
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.add
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ScaffoldDefaults
@@ -11,6 +12,8 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -23,6 +26,13 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+
+/**
+ * Height a floating navigation bar covers at the bottom of the screen, above the system navigation bar. The nearest
+ * [Scaffold] adds it to its content padding, so lists can scroll out from under the bar, and moves the FAB and
+ * snackbars above it.
+ */
+val LocalFloatingBarInset = compositionLocalOf { 0.dp }
 
 @Composable
 fun Scaffold(
@@ -42,6 +52,14 @@ fun Scaffold(
 ) {
     var fabHeight by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
+    val floatingBarInset = LocalFloatingBarInset.current
+    val insets = remember(contentWindowInsets, floatingBarInset) {
+        if (floatingBarInset == 0.dp) {
+            contentWindowInsets
+        } else {
+            contentWindowInsets.add(WindowInsets(bottom = floatingBarInset))
+        }
+    }
 
     androidx.compose.material3.Scaffold(
         modifier = modifier.nestedScroll(topBarScrollBehavior.nestedScrollConnection),
@@ -56,14 +74,17 @@ fun Scaffold(
         floatingActionButtonPosition = floatingActionButtonPosition,
         containerColor = containerColor,
         contentColor = contentColor,
-        contentWindowInsets = contentWindowInsets,
+        contentWindowInsets = insets,
     ) { contentPadding ->
         val paddingValues = remember(contentPadding) {
             FabAwarePaddingValues(contentPadding) {
                 if (fabHeight == 0) 0.dp else with(density) { fabHeight.toDp() } + FabSpacing
             }
         }
-        content(paddingValues)
+        // Only the outermost scaffold makes room for the bar
+        CompositionLocalProvider(LocalFloatingBarInset provides 0.dp) {
+            content(paddingValues)
+        }
     }
 }
 

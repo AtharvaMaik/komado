@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import tachiyomi.presentation.core.components.GroupHorizontalInset
 
 @Composable
 fun PreferenceGroupHeader(title: String, highlighted: Boolean = false) {
@@ -17,13 +18,14 @@ fun PreferenceGroupHeader(title: String, highlighted: Boolean = false) {
         modifier = Modifier
             .fillMaxWidth()
             .highlightBackground(highlighted)
-            .padding(bottom = 8.dp, top = 14.dp),
+            .padding(bottom = 8.dp, top = 16.dp),
     ) {
         Text(
             text = title,
-            color = MaterialTheme.colorScheme.secondary,
-            modifier = Modifier.padding(horizontal = PrefsHorizontalPadding),
-            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            // Lines up with the text inside the inset group below
+            modifier = Modifier.padding(horizontal = GroupHorizontalInset + PrefsHorizontalPadding),
+            style = MaterialTheme.typography.labelLarge,
         )
     }
 }

@@ -47,6 +47,8 @@ import mihon.icons.materialsymbols.rounded.Storage
 import mihon.icons.materialsymbols.rounded.Sync
 import mihon.presentation.core.util.isTabletUi
 import tachiyomi.i18n.MR
+import tachiyomi.presentation.core.components.GroupPosition
+import tachiyomi.presentation.core.components.groupedItem
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -128,7 +130,11 @@ data object SettingsMainScreen : NavKey {
                         key = { _, item -> item.hashCode() },
                     ) { index, item ->
                         val selected = indexSelected == index
-                        var modifier: Modifier = Modifier
+                        var modifier: Modifier = if (twoPane) {
+                            Modifier
+                        } else {
+                            Modifier.groupedItem(GroupPosition.of(index, items.size))
+                        }
                         var contentColor = LocalContentColor.current
                         if (twoPane) {
                             modifier = Modifier

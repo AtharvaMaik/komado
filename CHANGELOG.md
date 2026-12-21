@@ -12,6 +12,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 ### Added
+- Add the "Calm" look, the default theme for new installs: large titles that shrink as you scroll, a floating tab bar, settings in rounded groups, segmented tabs, rounder sheets and gentler animations, with "Show tab labels" and "Start screen" options under Settings → Appearance
 - Add nested folders to the library: categories can hold sub-folders, and with "Show categories as folders" in the library's display settings the library opens as folder tiles you tap into, with a path bar to go back up and "Move to folder" for selected entries
 - Read EPUB books with text in a new book reader with a table of contents, font, spacing, theme and page or scroll settings, show the cover the book declares, and add EPUB files to the library from the library menu with "Import EPUB"
 - Add a "Zenless reader" switch at the top of the More tab that works with any reading mode: it loads the chapter you open and the next one in full, goes between chapters without the transition screen, reads full screen without the page number, and deletes pages once you're past them and when you leave the reader

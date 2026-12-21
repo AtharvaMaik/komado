@@ -4,11 +4,13 @@ import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import eu.kanade.domain.ui.model.AppTheme
 import eu.kanade.presentation.theme.colorscheme.BaseColorScheme
+import eu.kanade.presentation.theme.colorscheme.CalmColorScheme
 import eu.kanade.presentation.theme.colorscheme.CatppuccinColorScheme
 import eu.kanade.presentation.theme.colorscheme.GreenAppleColorScheme
 import eu.kanade.presentation.theme.colorscheme.LavenderColorScheme
@@ -43,7 +45,7 @@ fun TachiyomiTheme(
 
 @Composable
 fun TachiyomiPreviewTheme(
-    appTheme: AppTheme = AppTheme.DEFAULT,
+    appTheme: AppTheme = AppTheme.CALM,
     isAmoled: Boolean = false,
     content: @Composable () -> Unit,
 ) = BaseTachiyomiTheme(appTheme, isAmoled, content)
@@ -65,6 +67,10 @@ private fun BaseTachiyomiTheme(
                 isAmoled = isAmoled,
             )
         },
+        // The expressive scheme overshoots; the standard one settles without a visible bounce
+        motionScheme = MotionScheme.standard(),
+        shapes = AppShapes,
+        typography = AppTypography,
         content = content,
     )
 }
@@ -83,11 +89,12 @@ private fun getThemeColorScheme(
     return colorScheme.getColorScheme(
         isDark = isDark,
         isAmoled = isAmoled,
-        overrideDarkSurfaceContainers = appTheme != AppTheme.MONET,
+        overrideDarkSurfaceContainers = appTheme != AppTheme.MONET && appTheme != AppTheme.CALM,
     )
 }
 
 private val colorSchemes: Map<AppTheme, BaseColorScheme> = mapOf(
+    AppTheme.CALM to CalmColorScheme,
     AppTheme.DEFAULT to TachiyomiColorScheme,
     AppTheme.CATPPUCCIN to CatppuccinColorScheme,
     AppTheme.TOKYONIGHT to TokyoNightColorScheme,

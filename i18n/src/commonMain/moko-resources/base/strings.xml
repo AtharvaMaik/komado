@@ -101,6 +101,11 @@
     <string name="action_new_sub_folder">New sub-folder</string>
     <string name="action_new_sub_folder_in">New sub-folder in \"%s\"</string>
     <string name="label_top_level">Top level</string>
+    <string name="theme_calm">Calm</string>
+    <string name="pref_category_tab_bar">Tab bar</string>
+    <string name="pref_tab_labels">Show tab labels</string>
+    <string name="tab_labels_selected">Selected tab only</string>
+    <string name="pref_start_screen">Start screen</string>
     <string name="action_edit_cover">Edit cover</string>
     <string name="action_view_chapters">View chapters</string>
     <string name="action_pause">Pause</string>
