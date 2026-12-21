@@ -1,6 +1,7 @@
 package tachiyomi.source.local
 
 import android.content.Context
+import android.net.Uri
 import com.hippo.unifile.UniFile
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
@@ -14,6 +15,7 @@ import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
 import eu.kanade.tachiyomi.source.model.SMangaUpdate
 import eu.kanade.tachiyomi.util.lang.compareToCaseInsensitiveNaturalOrder
+import eu.kanade.tachiyomi.util.storage.DiskUtil
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -50,6 +52,7 @@ import tachiyomi.source.local.io.LocalSourceFileSystem
 import tachiyomi.source.local.metadata.fillMetadata
 import java.io.InputStream
 import java.nio.charset.StandardCharsets
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration.Companion.days
 import tachiyomi.domain.source.model.Source as DomainSource
 
@@ -68,6 +71,9 @@ class LocalSource(
 
     @Suppress("PrivatePropertyName")
     private val LatestFilters = FilterList(OrderBy.Latest(context))
+
+    /** Whether each epub is a text book, keyed by [textBookKey], so each file is only inspected once. */
+    private val textBooks = ConcurrentHashMap<String, Boolean>()
 
     override val name: String = context.stringResource(MR.strings.local_source)
 
@@ -308,6 +314,7 @@ class LocalSource(
                         if (format is Format.Epub) {
                             format.file.epubReader(context).use { epub ->
                                 epub.fillMetadata(manga, this)
+                                textBooks[format.file.textBookKey()] = epub.isTextBook()
                             }
                         } else {
                             val _ = getComicInfoForChapter(chapterFile) { stream ->
@@ -333,6 +340,51 @@ class LocalSource(
         }
 
         chapters
+    }
+
+    /**
+     * Whether this [chapter] is an epub of text, read in the book reader rather than as pages of images.
+     */
+    suspend fun isTextBook(chapter: SChapter): Boolean = withContext(Dispatchers.IO) {
+        val format = getFormat(chapter) as? Format.Epub ?: return@withContext false
+        textBooks.getOrPut(format.file.textBookKey()) {
+            format.file.epubReader(context).use { it.isTextBook() }
+        }
+    }
+
+    private fun UniFile.textBookKey() = "$uri:${lastModified()}"
+
+    /**
+     * Copies the epub at [uri] into the local source folder as `<title>/<title>.epub`, with its details and cover.
+     * Returns null when there's no local source folder to copy it to.
+     */
+    suspend fun importEpub(uri: Uri): SManga? = withContext(Dispatchers.IO) {
+        val baseDirectory = fileSystem.getBaseDirectory() ?: return@withContext null
+        val pickedFile = UniFile.fromUri(context, uri) ?: error("Failed to open $uri")
+        pickedFile.epubReader(context).use { epub ->
+            val bookTitle = epub.packageDocument.getElementsByTag("dc:title").first()?.text()
+                ?.takeIf { it.isNotBlank() }
+                ?: pickedFile.nameWithoutExtension.orEmpty()
+            val name = DiskUtil.buildValidFilename(
+                bookTitle,
+                maxBytes = DiskUtil.MAX_FILE_NAME_BYTES - EPUB_EXTENSION.length,
+            )
+            val mangaDirectory = baseDirectory.createDirectory(name) ?: error("Failed to create $name")
+            val bookFileName = "$name$EPUB_EXTENSION"
+            val bookFile = mangaDirectory.findFile(bookFileName)
+                ?: mangaDirectory.createFile(bookFileName)
+                ?: error("Failed to create $bookFileName")
+            pickedFile.openInputStream().use { input ->
+                bookFile.openOutputStream().use { output -> input.copyTo(output) }
+            }
+
+            SManga.create().apply {
+                url = name
+                title = name
+                epub.fillMetadata(this, SChapter.create())
+                epub.getCoverImage()?.let { coverManager.update(this, epub.getInputStream(it)!!) }
+            }
+        }
     }
 
     // Filters
@@ -386,7 +438,7 @@ class LocalSource(
                 }
                 is Format.Epub -> {
                     format.file.epubReader(context).use { epub ->
-                        val entry = epub.getImagesFromPages().firstOrNull()
+                        val entry = epub.getCoverImage()
 
                         entry?.let { coverManager.update(manga, epub.getInputStream(it)!!) }
                     }
@@ -403,6 +455,8 @@ class LocalSource(
         const val HELP_URL = "https://mihon.app/docs/guides/local-source/"
 
         private val LATEST_THRESHOLD = 7.days.inWholeMilliseconds
+
+        private const val EPUB_EXTENSION = ".epub"
     }
 }
 

@@ -24,20 +24,23 @@ class EpubReader(private val reader: ArchiveReader) : Closeable by reader {
         return reader.getInputStream(entryName)
     }
 
+    private val packageHref by lazy { findPackageHref() }
+
+    /**
+     * The package document where all the files are listed.
+     */
+    val packageDocument: Document by lazy {
+        getInputStream(packageHref)!!.use { Jsoup.parse(it, null, "", Parser.xmlParser()) }
+    }
+
     /**
      * Returns the path of all the images found in the epub file.
      */
     fun getImagesFromPages(): List<String> {
-        val ref = getPackageHref()
-        val doc = getPackageDocument(ref)
-        val pages = getPagesFromDocument(doc)
-        return getImagesFromPages(pages, ref)
+        return getImagesFromPages(getPagesFromDocument(packageDocument)).toList()
     }
 
-    /**
-     * Returns the path to the package document.
-     */
-    fun getPackageHref(): String {
+    private fun findPackageHref(): String {
         val meta = getInputStream(resolveZipPath("META-INF", "container.xml"))
         if (meta != null) {
             val metaDoc = meta.use { Jsoup.parse(it, null, "", Parser.xmlParser()) }
@@ -50,10 +53,45 @@ class EpubReader(private val reader: ArchiveReader) : Closeable by reader {
     }
 
     /**
-     * Returns the package document where all the files are listed.
+     * Returns the path of the cover image the package document declares, falling back to the first image of the
+     * pages.
      */
-    fun getPackageDocument(ref: String): Document {
-        return getInputStream(ref)!!.use { Jsoup.parse(it, null, "", Parser.xmlParser()) }
+    fun getCoverImage(): String? {
+        val items = packageDocument.select("manifest > item")
+            .filter { it.attr("media-type").startsWith("image/") }
+        val epub3Cover = items.firstOrNull { "cover-image" in it.attr("properties").split(' ') }
+        val epub2CoverId = packageDocument.getElementsByTag("meta")
+            .firstOrNull { it.attr("name") == "cover" }
+            ?.attr("content")
+        val epub2Cover = epub2CoverId?.let { id -> items.firstOrNull { it.attr("id") == id } }
+        val coverHref = (epub3Cover ?: epub2Cover)?.attr("href")
+        if (coverHref != null) {
+            return resolveZipPath(getParentDirectory(packageHref), coverHref)
+        }
+        return getImagesFromPages(getPagesFromDocument(packageDocument)).firstOrNull()
+    }
+
+    /**
+     * Whether this epub is a book of text rather than pages of images. Fixed layout books and books whose pages hold
+     * no text are read as images.
+     */
+    fun isTextBook(): Boolean {
+        val isFixedLayout = packageDocument.getElementsByTag("meta").any {
+            it.attr("property") == "rendition:layout" && it.text().trim() == "pre-paginated"
+        }
+        if (isFixedLayout) return false
+
+        val pages = getPagesFromDocument(packageDocument)
+        if (pages.isEmpty()) return false
+        // Spread over the book, as the first pages are often an image only cover and title page
+        val sampledPages = List(TEXT_SAMPLE_PAGES) { pages[it * pages.lastIndex / (TEXT_SAMPLE_PAGES - 1)] }
+            .distinct()
+        val basePath = getParentDirectory(packageHref)
+        return sampledPages.any { page ->
+            val document = getInputStream(resolveZipPath(basePath, page))?.use { Jsoup.parse(it, null, "") }
+            val textLength = document?.body()?.text()?.length ?: 0
+            textLength >= TEXT_PAGE_MIN_LENGTH
+        }
     }
 
     /**
@@ -71,23 +109,21 @@ class EpubReader(private val reader: ArchiveReader) : Closeable by reader {
     /**
      * Returns all the images contained in every page from the epub.
      */
-    private fun getImagesFromPages(pages: List<String>, packageHref: String): List<String> {
-        val result = mutableListOf<String>()
+    private fun getImagesFromPages(pages: List<String>): Sequence<String> {
         val basePath = getParentDirectory(packageHref)
-        pages.forEach { page ->
+        return pages.asSequence().flatMap { page ->
             val entryPath = resolveZipPath(basePath, page)
             val document = getInputStream(entryPath)!!.use { Jsoup.parse(it, null, "") }
             val imageBasePath = getParentDirectory(entryPath)
 
-            document.allElements.forEach {
+            document.allElements.mapNotNull {
                 when (it.tagName()) {
-                    "img" -> result.add(resolveZipPath(imageBasePath, it.attr("src")))
-                    "image" -> result.add(resolveZipPath(imageBasePath, it.attr("xlink:href")))
+                    "img" -> resolveZipPath(imageBasePath, it.attr("src"))
+                    "image" -> resolveZipPath(imageBasePath, it.attr("xlink:href"))
+                    else -> null
                 }
             }
         }
-
-        return result
     }
 
     /**
@@ -132,5 +168,12 @@ class EpubReader(private val reader: ArchiveReader) : Closeable by reader {
         } else {
             ""
         }
+    }
+
+    private companion object {
+        const val TEXT_SAMPLE_PAGES = 5
+
+        /** Enough text to tell a page of prose from a caption or a title. */
+        const val TEXT_PAGE_MIN_LENGTH = 200
     }
 }
