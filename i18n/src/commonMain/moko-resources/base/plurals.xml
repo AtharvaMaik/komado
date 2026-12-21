@@ -143,4 +143,16 @@
         <item quantity="one">%1$d match</item>
         <item quantity="other">%1$d matches</item>
     </plurals>
+    <plurals name="epub_import_added">
+        <item quantity="one">%1$d book added</item>
+        <item quantity="other">%1$d books added</item>
+    </plurals>
+    <plurals name="epub_import_already_there">
+        <item quantity="one">%1$d was already in your library</item>
+        <item quantity="other">%1$d were already in your library</item>
+    </plurals>
+    <plurals name="epub_import_failed">
+        <item quantity="one">%1$d couldn\'t be imported</item>
+        <item quantity="other">%1$d couldn\'t be imported</item>
+    </plurals>
 </resources>

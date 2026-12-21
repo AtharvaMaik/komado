@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import mihon.domain.book.model.BookCatalog
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Add
+import mihon.icons.materialsymbols.rounded.Folder
 import mihon.icons.materialsymbols.rounded.LocalLibrary
 import mihon.icons.materialsymbols.rounded.MoreVert
 import mihon.icons.materialsymbols.rounded.Public
@@ -58,21 +59,37 @@ fun BooksScreen(
     onClickAdd: () -> Unit,
     onClickEdit: (BookCatalog) -> Unit,
     onClickRemove: (BookCatalog) -> Unit,
+    onClickImportFiles: () -> Unit,
+    onClickImportFolder: () -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = contentPadding,
     ) {
+        item(key = "device_header") {
+            SectionHeader(stringResource(MR.strings.book_from_device))
+        }
+        item(key = "import_files") {
+            ActionRow(
+                title = stringResource(MR.strings.action_import_epub),
+                icon = MaterialSymbols.Rounded.Add,
+                position = GroupPosition.First,
+                onClick = onClickImportFiles,
+            )
+        }
+        item(key = "import_folder") {
+            ActionRow(
+                title = stringResource(MR.strings.action_import_epub_folder),
+                icon = MaterialSymbols.Rounded.Folder,
+                position = GroupPosition.Last,
+                onClick = onClickImportFolder,
+            )
+        }
         item(key = "search") {
             SearchField(onClickSearch)
         }
         item(key = "header") {
-            Text(
-                text = stringResource(MR.strings.book_catalogs),
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 32.dp, top = 16.dp, bottom = 8.dp),
-            )
+            SectionHeader(stringResource(MR.strings.book_catalogs))
         }
         itemsIndexed(catalogs, key = { _, catalog -> catalog.id }) { index, catalog ->
             CatalogRow(
@@ -84,24 +101,13 @@ fun BooksScreen(
             )
         }
         item(key = "add") {
-            Row(
-                modifier = Modifier
-                    .padding(top = 16.dp)
-                    .groupedItem(GroupPosition.Single)
-                    .fillMaxWidth()
-                    .clickable(role = Role.Button, onClick = onClickAdd)
-                    .heightIn(min = 56.dp)
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                RowIcon(MaterialSymbols.Rounded.Add)
-                Text(
-                    text = stringResource(MR.strings.book_catalog_add),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
+            ActionRow(
+                title = stringResource(MR.strings.book_catalog_add),
+                icon = MaterialSymbols.Rounded.Add,
+                position = GroupPosition.Single,
+                onClick = onClickAdd,
+                modifier = Modifier.padding(top = 16.dp),
+            )
         }
         item(key = "help") {
             Text(
@@ -111,6 +117,43 @@ fun BooksScreen(
                 modifier = Modifier.padding(horizontal = 32.dp, vertical = 8.dp),
             )
         }
+    }
+}
+
+@Composable
+private fun SectionHeader(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 32.dp, top = 16.dp, bottom = 8.dp),
+    )
+}
+
+@Composable
+private fun ActionRow(
+    title: String,
+    icon: ImageVector,
+    position: GroupPosition,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .groupedItem(position)
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        RowIcon(icon)
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.primary,
+        )
     }
 }
 

@@ -133,6 +133,8 @@ import mihon.core.navigation.rememberPredictiveBackNavEntryDecorator
 import mihon.core.navigation.rememberTwoPaneSettingsSceneStrategy
 import mihon.data.cache.ChapterCache
 import mihon.domain.database.repository.DatabaseRepository
+import mihon.feature.books.importing.EpubImportHost
+import mihon.feature.books.importing.EpubImporter
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.automirroredrounded.OpenInNew
 import mihon.icons.materialsymbols.roundedfilled.VolunteerActivism
@@ -175,6 +177,8 @@ class MainActivity : BaseActivity() {
     @Inject private lateinit var getIncognitoState: GetIncognitoState
 
     @Inject private lateinit var extensionManager: ExtensionManager
+
+    @Inject private lateinit var epubImporter: EpubImporter
 
     // To be checked by splash screen. If true then splash screen will be removed.
     var ready = false
@@ -320,6 +324,8 @@ class MainActivity : BaseActivity() {
                                 .padding(contentPadding)
                                 .consumeWindowInsets(contentPadding),
                         )
+
+                        EpubImportHost(navigator, Modifier.align(Alignment.BottomCenter))
 
                         // Draw navigation bar scrim when needed
                         if (remember { isNavigationBarNeedsScrim() }) {
@@ -707,6 +713,14 @@ class MainActivity : BaseActivity() {
                 }
                 null
             }
+            INTENT_IMPORT_EPUB -> {
+                // Recents starts the app with the same intent again, when its permission to read is long gone
+                if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
+                    val uris = intent.getStringArrayListExtra(INTENT_IMPORT_EPUB_URIS).orEmpty()
+                    epubImporter.importFiles(uris.map { it.toUri() }, fromOtherApp = true)
+                }
+                null
+            }
             else -> return false
         }
 
@@ -727,6 +741,8 @@ class MainActivity : BaseActivity() {
         const val INTENT_SEARCH = "eu.kanade.tachiyomi.SEARCH"
         const val INTENT_SEARCH_QUERY = "query"
         const val INTENT_SEARCH_FILTER = "filter"
+        const val INTENT_IMPORT_EPUB = "eu.kanade.tachiyomi.IMPORT_EPUB"
+        const val INTENT_IMPORT_EPUB_URIS = "uris"
     }
 }
 

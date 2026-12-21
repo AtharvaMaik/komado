@@ -39,6 +39,7 @@ fun LibraryToolbar(
     onClickGlobalUpdate: () -> Unit,
     onClickOpenRandomManga: () -> Unit,
     onClickImportEpub: () -> Unit,
+    onClickImportEpubFolder: () -> Unit,
     searchQuery: String?,
     onSearchQueryChange: (String?) -> Unit,
     scrollBehavior: TopAppBarScrollBehavior?,
@@ -60,6 +61,7 @@ fun LibraryToolbar(
         onClickGlobalUpdate = onClickGlobalUpdate,
         onClickOpenRandomManga = onClickOpenRandomManga,
         onClickImportEpub = onClickImportEpub,
+        onClickImportEpubFolder = onClickImportEpubFolder,
         scrollBehavior = scrollBehavior,
     )
 }
@@ -75,6 +77,7 @@ private fun LibraryRegularToolbar(
     onClickGlobalUpdate: () -> Unit,
     onClickOpenRandomManga: () -> Unit,
     onClickImportEpub: () -> Unit,
+    onClickImportEpubFolder: () -> Unit,
     scrollBehavior: TopAppBarScrollBehavior?,
 ) {
     val pillAlpha = if (isSystemInDarkTheme()) 0.12f else 0.08f
@@ -124,6 +127,10 @@ private fun LibraryRegularToolbar(
                     AppBar.OverflowAction(
                         title = stringResource(MR.strings.action_import_epub),
                         onClick = onClickImportEpub,
+                    ),
+                    AppBar.OverflowAction(
+                        title = stringResource(MR.strings.action_import_epub_folder),
+                        onClick = onClickImportEpubFolder,
                     ),
                 ),
             )
