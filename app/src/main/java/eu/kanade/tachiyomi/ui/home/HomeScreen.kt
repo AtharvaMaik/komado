@@ -66,11 +66,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -425,15 +427,19 @@ private fun RowScope.FloatingTabItem(
             enter = expandVertically(BarSizeSpring) + fadeIn(BarFadeSpring),
             exit = shrinkVertically(BarSizeSpring) + fadeOut(BarFadeSpring),
         ) {
-            Text(
-                text = options.title,
-                color = contentColor,
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 2.dp),
-            )
+            val density = LocalDensity.current
+            val fontScale = density.fontScale.coerceAtMost(MAX_LABEL_FONT_SCALE)
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
+                Text(
+                    text = options.title,
+                    color = contentColor,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
         }
     }
 }
@@ -441,6 +447,9 @@ private fun RowScope.FloatingTabItem(
 private fun floatingBarHeight(tabLabels: TabLabelsMode): Dp {
     return if (tabLabels == TabLabelsMode.NEVER) 56.dp else 64.dp
 }
+
+/** Larger labels would be cut off by the tabs beside them. */
+private const val MAX_LABEL_FONT_SCALE = 1.15f
 
 private val FloatingBarMargin = 8.dp
 private val FloatingBarPadding = 6.dp

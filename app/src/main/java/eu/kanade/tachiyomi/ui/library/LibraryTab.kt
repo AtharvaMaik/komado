@@ -75,11 +75,16 @@ fun LibraryTab() {
     val epubPickers = rememberEpubPickers()
 
     val onClickRefresh: suspend (Category?) -> Boolean = { category ->
-        val started = LibraryUpdateWorker.startNow(context.workManager, category)
+        // A folder is refreshed with everything in it, which at the top level is the whole library
+        val updated = category.takeUnless { state.folderView?.isRoot == true }
+        val subFolderIds = updated?.takeIf { state.folderView != null }
+            ?.let { state.libraryData.categoryTree.descendantIds(it.id) }
+            .orEmpty()
+        val started = LibraryUpdateWorker.startNow(context.workManager, updated, subFolderIds)
         scope.launch {
             val msgRes = when {
                 !started -> MR.strings.update_already_running
-                category != null -> MR.strings.updating_category
+                updated != null -> MR.strings.updating_category
                 else -> MR.strings.updating_library
             }
             snackbarHostState.showSnackbar(context.stringResource(msgRes))

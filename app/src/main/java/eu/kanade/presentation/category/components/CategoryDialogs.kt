@@ -276,7 +276,10 @@ fun ChangeCategoryDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { onChange(checkbox) }
-                            .padding(start = FolderIndent * (depthById[checkbox.value.id] ?: 0)),
+                            .padding(
+                                start =
+                                FolderIndent * (depthById[checkbox.value.id] ?: 0).coerceAtMost(MAX_INDENTS),
+                            ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         when (checkbox) {
@@ -374,7 +377,7 @@ private fun FolderRadioRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(start = FolderIndent * depth),
+            .padding(start = FolderIndent * depth.coerceAtMost(MAX_INDENTS)),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(selected = selected, onClick = onClick, enabled = enabled)
@@ -393,5 +396,8 @@ private fun FolderRadioRow(
 }
 
 private val FolderIndent = 24.dp
+
+/** Deeper folders line up, so their names still fit. */
+private const val MAX_INDENTS = 4
 
 private const val DISABLED_ALPHA = 0.38f

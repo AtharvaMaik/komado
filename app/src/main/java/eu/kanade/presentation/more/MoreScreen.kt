@@ -18,6 +18,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.more.settings.widget.SwitchPreferenceWidget
@@ -209,7 +214,10 @@ private fun ZenlessReaderItem(
     var showInfo by remember { mutableStateOf(false) }
 
     TextPreferenceWidget(
-        modifier = modifier,
+        modifier = modifier.semantics {
+            role = Role.Switch
+            toggleableState = ToggleableState(checked)
+        },
         title = stringResource(MR.strings.label_zenless_reader),
         subtitle = stringResource(MR.strings.zenless_reader_summary),
         icon = MaterialSymbols.AutoMirroredRounded.ChromeReaderMode,

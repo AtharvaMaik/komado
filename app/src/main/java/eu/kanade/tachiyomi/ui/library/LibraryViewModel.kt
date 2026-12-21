@@ -779,13 +779,20 @@ class LibraryViewModel(
         }
     }
 
-    /** Moves [mangaList] out of [fromFolderId] into [toFolderId], where null is the top level. */
+    /**
+     * Moves [mangaList] out of [fromFolderId] into [toFolderId], where null is the top level. A search also lists what's
+     * in the sub-folders, so they are left too.
+     */
     fun moveToFolder(mangaList: List<Manga>, fromFolderId: Long?, toFolderId: Long?) {
         if (fromFolderId == toFolderId) return
+        val state = state.value
+        val subFolderIds = fromFolderId?.takeUnless { state.searchQuery.isNullOrEmpty() }
+            ?.let { state.libraryData.categoryTree.descendantIds(it) }
+            .orEmpty()
         setMangaCategories(
             mangaList = mangaList,
             addCategories = listOfNotNull(toFolderId),
-            removeCategories = listOfNotNull(fromFolderId),
+            removeCategories = listOfNotNull(fromFolderId) + (subFolderIds - setOfNotNull(toFolderId)),
         )
     }
 

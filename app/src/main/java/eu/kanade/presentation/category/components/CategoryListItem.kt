@@ -47,7 +47,7 @@ fun ReorderableCollectionItemScope.CategoryListItem(
     onToggleHidden: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    ElevatedCard(modifier = modifier.padding(start = SubFolderIndent * depth)) {
+    ElevatedCard(modifier = modifier.padding(start = SubFolderIndent * depth.coerceAtMost(MAX_INDENTS))) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -138,3 +138,6 @@ fun ReorderableCollectionItemScope.CategoryListItem(
 }
 
 private val SubFolderIndent = 24.dp
+
+/** Deeper folders line up, so their names and buttons still fit. */
+private const val MAX_INDENTS = 3
