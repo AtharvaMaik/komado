@@ -520,6 +520,46 @@
         <item name="colorSurfaceContainerLowest">@color/nord_surfaceContainerLowest</item>
     </style>
 
+    <!--== Calm Theme ==-->
+    <style name="Theme.Tachiyomi.Calm">
+        <!-- Theme Colors -->
+        <item name="colorPrimary">@color/calm_primary</item>
+        <item name="colorOnPrimary">@color/calm_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/calm_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/calm_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/calm_secondary</item>
+        <item name="colorOnSecondary">@color/calm_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/calm_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/calm_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/calm_tertiary</item>
+        <item name="colorOnTertiary">@color/calm_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/calm_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/calm_onTertiaryContainer</item>
+        <item name="colorError">@color/calm_error</item>
+        <item name="colorOnError">@color/calm_onError</item>
+        <item name="colorErrorContainer">@color/calm_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/calm_onErrorContainer</item>
+        <item name="android:colorBackground">@color/calm_background</item>
+        <item name="colorOnBackground">@color/calm_onBackground</item>
+        <item name="colorSurface">@color/calm_surface</item>
+        <item name="colorOnSurface">@color/calm_onSurface</item>
+        <item name="colorSurfaceVariant">@color/calm_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/calm_onSurfaceVariant</item>
+        <item name="colorOutline">@color/calm_outline</item>
+        <item name="colorOutlineVariant">@color/calm_outlineVariant</item>
+        <item name="colorSurfaceInverse">@color/calm_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/calm_inverseOnSurface</item>
+        <item name="colorPrimaryInverse">@color/calm_inversePrimary</item>
+        <item name="elevationOverlayColor">@color/calm_surfaceTint</item>
+        <item name="colorSurfaceDim">@color/calm_surfaceDim</item>
+        <item name="colorSurfaceBright">@color/calm_surfaceBright</item>
+        <item name="colorSurfaceContainerLowest">@color/calm_surfaceContainerLowest</item>
+        <item name="colorSurfaceContainerLow">@color/calm_surfaceContainerLow</item>
+        <item name="colorSurfaceContainer">@color/calm_surfaceContainer</item>
+        <item name="colorSurfaceContainerHigh">@color/calm_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/calm_surfaceContainerHighest</item>
+    </style>
+
     <!--== Monochrome Theme ==-->
     <style name="Theme.Tachiyomi.Monochrome">
         <!-- Theme Colors -->

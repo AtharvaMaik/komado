@@ -121,6 +121,11 @@
     <string name="pref_panorama_covers_summary">Show wide covers in full at the top of the entry page instead of cropping them</string>
     <string name="match_page_background">Match page</string>
     <string name="label_top_level">Top level</string>
+    <string name="theme_calm">Calm</string>
+    <string name="pref_category_tab_bar">Tab bar</string>
+    <string name="pref_tab_labels">Show tab labels</string>
+    <string name="tab_labels_selected">Selected tab only</string>
+    <string name="pref_start_screen">Start screen</string>
     <string name="action_edit_cover">Edit cover</string>
     <string name="action_view_chapters">View chapters</string>
     <string name="action_pause">Pause</string>

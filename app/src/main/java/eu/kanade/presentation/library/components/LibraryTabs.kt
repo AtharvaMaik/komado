@@ -1,13 +1,12 @@
 package eu.kanade.presentation.library.components
 
 import androidx.compose.foundation.pager.PagerState
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryScrollableTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.remember
 import eu.kanade.presentation.category.visualName
 import tachiyomi.domain.category.model.Category
+import tachiyomi.presentation.core.components.material.PillTabRow
+import tachiyomi.presentation.core.components.material.SegmentedTabRow
 import tachiyomi.presentation.core.components.material.TabText
 
 @Composable
@@ -17,23 +16,34 @@ internal fun LibraryTabs(
     getItemCountForCategory: (Category) -> Int?,
     onTabItemClick: (Int) -> Unit,
 ) {
-    val currentPageIndex = pagerState.currentPage.coerceAtMost(categories.lastIndex)
-    PrimaryScrollableTabRow(
-        selectedTabIndex = currentPageIndex,
-        edgePadding = 0.dp,
-    ) {
-        categories.forEachIndexed { index, category ->
-            Tab(
-                selected = currentPageIndex == index,
-                onClick = { onTabItemClick(index) },
-                text = {
-                    TabText(
-                        text = category.visualName,
-                        badgeCount = getItemCountForCategory(category),
-                    )
-                },
-                unselectedContentColor = MaterialTheme.colorScheme.onSurface,
-            )
-        }
+    val names = categories.map { it.visualName }
+    val segmented = remember(names) {
+        names.size <= MAX_SEGMENTS && names.sumOf { it.length } <= MAX_SEGMENTED_TITLE_LENGTH
+    }
+    val tab: @Composable (Int, Boolean) -> Unit = { index, _ ->
+        TabText(
+            text = names[index],
+            badgeCount = getItemCountForCategory(categories[index]),
+        )
+    }
+    if (segmented) {
+        SegmentedTabRow(
+            pagerState = pagerState,
+            tabCount = categories.size,
+            onTabClick = onTabItemClick,
+            tab = tab,
+        )
+    } else {
+        PillTabRow(
+            pagerState = pagerState,
+            tabCount = categories.size,
+            onTabClick = onTabItemClick,
+            tab = tab,
+        )
     }
 }
+
+private const val MAX_SEGMENTS = 4
+
+// Past this many characters in all, segments get too narrow on a phone to show their titles
+private const val MAX_SEGMENTED_TITLE_LENGTH = 28

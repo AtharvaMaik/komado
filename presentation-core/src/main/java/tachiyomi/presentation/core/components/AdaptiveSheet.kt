@@ -2,13 +2,16 @@ package tachiyomi.presentation.core.components
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
@@ -22,7 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -42,11 +45,11 @@ fun AdaptiveSheet(
             onDismissRequest = onDismissRequest,
             properties = dialogProperties,
         ) {
-            val alpha = remember { Animatable(0f) }
+            val appearance = remember { Animatable(0f) }
             val internalOnDismissRequest: () -> Unit = {
-                if (alpha.targetValue > 0f) {
+                if (appearance.targetValue > 0f) {
                     scope.launch {
-                        alpha.animateTo(0f, sheetAnimationSpec)
+                        appearance.animateTo(0f, sheetAnimationSpec)
                         onDismissRequest()
                     }
                 }
@@ -60,7 +63,13 @@ fun AdaptiveSheet(
                         onClick = internalOnDismissRequest,
                     )
                     .fillMaxSize()
-                    .alpha(alpha.value),
+                    .graphicsLayer {
+                        val progress = appearance.value
+                        this.alpha = progress.coerceIn(0f, 1f)
+                        val scale = DIALOG_START_SCALE + (1f - DIALOG_START_SCALE) * progress
+                        scaleX = scale
+                        scaleY = scale
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 Surface(
@@ -79,7 +88,7 @@ fun AdaptiveSheet(
                     content = {
                         BackHandler(
                             enabled =
-                            enableImplicitDismiss && remember { derivedStateOf { alpha.targetValue > 0f } }.value,
+                            enableImplicitDismiss && remember { derivedStateOf { appearance.targetValue > 0f } }.value,
                             onBack = internalOnDismissRequest,
                         )
                         content()
@@ -87,7 +96,7 @@ fun AdaptiveSheet(
                 )
 
                 LaunchedEffect(Unit) {
-                    alpha.animateTo(1f, sheetAnimationSpec)
+                    appearance.animateTo(1f, sheetAnimationSpec)
                 }
             }
         }
@@ -101,7 +110,11 @@ fun AdaptiveSheet(
             sheetMaxWidth = 460.dp,
             sheetGesturesEnabled = enableImplicitDismiss,
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            dragHandle = null,
+            dragHandle = if (enableImplicitDismiss) {
+                { SheetGrabber() }
+            } else {
+                null
+            },
             properties = ModalBottomSheetProperties(
                 shouldDismissOnBackPress = enableImplicitDismiss,
                 shouldDismissOnClickOutside = enableImplicitDismiss,
@@ -119,4 +132,19 @@ private val dialogProperties = DialogProperties(
     decorFitsSystemWindows = false,
 )
 
-private val sheetAnimationSpec = tween<Float>(durationMillis = 350)
+@Composable
+private fun SheetGrabber() {
+    Box(
+        modifier = Modifier
+            .padding(top = 8.dp, bottom = 4.dp)
+            .size(width = 36.dp, height = 5.dp)
+            .background(
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                shape = CircleShape,
+            ),
+    )
+}
+
+private const val DIALOG_START_SCALE = 0.94f
+
+private val sheetAnimationSpec = spring<Float>(dampingRatio = 0.85f, stiffness = 400f)

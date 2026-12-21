@@ -5,6 +5,8 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import eu.kanade.domain.ui.model.AppTheme
+import eu.kanade.domain.ui.model.StartScreen
+import eu.kanade.domain.ui.model.TabLabelsMode
 import eu.kanade.domain.ui.model.TabletUiMode
 import eu.kanade.domain.ui.model.ThemeMode
 import eu.kanade.domain.ui.model.TimeFormat
@@ -28,14 +30,21 @@ class UiPreferences(
 
     val themeMode: Preference<ThemeMode> = preferenceStore.getEnum("pref_theme_mode_key", ThemeMode.SYSTEM)
 
-    val appTheme: Preference<AppTheme> = preferenceStore.getEnum(
-        "pref_app_theme",
-        if (DeviceUtil.isDynamicColorAvailable) {
-            AppTheme.MONET
-        } else {
-            AppTheme.DEFAULT
-        },
-    )
+    val appTheme: Preference<AppTheme> = preferenceStore.getEnum("pref_app_theme", AppTheme.CALM)
+
+    init {
+        // Calm is the default only for new installs: pin the theme an existing install has been showing until now
+        if (!appTheme.isSet()) {
+            val lastVersionCode = preferenceStore.getInt(Preference.appStateKey("last_version_code"), 0).get()
+            appTheme.set(
+                when {
+                    lastVersionCode == 0 -> AppTheme.CALM
+                    DeviceUtil.isDynamicColorAvailable -> AppTheme.MONET
+                    else -> AppTheme.DEFAULT
+                },
+            )
+        }
+    }
 
     val themeDarkAmoled: Preference<Boolean> = preferenceStore.getBoolean("pref_theme_dark_amoled_key", false)
 
@@ -48,6 +57,10 @@ class UiPreferences(
     val tabletUiMode: Preference<TabletUiMode> = preferenceStore.getEnum("tablet_ui_mode", TabletUiMode.AUTOMATIC)
 
     val imagesInDescription: Preference<Boolean> = preferenceStore.getBoolean("pref_render_images_description", true)
+
+    val tabLabels: Preference<TabLabelsMode> = preferenceStore.getEnum("pref_tab_labels", TabLabelsMode.ALWAYS)
+
+    val startScreen: Preference<StartScreen> = preferenceStore.getEnum("pref_start_screen", StartScreen.LIBRARY)
 
     companion object {
         fun dateFormat(format: String, locale: Locale): DateTimeFormatter = when (format) {

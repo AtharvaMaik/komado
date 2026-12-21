@@ -1,7 +1,8 @@
 package eu.kanade.tachiyomi.ui.reader.epub
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -59,8 +61,12 @@ import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
 import kotlin.math.roundToInt
 
-private val barsSlideAnimationSpec = tween<IntOffset>(200)
-private val barsFadeAnimationSpec = tween<Float>(150)
+private val barsSlideAnimationSpec = spring(
+    dampingRatio = 0.85f,
+    stiffness = 400f,
+    visibilityThreshold = IntOffset.VisibilityThreshold,
+)
+private val barsFadeAnimationSpec = spring<Float>(stiffness = 400f)
 
 private const val PERMILLE = 1000
 
@@ -179,8 +185,10 @@ private fun EpubReaderAppBars(
                 progress = progress,
                 onSeek = onSeek,
                 modifier = Modifier
-                    .background(backgroundColor)
-                    .windowInsetsPadding(WindowInsets.navigationBars),
+                    .windowInsetsPadding(WindowInsets.navigationBars)
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .background(backgroundColor, CircleShape)
+                    .padding(horizontal = 8.dp),
             )
         }
     }
