@@ -4,23 +4,33 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.view.ActionMode
+import android.view.KeyEvent
 import android.view.View
+import android.view.WindowManager
 import android.widget.FrameLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.graphics.drawable.toDrawable
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.updatePadding
 import androidx.fragment.app.FragmentContainerView
 import androidx.fragment.app.commitNow
 import androidx.lifecycle.lifecycleScope
+import eu.kanade.presentation.reader.book.BookReaderOverlay
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
+import eu.kanade.tachiyomi.util.system.copyToClipboard
+import eu.kanade.tachiyomi.util.system.isNightMode
 import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.view.setComposeContent
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
@@ -31,16 +41,25 @@ import kotlinx.coroutines.launch
 import logcat.LogPriority
 import mihon.app.di.AppGraph
 import mihon.core.metro.metroGraph
+import org.json.JSONObject
+import org.readium.r2.navigator.DecorableNavigator
+import org.readium.r2.navigator.Decoration
 import org.readium.r2.navigator.epub.EpubNavigatorFactory
 import org.readium.r2.navigator.epub.EpubNavigatorFragment
+import org.readium.r2.navigator.epub.css.FontStyle
+import org.readium.r2.navigator.epub.css.FontWeight
 import org.readium.r2.navigator.input.InputListener
 import org.readium.r2.navigator.input.TapEvent
-import org.readium.r2.navigator.util.DirectionalNavigationAdapter
+import org.readium.r2.navigator.preferences.ReadingProgression
 import org.readium.r2.shared.ExperimentalReadiumApi
+import org.readium.r2.shared.publication.Locator
 import org.readium.r2.shared.publication.Publication
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.annotation.model.BookAnnotation
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.util.collectAsState
+import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Reads epubs of text, laid out by Readium's navigator with the reader's menus drawn over it.
@@ -58,18 +77,54 @@ class EpubReaderActivity : BaseActivity() {
         }
 
         private const val NAVIGATOR_TAG = "epub_navigator"
+        private const val ANNOTATIONS_GROUP = "annotations"
+        private const val SEARCH_GROUP = "search"
+        private const val SEARCH_TINT = 0xFFFF9F43.toInt()
+
+        /** How often the book is laid out again while a setting is dragged. */
+        private val LAYOUT_INTERVAL = 80.milliseconds
+
+        private const val PAGE_TOP_PADDING_DP = 16
+        private const val PAGE_BOTTOM_PADDING_DP = 40
+        private const val EDGE_ZONE = 0.25f
+        private val CENTER_ZONE = 0.33f..0.67f
     }
 
     private val graph: AppGraph by lazy { metroGraph() }
 
     private val viewModel by viewModels<EpubReaderViewModel> { graph.viewModelFactory }
 
+    private val preferences get() = viewModel.preferences
+
     private val windowInsetsController by lazy { WindowInsetsControllerCompat(window, window.decorView) }
 
     private val navigatorContainerId = View.generateViewId()
 
+    private var selectionMode: ActionMode? = null
+
     private val navigator: EpubNavigatorFragment?
         get() = supportFragmentManager.findFragmentByTag(NAVIGATOR_TAG) as? EpubNavigatorFragment
+
+    private val selectionMenu by lazy { BookSelectionMenu(this, ::onSelectionAction) }
+
+    /** The menu over selected text, keeping hold of its mode so picking an entry can close it. */
+    private val selectionCallback = object : ActionMode.Callback {
+        override fun onCreateActionMode(mode: ActionMode, menu: android.view.Menu): Boolean {
+            selectionMode = mode
+            return selectionMenu.onCreateActionMode(mode, menu)
+        }
+
+        override fun onPrepareActionMode(mode: ActionMode, menu: android.view.Menu) =
+            selectionMenu.onPrepareActionMode(mode, menu)
+
+        override fun onActionItemClicked(mode: ActionMode, item: android.view.MenuItem) =
+            selectionMenu.onActionItemClicked(mode, item)
+
+        override fun onDestroyActionMode(mode: ActionMode) {
+            selectionMode = null
+            selectionMenu.onDestroyActionMode(mode)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         registerSecureActivity(this)
@@ -90,37 +145,72 @@ class EpubReaderActivity : BaseActivity() {
             return
         }
 
+        val landscape = resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        viewModel.onDeviceChange(systemDark = isNightMode(), landscape = landscape)
+
+        setContentView(createContentView())
+        applyColors()
+        observeState()
+    }
+
+    private fun createContentView(): View {
         val overlay = ComposeView(this).apply {
             setComposeContent {
                 val state by viewModel.state.collectAsState()
-                val epubPreferences by viewModel.epubPreferences.collectAsState()
-                val showPageNumber by viewModel.readerPreferences.showPageNumber.collectAsState()
                 val zenless by viewModel.readerPreferences.zenlessReader.collectAsState()
-                val selectedTheme = remember(epubPreferences) { viewModel.preferences.getTheme() }
-                EpubReaderOverlay(
+                BookReaderOverlay(
                     state = state,
-                    showPageNumber = showPageNumber && !zenless,
-                    selectedTheme = selectedTheme,
-                    preferences = viewModel.preferences,
-                    onNavigateUp = ::finish,
-                    onSeek = ::seek,
-                    onSelectLink = { link -> navigator?.go(link, animated = false) },
-                    onOpenDialog = viewModel::openDialog,
-                    onCloseDialog = viewModel::closeDialog,
+                    preferences = preferences,
+                    zenless = zenless,
+                    actions = viewModel,
                 )
             }
         }
-        val root = FrameLayout(this).apply {
-            addView(FragmentContainerView(context).apply { id = navigatorContainerId })
+        val navigatorContainer = FragmentContainerView(this).apply { id = navigatorContainerId }
+        return FrameLayout(this).apply {
+            addView(navigatorContainer)
             addView(overlay)
+            padPage(this, navigatorContainer)
         }
-        setContentView(root)
+    }
 
+    /**
+     * Keeps the text clear of the screen's edges and the corner number. The padding ignores whether the system bars
+     * show, so opening the menu doesn't lay the book out again.
+     */
+    private fun padPage(root: View, navigatorContainer: View) {
+        val density = resources.displayMetrics.density
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, windowInsets ->
+            val types = if (isFullscreen()) {
+                WindowInsetsCompat.Type.displayCutout()
+            } else {
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            }
+            val insets = windowInsets.getInsetsIgnoringVisibility(types)
+            navigatorContainer.updatePadding(
+                left = insets.left,
+                top = insets.top + (PAGE_TOP_PADDING_DP * density).roundToInt(),
+                right = insets.right,
+                bottom = insets.bottom + (PAGE_BOTTOM_PADDING_DP * density).roundToInt(),
+            )
+            windowInsets
+        }
+    }
+
+    private fun observeState() {
         viewModel.state
             .map { it.publication }
             .filterNotNull()
             .distinctUntilChanged()
             .onEach(::attachNavigator)
+            .launchIn(lifecycleScope)
+
+        viewModel.state
+            .map { Triple(it.publication, it.annotations, it.searchHighlight) }
+            .distinctUntilChanged()
+            .onEach { (publication, annotations, searchHighlight) ->
+                if (publication != null) applyDecorations(annotations, searchHighlight)
+            }
             .launchIn(lifecycleScope)
 
         viewModel.state
@@ -140,8 +230,27 @@ class EpubReaderActivity : BaseActivity() {
             .onEach(::applyMenuVisibility)
             .launchIn(lifecycleScope)
 
+        viewModel.commands
+            .onEach(::run)
+            .launchIn(lifecycleScope)
+
         viewModel.epubPreferences
-            .onEach { navigator?.submitPreferences(it) }
+            .conflate()
+            .onEach {
+                navigator?.submitPreferences(it)
+                applyColors()
+                delay(LAYOUT_INTERVAL)
+            }
+            .launchIn(lifecycleScope)
+
+        preferences.keepScreenOn.changes()
+            .onEach { keepOn ->
+                if (keepOn) {
+                    window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                } else {
+                    window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                }
+            }
             .launchIn(lifecycleScope)
 
         // Finish when incognito mode is disabled
@@ -154,17 +263,27 @@ class EpubReaderActivity : BaseActivity() {
     private fun attachNavigator(publication: Publication) {
         supportFragmentManager.fragmentFactory = EpubNavigatorFactory(publication).createFragmentFactory(
             initialLocator = viewModel.state.value.locator,
-            initialPreferences = viewModel.epubPreferences.value,
+            initialPreferences = viewModel.currentEpubPreferences(),
+            configuration = navigatorConfiguration(),
         )
         supportFragmentManager.commitNow {
             replace(navigatorContainerId, EpubNavigatorFragment::class.java, null, NAVIGATOR_TAG)
         }
         val navigator = navigator ?: return
-        navigator.addInputListener(DirectionalNavigationAdapter(navigator, animatedTransition = true))
         navigator.addInputListener(
             object : InputListener {
                 override fun onTap(event: TapEvent): Boolean {
-                    viewModel.toggleMenu()
+                    onPageTap(event)
+                    return true
+                }
+            },
+        )
+        navigator.addDecorationListener(
+            ANNOTATIONS_GROUP,
+            object : DecorableNavigator.Listener {
+                override fun onDecorationActivated(event: DecorableNavigator.OnActivatedEvent): Boolean {
+                    val annotationId = event.decoration.id.toLongOrNull() ?: return false
+                    viewModel.openAnnotation(annotationId)
                     return true
                 }
             },
@@ -175,19 +294,166 @@ class EpubReaderActivity : BaseActivity() {
             .launchIn(lifecycleScope)
     }
 
-    private fun seek(progression: Float) {
-        lifecycleScope.launch {
-            val locator = viewModel.locate(progression) ?: return@launch
-            navigator?.go(locator, animated = false)
+    private fun navigatorConfiguration(): EpubNavigatorFragment.Configuration {
+        val configuration = EpubNavigatorFragment.Configuration(
+            servedAssets = listOf("fonts/.*"),
+            selectionActionModeCallback = selectionCallback,
+            shouldApplyInsetsPadding = false,
+        )
+        BookFont.entries.forEach { font ->
+            val family = font.family ?: return@forEach
+            val assets = font.assets ?: return@forEach
+            configuration.addFontFamilyDeclaration(family) {
+                fun face(file: String, style: FontStyle, weight: FontWeight) = addFontFace {
+                    addSource(file)
+                    setFontStyle(style)
+                    val variableWeight = assets.variableWeight
+                    if (variableWeight != null) setFontWeight(variableWeight) else setFontWeight(weight)
+                }
+                face(assets.regular, FontStyle.NORMAL, FontWeight.NORMAL)
+                face(assets.italic, FontStyle.ITALIC, FontWeight.NORMAL)
+                assets.bold?.let { face(it, FontStyle.NORMAL, FontWeight.BOLD) }
+                assets.boldItalic?.let { face(it, FontStyle.ITALIC, FontWeight.BOLD) }
+            }
+        }
+        return configuration
+    }
+
+    private suspend fun applyDecorations(annotations: List<BookAnnotation>, searchHighlight: Locator?) {
+        val navigator = navigator ?: return
+        val marks = annotations
+            .filter { it.type != BookAnnotation.Type.BOOKMARK }
+            .mapNotNull { annotation ->
+                val locator = Locator.fromJSON(JSONObject(annotation.locator)) ?: return@mapNotNull null
+                Decoration(
+                    id = annotation.id.toString(),
+                    locator = locator,
+                    style = Decoration.Style.Highlight(tint = annotation.color),
+                )
+            }
+        navigator.applyDecorations(marks, ANNOTATIONS_GROUP)
+        val found = listOfNotNull(searchHighlight).map {
+            Decoration(id = SEARCH_GROUP, locator = it, style = Decoration.Style.Highlight(tint = SEARCH_TINT))
+        }
+        navigator.applyDecorations(found, SEARCH_GROUP)
+    }
+
+    private fun onPageTap(event: TapEvent) {
+        val state = viewModel.state.value
+        val somethingOpen = state.cardOpen || state.panel != null || state.selection != null || state.editingId != null
+        if (somethingOpen) {
+            val _ = viewModel.dismiss()
+            return
+        }
+        if (state.menuVisible) {
+            viewModel.toggleMenu()
+            return
+        }
+
+        val view = navigator?.publicationView ?: return
+        val x = event.point.x / view.width
+        val y = event.point.y / view.height
+        val rightToLeft = navigator?.overflow?.value?.readingProgression == ReadingProgression.RTL
+        when (preferences.tapZones.get()) {
+            // Edges don't turn pages that scroll, as a tap near them is usually part of scrolling
+            TapZones.EDGES -> when {
+                preferences.scroll.get() -> viewModel.toggleMenu()
+                x < EDGE_ZONE -> turnPage(forward = rightToLeft)
+                x > 1 - EDGE_ZONE -> turnPage(forward = !rightToLeft)
+                else -> viewModel.toggleMenu()
+            }
+            TapZones.FORWARD -> if (x in CENTER_ZONE && y in CENTER_ZONE) {
+                viewModel.toggleMenu()
+            } else {
+                turnPage(forward = true)
+            }
+            TapZones.OFF -> viewModel.toggleMenu()
         }
     }
 
-    private fun applyMenuVisibility(visible: Boolean) {
+    private fun turnPage(forward: Boolean) {
+        val animated = preferences.pageAnimation.get()
+        if (forward) {
+            navigator?.goForward(animated)
+        } else {
+            navigator?.goBackward(animated)
+        }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        val state = viewModel.state.value
+        // Keys belong to whatever is open over the page, such as a text field
+        val pageInFront = state.panel == null && state.selection == null && state.editingId == null && !state.cardOpen
+        if (!pageInFront) return super.dispatchKeyEvent(event)
+
+        val useVolumeKeys = preferences.volumeKeys.get() && !state.menuVisible
+        val forward = when (event.keyCode) {
+            KeyEvent.KEYCODE_VOLUME_DOWN -> true.takeIf { useVolumeKeys }
+            KeyEvent.KEYCODE_VOLUME_UP -> false.takeIf { useVolumeKeys }
+            KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_SPACE -> true
+            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_PAGE_UP -> false
+            else -> null
+        } ?: return super.dispatchKeyEvent(event)
+
+        if (event.action == KeyEvent.ACTION_DOWN) turnPage(forward)
+        return true
+    }
+
+    private fun onSelectionAction(action: BookSelectionMenu.Action) {
+        lifecycleScope.launch {
+            val locator = navigator?.currentSelection()?.locator
+            val text = locator?.text?.highlight
+            navigator?.clearSelection()
+            selectionMode?.finish()
+            if (locator == null || text == null) return@launch
+            when (action) {
+                BookSelectionMenu.Action.Highlight ->
+                    viewModel.startSelection(locator, EpubReaderViewModel.SelectionAction.HIGHLIGHT)
+                BookSelectionMenu.Action.Note ->
+                    viewModel.startSelection(locator, EpubReaderViewModel.SelectionAction.NOTE)
+                BookSelectionMenu.Action.Copy -> copyToClipboard(text, text)
+                BookSelectionMenu.Action.Search -> {
+                    viewModel.search(text)
+                    viewModel.openPanel(EpubReaderViewModel.Panel.SEARCH)
+                }
+                is BookSelectionMenu.Action.External -> selectionMenu.send(action, text)
+            }
+        }
+    }
+
+    private fun run(command: EpubReaderViewModel.Command) {
+        when (command) {
+            is EpubReaderViewModel.Command.Go -> navigator?.go(command.locator, animated = false)
+            is EpubReaderViewModel.Command.OpenBook ->
+                startActivity(newIntent(this, command.mangaId, command.chapterId))
+            is EpubReaderViewModel.Command.Copy -> copyToClipboard(command.text, command.text)
+            is EpubReaderViewModel.Command.Share -> {
+                val share = Intent(Intent.ACTION_SEND)
+                    .setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, command.text)
+                startActivity(Intent.createChooser(share, null))
+            }
+            EpubReaderViewModel.Command.Close -> finish()
+        }
+    }
+
+    /** Gives the window and the system bar icons the page's colours, so the reader is one surface. */
+    private fun applyColors() {
+        val colors = preferences.colors(isNightMode())
+        window.setBackgroundDrawable(colors.page.toDrawable())
+        windowInsetsController.isAppearanceLightStatusBars = !colors.isDark
+        windowInsetsController.isAppearanceLightNavigationBars = !colors.isDark
+    }
+
+    private fun isFullscreen(): Boolean {
         val readerPreferences = viewModel.readerPreferences
-        val fullscreen = readerPreferences.fullscreen.get() || readerPreferences.zenlessReader.get()
+        return readerPreferences.fullscreen.get() || readerPreferences.zenlessReader.get()
+    }
+
+    private fun applyMenuVisibility(visible: Boolean) {
         if (visible) {
             windowInsetsController.show(WindowInsetsCompat.Type.systemBars())
-        } else if (fullscreen) {
+        } else if (isFullscreen()) {
             windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
         }
     }

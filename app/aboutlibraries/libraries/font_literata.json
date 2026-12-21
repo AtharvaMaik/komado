@@ -1,0 +1,9 @@
+{
+  "uniqueId": "font:literata",
+  "name": "Literata (font)",
+  "description": "Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)",
+  "website": "https://github.com/google/fonts/tree/main/ofl/literata",
+  "licenses": [
+    "OFL-1.1-literata"
+  ]
+}

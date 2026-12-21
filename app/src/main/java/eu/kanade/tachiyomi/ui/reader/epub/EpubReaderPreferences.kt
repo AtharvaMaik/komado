@@ -1,23 +1,22 @@
 package eu.kanade.tachiyomi.ui.reader.epub
 
 import android.content.Context
-import dev.icerock.moko.resources.StringResource
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
-import eu.kanade.tachiyomi.util.system.isNightMode
-import eu.kanade.tachiyomi.util.system.readerBackgroundColor
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import org.readium.r2.navigator.epub.EpubPreferences
 import org.readium.r2.navigator.preferences.Color
-import org.readium.r2.navigator.preferences.FontFamily
+import org.readium.r2.navigator.preferences.ColumnCount
+import org.readium.r2.navigator.preferences.ImageFilter
+import org.readium.r2.navigator.preferences.TextAlign
 import org.readium.r2.shared.ExperimentalReadiumApi
 import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.preference.PreferenceStore
 import tachiyomi.core.common.preference.getEnum
-import tachiyomi.i18n.MR
 import org.readium.r2.navigator.preferences.Theme as ReadiumTheme
 
 @OptIn(ExperimentalReadiumApi::class)
@@ -32,92 +31,202 @@ class EpubReaderPreferences(
     /** Font size as a fraction of the book's own, in tenths. */
     val fontSize: Preference<Int> = preferenceStore.getInt("pref_book_font_size", 10)
 
-    val font: Preference<Font> = preferenceStore.getEnum("pref_book_font", Font.ORIGINAL)
+    val font: Preference<BookFont> = preferenceStore.getEnum("pref_book_font", BookFont.ORIGINAL)
+
+    val fontWeight: Preference<BookWeight> = preferenceStore.getEnum("pref_book_font_weight", BookWeight.REGULAR)
 
     /** Line height as a multiple of the font size, in tenths. */
     val lineHeight: Preference<Int> = preferenceStore.getInt("pref_book_line_height", 15)
 
-    /** Side margins as a multiple of the default ones, in tenths. */
-    val margins: Preference<Int> = preferenceStore.getInt("pref_book_margins", 10)
+    /** Space added between letters, in hundredths of an em. */
+    val letterSpacing: Preference<Int> = preferenceStore.getInt("pref_book_letter_spacing", 0)
+
+    /** Space added between words, in tenths of an em. */
+    val wordSpacing: Preference<Int> = preferenceStore.getInt("pref_book_word_spacing", 0)
+
+    /** Space between paragraphs in tenths of an em, or [AUTO] for the book's own. */
+    val paragraphSpacing: Preference<Int> = preferenceStore.getInt("pref_book_paragraph_spacing", AUTO)
+
+    /** First line indent in tenths of an em, or [AUTO] for the book's own. */
+    val paragraphIndent: Preference<Int> = preferenceStore.getInt("pref_book_paragraph_indent", AUTO)
+
+    val textAlign: Preference<BookAlign> = preferenceStore.getEnum("pref_book_text_align", BookAlign.BOOK)
+
+    val hyphens: Preference<Boolean> = preferenceStore.getBoolean("pref_book_hyphens", false)
 
     val publisherStyles: Preference<Boolean> = preferenceStore.getBoolean("pref_book_publisher_styles", true)
 
-    /** The theme picked in the book reader, or empty to follow the reader background. */
+    val scroll: Preference<Boolean> = preferenceStore.getBoolean("pref_book_scroll", false)
+
+    val pageAnimation: Preference<Boolean> = preferenceStore.getBoolean("pref_book_page_animation", true)
+
+    val columns: Preference<BookColumns> = preferenceStore.getEnum("pref_book_columns", BookColumns.AUTO)
+
+    /** Side margins as a multiple of the default ones, in tenths. */
+    val margins: Preference<Int> = preferenceStore.getInt("pref_book_margins", 10)
+
+    val tapZones: Preference<TapZones> = preferenceStore.getEnum("pref_book_tap_zones", TapZones.EDGES)
+
+    val volumeKeys: Preference<Boolean> = preferenceStore.getBoolean("pref_book_volume_keys", false)
+
+    val keepScreenOn: Preference<Boolean> = preferenceStore.getBoolean("pref_book_keep_screen_on", true)
+
+    val cornerNumber: Preference<CornerNumber> = preferenceStore.getEnum("pref_book_corner", CornerNumber.PERCENT)
+
+    /** The name of the theme picked in the book reader, or empty to follow the reader background. */
     val theme: Preference<String> = preferenceStore.getString("pref_book_theme", "")
 
-    val scroll: Preference<Boolean> = preferenceStore.getBoolean("pref_book_scroll", false)
+    val customText: Preference<Int> = preferenceStore.getInt("pref_book_custom_text", DEFAULT_CUSTOM.text)
+
+    val customPage: Preference<Int> = preferenceStore.getInt("pref_book_custom_page", DEFAULT_CUSTOM.page)
+
+    val matchSystem: Preference<Boolean> = preferenceStore.getBoolean("pref_book_match_system", false)
+
+    val lightTheme: Preference<BookTheme> = preferenceStore.getEnum("pref_book_light_theme", BookTheme.PAPER)
+
+    val darkTheme: Preference<BookTheme> = preferenceStore.getEnum("pref_book_dark_theme", BookTheme.DARK)
+
+    val dimImages: Preference<Boolean> = preferenceStore.getBoolean("pref_book_dim_images", true)
+
+    /** The last colours picked, newest first, as comma separated ARGB values. */
+    val recentColors: Preference<String> = preferenceStore.getString("pref_book_recent_colors", "")
+
+    val highlightColor: Preference<Int> = preferenceStore.getInt("pref_book_highlight_color", HIGHLIGHT_COLORS[0])
+
+    /** The reader's own pace, as measured by [ReadingPace]. */
+    val pace: Preference<String> = preferenceStore.getString(Preference.appStateKey("epub_pace"), "")
 
     /**
      * The JSON of the last location read in the chapter of id [chapterId], kept out of backups as chapter ids don't
-     * carry over to another install.
+     * carry over to another install. Only books have one, and their progress is a percentage.
      */
     fun locator(chapterId: Long): Preference<String> =
         preferenceStore.getString(Preference.appStateKey("epub_locator_$chapterId"), "")
 
-    /**
-     * The Readium preferences these settings make, each time one of them changes.
-     */
-    fun epubPreferences(): Flow<EpubPreferences> = combine<Any, EpubPreferences>(
-        fontSize.changes(),
-        font.changes(),
-        lineHeight.changes(),
-        margins.changes(),
-        publisherStyles.changes(),
-        theme.changes(),
-        scroll.changes(),
-        readerPreferences.readerTheme.changes(),
-    ) { toEpubPreferences() }
-
-    fun toEpubPreferences(): EpubPreferences {
-        val publisherStylesOn = publisherStyles.get()
-        val bookTheme = getTheme()
-        return EpubPreferences(
-            backgroundColor = when (bookTheme) {
-                Theme.DARK -> Color(context.readerBackgroundColor(ReaderPreferences.ReaderTheme.GRAY))
-                else -> null
-            },
-            fontFamily = font.get().family,
-            fontSize = fontSize.get() / 10.0,
-            // Readium ignores the line height while the book's own styles are on
-            lineHeight = (lineHeight.get() / 10.0).takeUnless { publisherStylesOn },
-            pageMargins = margins.get() / 10.0,
-            publisherStyles = publisherStylesOn,
-            scroll = scroll.get(),
-            theme = when (bookTheme) {
-                Theme.LIGHT -> ReadiumTheme.LIGHT
-                Theme.SEPIA -> ReadiumTheme.SEPIA
-                Theme.DARK, Theme.BLACK -> ReadiumTheme.DARK
-            },
-        )
-    }
+    /** Changes each time a setting that affects how the book is drawn does. */
+    fun changes(): Flow<Unit> = combine(
+        listOf(
+            fontSize, font, fontWeight, lineHeight, letterSpacing, wordSpacing, paragraphSpacing, paragraphIndent,
+            textAlign, hyphens, publisherStyles, scroll, pageAnimation, columns, margins, theme, customText,
+            customPage, matchSystem, lightTheme, darkTheme, dimImages,
+        ).map { preference -> preference.changes().map { } } + readerPreferences.readerTheme.changes().map { },
+    ) { }
 
     /**
-     * The theme picked in the book reader, or the one matching the reader background until one is picked.
+     * The theme to show: the one for the system's mode when matching it, otherwise the picked one, or the one matching
+     * the reader background until one is picked.
      */
-    fun getTheme(): Theme {
-        val pickedTheme = theme.get()
-        Theme.entries.find { it.name == pickedTheme }?.let { return it }
+    fun currentTheme(systemDark: Boolean): BookTheme {
+        if (matchSystem.get()) return if (systemDark) darkTheme.get() else lightTheme.get()
+        val picked = theme.get()
+        BookTheme.entries.find { it.name == picked }?.let { return it }
+        // The names used by the first version of the book reader
+        if (picked == "LIGHT") return BookTheme.PAPER
         return when (ReaderPreferences.ReaderTheme.fromValue(readerPreferences.readerTheme.get())) {
-            ReaderPreferences.ReaderTheme.WHITE -> Theme.LIGHT
-            ReaderPreferences.ReaderTheme.BLACK -> Theme.BLACK
-            ReaderPreferences.ReaderTheme.GRAY -> Theme.DARK
+            ReaderPreferences.ReaderTheme.WHITE -> BookTheme.PAPER
+            ReaderPreferences.ReaderTheme.BLACK -> BookTheme.BLACK
+            ReaderPreferences.ReaderTheme.GRAY -> BookTheme.DARK
             ReaderPreferences.ReaderTheme.AUTOMATIC,
             ReaderPreferences.ReaderTheme.MATCH_PAGE,
-            -> if (context.isNightMode()) Theme.DARK else Theme.LIGHT
+            -> if (systemDark) BookTheme.DARK else BookTheme.PAPER
         }
     }
 
-    enum class Font(val titleRes: StringResource, val family: FontFamily?) {
-        ORIGINAL(MR.strings.book_font_original, null),
-        SERIF(MR.strings.book_font_serif, FontFamily.SERIF),
-        SANS_SERIF(MR.strings.book_font_sans_serif, FontFamily.SANS_SERIF),
-        MONOSPACE(MR.strings.book_font_monospace, FontFamily.MONOSPACE),
+    fun colorsOf(theme: BookTheme): BookColors = theme.colors ?: BookColors(customText.get(), customPage.get())
+
+    fun colors(systemDark: Boolean): BookColors = colorsOf(currentTheme(systemDark))
+
+    fun selectTheme(theme: BookTheme) {
+        this.theme.set(theme.name)
     }
 
-    enum class Theme(val titleRes: StringResource) {
-        LIGHT(MR.strings.theme_light),
-        SEPIA(MR.strings.book_theme_sepia),
-        DARK(MR.strings.theme_dark),
-        BLACK(MR.strings.black_background),
+    /** Uses [colors] as the custom theme, which then stays regardless of the system's mode. */
+    fun setCustomColors(colors: BookColors) {
+        customText.set(colors.text)
+        customPage.set(colors.page)
+        matchSystem.set(false)
+        selectTheme(BookTheme.CUSTOM)
+    }
+
+    fun rememberColor(color: Int) {
+        val recent = listOf(color) + recentColorList().filter { it != color }
+        recentColors.set(recent.take(RECENT_COLOR_COUNT).joinToString(","))
+    }
+
+    fun recentColorList(): List<Int> = recentColors.get().split(',').mapNotNull { it.toIntOrNull() }
+
+    /** Readium ignores spacing, alignment and line height while the book's own styles are on. */
+    fun <T> setLayoutStyle(preference: Preference<T>, value: T) {
+        publisherStyles.set(false)
+        preference.set(value)
+    }
+
+    fun resetText() {
+        listOf(
+            fontSize, font, fontWeight, lineHeight, letterSpacing, wordSpacing, paragraphSpacing, paragraphIndent,
+            textAlign, hyphens, publisherStyles,
+        ).forEach { it.delete() }
+    }
+
+    fun resetLayout() {
+        listOf(scroll, pageAnimation, columns, margins, tapZones, volumeKeys, keepScreenOn, cornerNumber)
+            .forEach { it.delete() }
+    }
+
+    fun resetColors() {
+        listOf(theme, customText, customPage, matchSystem, lightTheme, darkTheme, dimImages).forEach { it.delete() }
+    }
+
+    fun toEpubPreferences(systemDark: Boolean, landscape: Boolean): EpubPreferences {
+        val publisherStylesOn = publisherStyles.get()
+        val colors = colors(systemDark)
+        val advanced = !publisherStylesOn
+        return EpubPreferences(
+            backgroundColor = Color(colors.page),
+            textColor = Color(colors.text),
+            theme = if (colors.isDark) ReadiumTheme.DARK else ReadiumTheme.LIGHT,
+            imageFilter = ImageFilter.DARKEN.takeIf { colors.isDark && dimImages.get() },
+            fontFamily = font.get().family,
+            fontSize = fontSize.get() / 10.0,
+            fontWeight = fontWeight.get().value,
+            lineHeight = (lineHeight.get() / 10.0).takeIf { advanced },
+            letterSpacing = (letterSpacing.get() / 100.0).takeIf { advanced && it > 0 },
+            wordSpacing = (wordSpacing.get() / 10.0).takeIf { advanced && it > 0 },
+            paragraphSpacing = (paragraphSpacing.get() / 10.0).takeIf { advanced && it >= 0 },
+            paragraphIndent = (paragraphIndent.get() / 10.0).takeIf { advanced && it >= 0 },
+            textAlign = when (textAlign.get()) {
+                BookAlign.BOOK -> null
+                BookAlign.LEFT -> TextAlign.START
+                BookAlign.JUSTIFY -> TextAlign.JUSTIFY
+            }.takeIf { advanced },
+            hyphens = hyphens.get().takeIf { advanced },
+            publisherStyles = publisherStylesOn,
+            scroll = scroll.get(),
+            columnCount = when (columns.get()) {
+                BookColumns.ONE -> ColumnCount.ONE
+                BookColumns.TWO -> ColumnCount.TWO
+                BookColumns.AUTO -> ColumnCount.AUTO
+            }.takeIf { landscape } ?: ColumnCount.AUTO,
+            pageMargins = margins.get() / 10.0,
+        )
+    }
+
+    fun isNightMode(): Boolean {
+        val uiMode = context.resources.configuration.uiMode
+        return uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+    }
+
+    companion object {
+        const val AUTO = -1
+
+        val FONT_SIZES = 5..30
+
+        /** Yellow, green, blue and pink. */
+        val HIGHLIGHT_COLORS =
+            listOf(0xFFF2C94C.toInt(), 0xFF7BC67E.toInt(), 0xFF6FB1E8.toInt(), 0xFFEE8FB0.toInt())
+
+        private val DEFAULT_CUSTOM = BookColors(0xFF2E2B27.toInt(), 0xFFEDE6DA.toInt())
+        private const val RECENT_COLOR_COUNT = 8
     }
 }

@@ -1,0 +1,177 @@
+package eu.kanade.presentation.reader.book
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import eu.kanade.tachiyomi.ui.reader.epub.BookReaderActions
+import eu.kanade.tachiyomi.ui.reader.epub.CornerNumber
+import eu.kanade.tachiyomi.ui.reader.epub.EpubReaderPreferences
+import eu.kanade.tachiyomi.ui.reader.epub.EpubReaderViewModel
+import eu.kanade.tachiyomi.ui.reader.epub.EpubReaderViewModel.Panel
+import tachiyomi.presentation.core.util.collectAsState
+import kotlin.math.roundToInt
+
+private val cardOrigin = TransformOrigin(1f, 1f)
+
+/** The height the floating bar at the bottom takes with its margin. */
+private val BottomBarSpace = 68.dp
+
+/**
+ * Everything drawn over the book: the corner number and its card, the menus and the panels. Only those take touches,
+ * the rest of the screen is the page's.
+ */
+@Composable
+fun BookReaderOverlay(
+    state: EpubReaderViewModel.State,
+    preferences: EpubReaderPreferences,
+    zenless: Boolean,
+    actions: BookReaderActions,
+) {
+    val colors = rememberBookColors(preferences)
+    val cornerNumber by preferences.cornerNumber.collectAsState()
+    val panel = state.panel
+    val search = state.search
+    val matchIndex = search?.openedIndex?.takeIf { panel == null && state.selection == null }
+    val pageInFront = panel == null && state.selection == null && state.editingId == null
+    val menuShown = state.menuVisible && pageInFront
+
+    BackHandler(
+        enabled = !pageInFront || state.cardOpen || search?.openedIndex != null,
+    ) { val _ = actions.dismiss() }
+
+    BookTheme(colors) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            val bottomInsets = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
+            Box(modifier = Modifier.fillMaxSize().windowInsetsPadding(bottomInsets)) {
+                val bottomSpace = if (menuShown || matchIndex != null) BottomBarSpace else 0.dp
+
+                val numberWanted = cornerNumber != CornerNumber.OFF && !zenless
+                AnimatedVisibility(
+                    visible = pageInFront && !state.cardOpen && (menuShown || numberWanted) && state.positionCount > 0,
+                    enter = fadeIn(barFadeSpec),
+                    exit = fadeOut(barFadeSpec),
+                    modifier = Modifier.align(Alignment.BottomEnd),
+                ) {
+                    CornerProgress(
+                        state = state,
+                        content = cornerNumber,
+                        color = Color(colors.text),
+                        onClick = actions::openCard,
+                        modifier = Modifier.padding(bottom = bottomSpace),
+                        backing = if (bottomSpace > 0.dp) Color(colors.page) else Color.Transparent,
+                    )
+                }
+
+                AnimatedVisibility(
+                    visible = state.cardOpen && pageInFront,
+                    enter = scaleIn(cardSpring, initialScale = 0.4f, transformOrigin = cardOrigin) +
+                        fadeIn(barFadeSpec),
+                    exit = scaleOut(cardSpring, targetScale = 0.4f, transformOrigin = cardOrigin) +
+                        fadeOut(barFadeSpec),
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
+                ) {
+                    ProgressCard(state, actions, Modifier.padding(bottom = bottomSpace))
+                }
+
+                AnimatedVisibility(
+                    visible = menuShown && !state.cardOpen && matchIndex == null,
+                    enter = slideInVertically(barSlideSpec) { it } + fadeIn(barFadeSpec),
+                    exit = slideOutVertically(barSlideSpec) { it } + fadeOut(barFadeSpec),
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                ) {
+                    BookBottomBar(actions, Modifier.padding(bottom = 12.dp))
+                }
+
+                if (search != null && matchIndex != null && !state.cardOpen) {
+                    SearchStepper(
+                        search = search,
+                        index = matchIndex,
+                        actions = actions,
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 12.dp),
+                    )
+                }
+
+                val nextBook = state.nextBook
+                if (nextBook != null && state.atEnd && pageInFront && !state.cardOpen && matchIndex == null) {
+                    NextBookPill(
+                        title = nextBook.name,
+                        onClick = { actions.openBook(nextBook.id) },
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .offset { IntOffset(0, -(bottomSpace.toPx() + 48.dp.toPx()).roundToInt()) },
+                    )
+                }
+            }
+
+            AnimatedVisibility(
+                visible = menuShown,
+                enter = slideInVertically(barSlideSpec) { -it } + fadeIn(barFadeSpec),
+                exit = slideOutVertically(barSlideSpec) { -it } + fadeOut(barFadeSpec),
+                modifier = Modifier.align(Alignment.TopCenter),
+            ) {
+                BookTopBar(state, actions)
+            }
+
+            ReaderPanel(
+                visible = panel == Panel.APPEARANCE,
+                onDismiss = actions::closePanel,
+                heightFraction = 0.54f,
+                scrim = false,
+            ) {
+                AppearancePanel(preferences)
+            }
+            ReaderPanel(
+                visible = panel == Panel.CONTENTS,
+                onDismiss = actions::closePanel,
+                heightFraction = 0.85f,
+                scrim = true,
+            ) {
+                ContentsPanel(state, actions)
+            }
+            ReaderPanel(
+                visible = panel == Panel.HIGHLIGHTS,
+                onDismiss = actions::closePanel,
+                heightFraction = 0.85f,
+                scrim = true,
+            ) {
+                HighlightsPanel(state, actions)
+            }
+            ReaderPanel(
+                visible = panel == Panel.SEARCH,
+                onDismiss = actions::closePanel,
+                heightFraction = 1f,
+                scrim = true,
+            ) {
+                SearchPanel(state.search, actions)
+            }
+
+            AnnotationOverlays(state, preferences, actions)
+        }
+    }
+}
+
+private val cardSpring = androidx.compose.animation.core.spring<Float>(dampingRatio = 0.85f, stiffness = 400f)
