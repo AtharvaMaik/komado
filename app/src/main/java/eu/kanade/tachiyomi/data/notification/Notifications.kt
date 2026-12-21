@@ -60,6 +60,12 @@ object Notifications {
     const val ID_RESTORE_COMPLETE = -504
 
     /**
+     * Notification channel and id used while a book is read aloud.
+     */
+    const val CHANNEL_READ_ALOUD = "read_aloud_channel"
+    const val ID_READ_ALOUD = -801
+
+    /**
      * Notification channel used for Incognito Mode
      */
     const val CHANNEL_INCOGNITO_MODE = "incognito_mode_channel"
@@ -153,6 +159,10 @@ object Notifications {
                     setGroup(GROUP_BACKUP_RESTORE)
                     setShowBadge(false)
                     setSound(null, null)
+                },
+                buildNotificationChannel(CHANNEL_READ_ALOUD, IMPORTANCE_LOW) {
+                    setName(context.stringResource(MR.strings.book_read_aloud))
+                    setShowBadge(false)
                 },
                 buildNotificationChannel(CHANNEL_INCOGNITO_MODE, IMPORTANCE_LOW) {
                     setName(context.stringResource(MR.strings.pref_incognito_mode))

@@ -65,6 +65,7 @@ import tachiyomi.presentation.core.i18n.stringResource
 internal fun BookTopBar(
     state: EpubReaderViewModel.State,
     actions: BookReaderActions,
+    scrolls: Boolean,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -97,7 +98,7 @@ internal fun BookTopBar(
                         modifier = Modifier.padding(horizontal = 8.dp),
                     )
                 },
-                { Row { TopBarActions(state, actions) } },
+                { Row { TopBarActions(state, actions, scrolls) } },
             ),
         ) { (backMeasurables, titleMeasurables, actionMeasurables), constraints ->
             val loose = constraints.copy(minWidth = 0, minHeight = 0)
@@ -121,7 +122,7 @@ internal fun BookTopBar(
 }
 
 @Composable
-private fun TopBarActions(state: EpubReaderViewModel.State, actions: BookReaderActions) {
+private fun TopBarActions(state: EpubReaderViewModel.State, actions: BookReaderActions, scrolls: Boolean) {
     BarButton(MaterialSymbols.Rounded.Search, MR.strings.book_search) { actions.openPanel(Panel.SEARCH) }
     val bookmarked = state.bookmark != null
     BarButton(
@@ -129,11 +130,18 @@ private fun TopBarActions(state: EpubReaderViewModel.State, actions: BookReaderA
         label = if (bookmarked) MR.strings.book_remove_bookmark else MR.strings.book_add_bookmark,
         onClick = actions::toggleBookmark,
     )
-    if (state.nextBook == null && state.previousBook == null) return
     var expanded by remember { mutableStateOf(false) }
     Box {
         BarButton(MaterialSymbols.Rounded.MoreVert, MR.strings.action_menu_overflow_description) { expanded = true }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            val handsFree = if (scrolls) MR.strings.book_auto_scroll else MR.strings.book_auto_turn
+            DropdownMenuItem(
+                text = { Text(stringResource(handsFree)) },
+                onClick = {
+                    expanded = false
+                    actions.startHandsFree()
+                },
+            )
             state.nextBook?.let { book ->
                 DropdownMenuItem(
                     text = { Text(stringResource(MR.strings.book_next)) },
@@ -169,7 +177,7 @@ internal fun BarButton(
     }
 }
 
-/** The floating pill with the ways into the book's contents, highlights and look. */
+/** The floating pill with the ways into the book's contents, highlights, voice and look. */
 @Composable
 internal fun BookBottomBar(actions: BookReaderActions, modifier: Modifier = Modifier) {
     FloatingSurface(modifier = modifier) {
@@ -181,6 +189,7 @@ internal fun BookBottomBar(actions: BookReaderActions, modifier: Modifier = Modi
             BarButton(MaterialSymbols.Rounded.EditNote, MR.strings.book_highlights, button) {
                 actions.openPanel(Panel.HIGHLIGHTS)
             }
+            BarButton(Headphones, MR.strings.book_read_aloud, button, onClick = actions::startReadAloud)
             val appearance = stringResource(MR.strings.book_appearance)
             Box(
                 modifier = button

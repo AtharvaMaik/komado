@@ -2,6 +2,7 @@ package eu.kanade.presentation.reader.book
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
@@ -69,6 +71,46 @@ internal val FilledBookmark: ImageVector by lazy {
         )
         .clearGroup()
         .build()
+}
+
+internal val Headphones: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "Headphones",
+        defaultWidth = 24.dp,
+        defaultHeight = 24.dp,
+        viewportWidth = 24f,
+        viewportHeight = 24f,
+    )
+        .addPath(
+            pathData = PathParser().parsePathString(
+                "M12,3a9,9 0,0 0,-9 9v7a2,2 0,0 0,2 2h4v-8H5v-1a7,7 0,0 1,14 0v1h-4v8h4a2,2 0,0 0,2 -2v-7" +
+                    "a9,9 0,0 0,-9 -9z",
+            ).toNodes(),
+            fill = androidx.compose.ui.graphics.SolidColor(Color.Black),
+        )
+        .build()
+}
+
+/** A pill to pick one of a few values. */
+@Composable
+internal fun ChoiceChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    Box(
+        modifier = modifier
+            .padding(vertical = 4.dp)
+            .height(36.dp)
+            .clip(CircleShape)
+            .background(if (selected) scheme.primaryContainer else scheme.surfaceContainerHighest)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 14.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = if (selected) scheme.primary else scheme.onSurface,
+        )
+    }
 }
 
 /**

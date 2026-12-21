@@ -85,6 +85,8 @@ import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.util.collectAsState
 import kotlin.math.roundToInt
 
+private val RULER_LINES = (0..5).toList()
+
 internal enum class AppearanceTab { TEXT, LAYOUT, COLORS }
 
 /** Which colour the picker is changing. */
@@ -447,24 +449,11 @@ private fun LayoutSettings(preferences: EpubReaderPreferences) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         CornerNumber.entries.forEach { option ->
-            val selected = option == cornerNumber
-            val scheme = MaterialTheme.colorScheme
-            Box(
-                modifier = Modifier
-                    .padding(vertical = 4.dp)
-                    .height(36.dp)
-                    .clip(CircleShape)
-                    .background(if (selected) scheme.primaryContainer else scheme.surfaceContainerHighest)
-                    .selectable(selected = selected, role = Role.RadioButton) { preferences.cornerNumber.set(option) }
-                    .padding(horizontal = 14.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = stringResource(option.titleRes),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (selected) scheme.primary else scheme.onSurface,
-                )
-            }
+            ChoiceChip(
+                text = stringResource(option.titleRes),
+                selected = option == cornerNumber,
+                onClick = { preferences.cornerNumber.set(option) },
+            )
         }
     }
     Spacer(modifier = Modifier.height(4.dp))
@@ -533,6 +522,8 @@ private fun ColorSettings(preferences: EpubReaderPreferences, onPick: (PickedCol
     val lightTheme by preferences.lightTheme.collectAsState()
     val darkTheme by preferences.darkTheme.collectAsState()
     val dimImages by preferences.dimImages.collectAsState()
+    val edgeBrightness by preferences.edgeBrightness.collectAsState()
+    val rulerLines by preferences.rulerLines.collectAsState()
 
     if (matchSystem) {
         PanelLabel(stringResource(MR.strings.book_light_theme))
@@ -542,10 +533,33 @@ private fun ColorSettings(preferences: EpubReaderPreferences, onPick: (PickedCol
     } else {
         Swatches(preferences, preferences.currentTheme(colors.isDark), preferences::selectTheme)
     }
+    val system = stringResource(MR.strings.book_brightness_system)
+    val brightness = stringResource(MR.strings.book_brightness)
+    PreferenceSlider(preferences, preferences.brightness, brightness, -1..100, changesStyle = false) {
+        if (it == EpubReaderPreferences.AUTO) system else "$it%"
+    }
+    val off = stringResource(MR.strings.off)
+    val warmth = stringResource(MR.strings.book_warmth)
+    PreferenceSlider(preferences, preferences.warmth, warmth, 0..100, changesStyle = false) {
+        if (it == 0) off else "$it%"
+    }
+
     ColorRow(stringResource(MR.strings.book_text_color), colors.text) { onPick(PickedColor.TEXT) }
     ColorRow(stringResource(MR.strings.book_page_color), colors.page) { onPick(PickedColor.PAGE) }
     SwitchRow(stringResource(MR.strings.book_match_system), matchSystem, preferences.matchSystem::set)
     SwitchRow(stringResource(MR.strings.book_dim_images), dimImages, preferences.dimImages::set)
+    SwitchRow(stringResource(MR.strings.book_edge_brightness), edgeBrightness, preferences.edgeBrightness::set)
+
+    PanelLabel(stringResource(MR.strings.book_ruler))
+    Choices(RULER_LINES, rulerLines, { if (it == 0) off else it.toString() }, preferences.rulerLines::set)
+    if (rulerLines > 0) {
+        Text(
+            text = stringResource(MR.strings.book_ruler_hint),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = PanelInset, vertical = 4.dp),
+        )
+    }
 }
 
 @Composable

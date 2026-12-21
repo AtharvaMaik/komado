@@ -12,6 +12,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 ### Added
+- Have books read aloud while the sentence is highlighted and the pages turn, also with the screen off, with speed, voice and a sleep timer, and scroll or turn pages hands-free, set the brightness and warmth of the page, follow along with a reading ruler, and look up selected text on Wikipedia
 - Rework the book reader: a single quiet progress number that opens into a card, menus in the colors of the page, an "Aa" sheet with fonts, spacing, layout and freely picked text and page colors, search in the book, bookmarks, highlights and notes, and moving to the next book of an entry
 - Add the "Calm" look, the default theme for new installs: large titles that shrink as you scroll, a floating tab bar, settings in rounded groups, segmented tabs, rounder sheets and gentler animations, with "Show tab labels" and "Start screen" options under Settings → Appearance
 - Add nested folders to the library: categories can hold sub-folders, and with "Show categories as folders" in the library's display settings the library opens as folder tiles you tap into, with a path bar to go back up and "Move to folder" for selected entries

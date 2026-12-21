@@ -1,5 +1,6 @@
 package eu.kanade.tachiyomi.ui.reader.epub
 
+import eu.kanade.tachiyomi.ui.reader.epub.readaloud.SleepOption
 import org.readium.r2.shared.publication.Locator
 
 /** What the reader's menus can ask for. */
@@ -31,4 +32,16 @@ interface BookReaderActions {
     fun copyText(text: String) {}
     fun exportAnnotations() {}
     fun cancelSelection() {}
+    fun startReadAloud() {}
+    fun toggleReadAloud() {}
+    fun previousSentence() {}
+    fun nextSentence() {}
+    fun setReadAloudSpeed(speed: Float) {}
+    fun setVoice(name: String) {}
+    fun setSleepTimer(option: SleepOption) {}
+    fun stopReadAloud() {}
+    fun startHandsFree() {}
+    fun toggleHandsFree() {}
+    fun changeHandsFreeSpeed(faster: Boolean) {}
+    fun stopHandsFree() {}
 }
