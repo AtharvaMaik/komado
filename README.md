@@ -1,64 +1,137 @@
 <div align="center">
 
-<img src="./.github/assets/logo.png" alt="Komado logo" width="112"/>
+<img src="./.github/assets/logo.png" alt="Komado logo" width="104"/>
 
 # Komado
 
 **Manga and books in one calm reader for Android.**
 
-<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="The library" width="23%"/>
-<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="The library as folders" width="23%"/>
-<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="The page of an entry, in the colors of its cover" width="23%"/>
-<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="A book being read aloud" width="23%"/>
+Komado is a free, open source manga reader and EPUB reader. It keeps both in one library, loads chapters before you reach them, and stays out of the way while you read.
+
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0+-E2577F?logo=android&logoColor=white)](#build-it)
+[![Kotlin 2.5](https://img.shields.io/badge/Kotlin-2.5-E2577F?logo=kotlin&logoColor=white)](#how-its-put-together)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-E2577F)](./LICENSE)
+[![Build & Test](https://github.com/AtharvaMaik/komado/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/AtharvaMaik/komado/actions/workflows/build.yml)
+
+[Manga](#read-manga) | [Books](#read-books) | [Library](#keep-it-tidy) | [Build it](#build-it) | [Move from Mihon](#move-from-mihon) | [Contribute](./CONTRIBUTING.md)
+
+<img src="./.github/assets/demo.webp" alt="A tour of Komado: folders in the library, an entry in the colors of its cover, the Zenless reader switch, and a book with its progress card, fonts, page colors and reading aloud" width="100%"/>
+
+<sub>Drawn from the app's own screens, with made-up titles and covers. Komado (小窓) is Japanese for "small window".</sub>
 
 </div>
 
-Komado (小窓) means "small window" in Japanese. It needs Android 8.0 or higher.
-
 ## Read manga
 
-- **Zenless reader**: loads the chapter you open and the next one in full, moves between them without a break, and deletes pages once you're past them. Turn it on at the top of the More tab; it works with every reading mode.
-- Right to left, left to right, vertical and long strip reading, with auto scroll.
-- Sources come as extensions, which you add yourself.
-- Download chapters, or read your own files.
-- Keep your progress in step with MangaBaka, MyAnimeList, AniList, Kitsu, MangaUpdates, Shikimori, Bangumi and Hikka.
+The **Zenless reader** loads the chapter you open and the next one in full, so there's nothing to wait for between them. It hides the page number and the screen between chapters, and clears up behind you.
+
+<img src="./.github/assets/zenless.webp" alt="How the Zenless reader works: this chapter and the next are loaded, and pages are deleted once you're 3 pages past them" width="100%"/>
+
+Turn it on at the top of the **More** tab. It works with every reading mode.
+
+> [!IMPORTANT]
+> With the Zenless reader on, chapters you downloaded are deleted too once you've read past them.
+
+- Right to left, left to right, vertical and long strip
+- Auto scroll, with its speed in the reader's menu
+- Sources as extensions, which you add yourself
+- Chapters to download, or your own files
+- Progress kept in step with your tracker
+
+<details>
+<summary>Supported trackers</summary>
+
+<br>
+
+MyAnimeList, AniList, MangaBaka, Kitsu, MangaUpdates, Shikimori, Bangumi, Hikka and ComicK. Komga, Kavita and Suwayomi keep their own progress for what you read from your server.
+
+</details>
 
 ## Read books
 
-- Open EPUB files from your phone, or import a whole folder of them.
-- Find free books from Project Gutenberg and Standard Ebooks, or add your own OPDS catalog.
-- Choose the font, spacing, layout, and any text and page color. Add your own TTF or OTF fonts.
-- Highlight, take notes, bookmark, and search in the book.
-- Have a book read aloud, with the sentence highlighted and a sleep timer.
-- Progress is one small number in the corner. Tap it for pages and time left.
+<img src="./.github/assets/books.webp" alt="The book reader: the progress card, the font menu, a rose page, and a sentence highlighted while it's read aloud" width="100%"/>
+
+Your progress is one small number in the corner. Tap it for the pages and time left, or tap **Aa** to change how the book looks.
+
+| | |
+|---|---|
+| **Text** | 10 fonts and your own TTF or OTF files, with size, weight, line height and spacing |
+| **Page** | Pages or scrolling, 7 color themes, or any text and page color you pick |
+| **Listening** | Read aloud with a choice of voice, speed and sleep timer, also with the screen off |
+| **Notes** | Highlights in 4 colors, notes, bookmarks, search in the book, and export |
+| **Hands-free** | Pages that turn or scroll by themselves, and a reading ruler |
+
+Open an EPUB from any file manager, import a whole folder, or find something new under **Browse > Books**. [Project Gutenberg](https://www.gutenberg.org) and [Standard Ebooks](https://standardebooks.org) are built in, and you can add any OPDS catalog, such as one from Calibre-Web, Kavita or Komga.
+
+<img src="./.github/assets/finds.webp" alt="Book catalogs, the page of a free book, notes and highlights, and reading statistics" width="100%"/>
 
 ## Keep it tidy
 
-- Folders inside folders for your library.
-- The Calm look, with light, dark and cover-colored pages.
-- Backups that hold your library, progress, highlights and notes.
+<img src="./.github/assets/library.webp" alt="The library, a folder inside a folder, an entry in the colors of its cover, and the library in dark mode" width="100%"/>
+
+Categories can hold folders, and those can hold more folders. What you set for one, such as automatic updates and downloads, also covers everything inside it. Backups hold your library, progress, highlights and notes.
+
+Komado sends no usage data or crash reports.
+
+## Build it
+
+You need JDK 21 and the Android SDK.
+
+```shell
+git clone --filter=blob:none https://github.com/AtharvaMaik/komado.git
+cd komado
+./gradlew assembleRelease
+```
+
+The APKs land in `app/build/outputs/apk/release`. Take the `arm64-v8a` one for a recent phone, or the `universal` one if you're not sure.
+
+<details>
+<summary>Sign it, and check for updates</summary>
+
+<br>
+
+Without a key of your own, the APK is signed with your debug key. To use your own, add a `keystore.properties` file next to this README. Git ignores it.
+
+```properties
+storeFile=/path/to/your.keystore
+storePassword=...
+keyAlias=...
+keyPassword=...
+```
+
+Komado only looks for updates when it's built with the GitHub repository to check:
+
+```shell
+./gradlew assembleRelease -Pupdate-repo=<owner>/<name>
+```
+
+</details>
 
 ## Move from Mihon
 
 Komado is a separate app and starts empty. To bring your library over:
 
-1. In Mihon, go to **More → Data and storage → Create backup**. Tick **Include sensitive settings** to keep your tracker logins, and keep that file to yourself.
+1. In Mihon, go to **More > Data and storage > Create backup**. Tick **Include sensitive settings** to keep your tracker logins, and keep that file to yourself.
 2. In Komado, choose the same storage folder as before to keep your downloads.
 3. Restore the backup, then check your library before you remove the old app.
 
 Fonts you added and passwords of book catalogs aren't in the backup, so add those again.
 
-## Build it
+## How it's put together
 
-You need a JDK and the Android SDK.
+Komado is written in Kotlin with Jetpack Compose and Material 3.
 
-```shell
-./gradlew assembleRelease
-```
+| Module | What's in it |
+|---|---|
+| `app` | Screens, both readers, downloads and trackers |
+| `domain` | Models and what the app can do with them |
+| `data` | The SQLDelight database behind `domain` |
+| `source-api` | What extensions are built against |
+| `source-local` | Manga and EPUB files on your phone |
+| `presentation-core`, `presentation-widget` | Shared Compose parts and the home screen widget |
+| `i18n` | Every text in the app, with its translations |
 
-The APKs land in `app/build/outputs/apk/release`. Komado only checks for updates when it's built with `-Pupdate-repo=<owner>/<name>`, the GitHub repository to look for releases in.
-
-See the [contributing guide](./CONTRIBUTING.md) to work on the code.
+Bugs and ideas are welcome in [the issues](https://github.com/AtharvaMaik/komado/issues). Read the [contributing guide](./CONTRIBUTING.md) before you change the code, and see [the changelog](./CHANGELOG.md) for what's new.
 
 ## Credits
 
