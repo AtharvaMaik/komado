@@ -320,7 +320,7 @@ class LocalSource(
                         if (format is Format.Epub) {
                             format.file.epubReader(context).use { epub ->
                                 epub.fillMetadata(manga, this)
-                                textBooks[format.file.textBookKey()] = epub.isTextBook()
+                                val _ = textBooks.getOrPut(format.file.textBookKey()) { epub.isTextBook() }
                             }
                         } else {
                             val _ = getComicInfoForChapter(chapterFile) { stream ->

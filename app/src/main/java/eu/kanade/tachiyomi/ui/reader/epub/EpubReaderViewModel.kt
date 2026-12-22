@@ -180,7 +180,12 @@ class EpubReaderViewModel(
         }
         viewModelScope.launch {
             getBookAnnotations.subscribe(chapterId).collect { annotations ->
-                mutableState.update { it.copy(annotations = annotations) }
+                val bookmarks = annotations
+                    .filter { it.type == BookAnnotation.Type.BOOKMARK }
+                    .mapNotNull { bookmark ->
+                        Locator.fromJSON(JSONObject(bookmark.locator))?.let { PlacedBookmark(it, bookmark) }
+                    }
+                mutableState.update { it.copy(annotations = annotations, bookmarks = bookmarks) }
             }
         }
         withContext(Dispatchers.IO) { findNeighbouringBooks() }
@@ -299,10 +304,12 @@ class EpubReaderViewModel(
         // While it reads aloud, the sentence is the position and the player saves it
         if (incognitoMode || aloud || onlyLooking) return
         positionReadAloud = false
-        preferences.locator(chapterId).set(locator.toJSON().toString())
-        pendingProgressSave?.cancel()
+        // A save already due takes the latest place, as scrolling without a stop would keep putting it off
+        if (pendingProgressSave?.isActive == true) return
         pendingProgressSave = viewModelScope.launch {
             delay(PROGRESS_SAVE_DELAY)
+            // From here on the place is read, so a page turned while it's written needs a save of its own
+            pendingProgressSave = null
             saveProgress()
         }
     }
@@ -584,7 +591,9 @@ class EpubReaderViewModel(
     private suspend fun saveProgress() {
         if (incognitoMode || positionReadAloud || onlyLooking) return
         val current = state.value
-        val totalProgression = current.locator?.locations?.totalProgression ?: return
+        val locator = current.locator ?: return
+        preferences.locator(chapterId).set(locator.toJSON().toString())
+        val totalProgression = locator.locations.totalProgression ?: return
         saver.save(mangaId, chapterId, totalProgression, current.atEnd, canFinish = !onlyJumped)
     }
 
@@ -734,6 +743,8 @@ class EpubReaderViewModel(
         /** Where the reader was before jumping elsewhere in the book. */
         val jumpOrigin: Locator? = null,
         val annotations: List<BookAnnotation> = emptyList(),
+        /** The bookmarks among [annotations], read once as the page on screen is looked up in them all the time. */
+        val bookmarks: List<PlacedBookmark> = emptyList(),
         val selection: Selection? = null,
         /** The id of the highlight or note being looked at. */
         val editingId: Long? = null,
@@ -771,13 +782,14 @@ class EpubReaderViewModel(
         val bookmark: BookAnnotation?
             get() {
                 val current = locator ?: return null
-                return annotations.find { annotation ->
-                    if (annotation.type != BookAnnotation.Type.BOOKMARK) return@find false
-                    val marked = Locator.fromJSON(JSONObject(annotation.locator))
-                    marked?.href == current.href && marked.locations.position == current.locations.position
-                }
+                return bookmarks.find { (marked) ->
+                    marked.href == current.href && marked.locations.position == current.locations.position
+                }?.annotation
             }
     }
+
+    @Immutable
+    data class PlacedBookmark(val locator: Locator, val annotation: BookAnnotation)
 
     enum class Panel { APPEARANCE, CONTENTS, HIGHLIGHTS, SEARCH }
 
