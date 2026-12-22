@@ -30,7 +30,7 @@ class EpubReaderPreferences(
 ) {
 
     /** Font size as a fraction of the book's own, in tenths. */
-    val fontSize: Preference<Int> = preferenceStore.getInt("pref_book_font_size", 10)
+    val fontSize: Preference<Int> = preferenceStore.getInt("pref_book_font_size", 8)
 
     val font: Preference<BookFont> = preferenceStore.getEnum("pref_book_font", BookFont.ORIGINAL)
 

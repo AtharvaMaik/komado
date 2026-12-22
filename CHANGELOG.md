@@ -7,6 +7,8 @@ Komado starts from Mihon v0.21.3 and the unreleased work that followed it. For w
 The format is a modified version of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+### Changed
+- Books start with smaller text. If you picked a size yourself, it stays
 
 ## [v0.21.6] - 2026-12-23
 ### Added
