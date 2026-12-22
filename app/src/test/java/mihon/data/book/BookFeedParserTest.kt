@@ -85,7 +85,7 @@ class BookFeedParserTest {
         book.authors shouldBe listOf("J. J. Connington")
         book.coverUrl!!.substringAfterLast('/') shouldBe "cover-thumbnail.jpg"
         book.summary!! shouldStartWith "A sudden spate of deaths"
-        book.summary!! shouldNotContain "<"
+        book.summary shouldNotContain "<"
         book.subjects shouldContain "Mystery"
         book.downloads.size shouldBe 2
         chooseBookFile(book.downloads)!!.url shouldBe
@@ -154,7 +154,7 @@ class BookFeedParserTest {
     fun `rejects pages that aren't catalogs`() {
         for (page in listOf("<!DOCTYPE html><html><body>Hi</body></html>", "{\"error\": 1}", "plain words", "")) {
             val error = assertThrows<BookCatalogException> {
-                parseBookFeed(page.toByteArray(), "https://example.org/")
+                val _ = parseBookFeed(page.toByteArray(), "https://example.org/")
             }
             error.error shouldBe BookCatalogError.NotACatalog
         }
