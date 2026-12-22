@@ -13,13 +13,21 @@ Komado is a free, open source manga reader and EPUB reader. It keeps both in one
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-E2577F)](./LICENSE)
 [![Build & Test](https://github.com/AtharvaMaik/komado/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/AtharvaMaik/komado/actions/workflows/build.yml)
 
-[Manga](#read-manga) | [Books](#read-books) | [Library](#keep-it-tidy) | [Build it](#build-it) | [Move from Mihon](#move-from-mihon) | [Contribute](./CONTRIBUTING.md)
+<a href="https://github.com/AtharvaMaik/komado/releases/latest"><img src="https://img.shields.io/badge/Download_the_APK-E2577F?style=for-the-badge&logo=android&logoColor=white" alt="Download the APK" height="40"/></a>
+
+[Install](#install) | [Manga](#read-manga) | [Books](#read-books) | [Library](#keep-it-tidy) | [Build it](#build-it) | [Move from Mihon](#move-from-mihon) | [Contribute](./CONTRIBUTING.md)
 
 <img src="./.github/assets/demo.webp" alt="A tour of Komado: folders in the library, an entry in the colors of its cover, a comic opened with the Zenless reader, and a book with its progress card, fonts, page colors and reading aloud" width="100%"/>
 
 <sub>Drawn from the app's own screens. The comic is <a href="https://www.peppercarrot.com">Pepper&amp;Carrot</a> by David Revoy, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Komado (小窓) is Japanese for "small window".</sub>
 
 </div>
+
+## Install
+
+Get the APK from [the latest release](https://github.com/AtharvaMaik/komado/releases/latest) and open it on your phone. Take the `arm64-v8a` one for a recent phone, or the one without a type in its name if you're not sure. Android asks you to allow installs from your browser or file manager the first time.
+
+This version doesn't look for updates by itself, so check the releases page for new ones.
 
 ## Read manga
 
@@ -82,6 +90,8 @@ git clone --filter=blob:none https://github.com/AtharvaMaik/komado.git
 cd komado
 ./gradlew assembleRelease
 ```
+
+An APK you build is signed with another key, so it won't install over a downloaded one. Make a backup before you switch.
 
 The APKs land in `app/build/outputs/apk/release`. Take the `arm64-v8a` one for a recent phone, or the `universal` one if you're not sure.
 
