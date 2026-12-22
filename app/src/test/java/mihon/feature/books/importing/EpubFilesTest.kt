@@ -9,25 +9,25 @@ import java.io.ByteArrayOutputStream
 
 class EpubFilesTest {
 
-    private val privateDirectories = listOf("/data/user/0/app.mihonz", "/data/user_de/0/app.mihonz")
+    private val privateDirectories = listOf("/data/user/0/app.komado", "/data/user_de/0/app.komado")
         .map { it.replace("/", java.io.File.separator) }
 
     private fun isPrivate(path: String) = isPrivatePath(path.replace("/", java.io.File.separator), privateDirectories)
 
     @Test
     fun `the app's own data is private`() {
-        isPrivate("/data/user/0/app.mihonz/databases/tachiyomi.db").shouldBeTrue()
-        isPrivate("/data/user_de/0/app.mihonz").shouldBeTrue()
-        isPrivate("/data/user/0/app.mihonz.other/book.epub").shouldBeFalse()
+        isPrivate("/data/user/0/app.komado/databases/tachiyomi.db").shouldBeTrue()
+        isPrivate("/data/user_de/0/app.komado").shouldBeTrue()
+        isPrivate("/data/user/0/app.komado.other/book.epub").shouldBeFalse()
         isPrivate("/storage/emulated/0/Download/book.epub").shouldBeFalse()
     }
 
     @Test
     fun `the app's own providers are refused in any profile`() {
-        isOwnAuthority("app.mihonz.provider", "app.mihonz").shouldBeTrue()
-        isOwnAuthority("10@app.mihonz.provider", "app.mihonz").shouldBeTrue()
-        isOwnAuthority("app.mihonzz.provider", "app.mihonz").shouldBeFalse()
-        isOwnAuthority("com.android.providers.downloads.documents", "app.mihonz").shouldBeFalse()
+        isOwnAuthority("app.komado.provider", "app.komado").shouldBeTrue()
+        isOwnAuthority("10@app.komado.provider", "app.komado").shouldBeTrue()
+        isOwnAuthority("app.komadoz.provider", "app.komado").shouldBeFalse()
+        isOwnAuthority("com.android.providers.downloads.documents", "app.komado").shouldBeFalse()
     }
 
     @Test

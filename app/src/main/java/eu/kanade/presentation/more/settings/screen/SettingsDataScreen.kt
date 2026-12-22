@@ -357,7 +357,7 @@ data object SettingsDataScreen : SearchableSettings {
                 options = exportOptions,
                 onConfirm = { options ->
                     exportOptions = options
-                    saveFileLauncher.launchOrToast(context, "mihon_library.csv")
+                    saveFileLauncher.launchOrToast(context, "komado_library.csv")
                 },
                 onDismissRequest = { showDialog = false },
             )

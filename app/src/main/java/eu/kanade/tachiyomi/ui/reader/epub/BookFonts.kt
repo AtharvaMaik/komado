@@ -9,12 +9,12 @@ import org.readium.r2.shared.util.resource.Resource
 import tachiyomi.domain.font.model.CustomFont
 
 /** Where the pages of a book find the reader's own fonts. Readium asks the book for anything under this host. */
-private const val FONTS_PATH = "mihonz-fonts/"
+private const val FONTS_PATH = "komado-fonts/"
 private const val FONTS_URL = "https://readium_package/$FONTS_PATH"
 
 @OptIn(ExperimentalReadiumApi::class)
 val CustomFont.family: FontFamily
-    get() = FontFamily("MihonzFont$id")
+    get() = FontFamily("KomadoFont$id")
 
 val CustomFont.url: Url
     get() = Url("$FONTS_URL${file.name}")!!
