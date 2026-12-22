@@ -102,6 +102,40 @@ enum class BookFont(val titleRes: StringResource, val family: FontFamily?, val a
         FontAssets("fonts/inter/Inter.ttf", "fonts/inter/Inter-Italic.ttf", variableWeight = 100..900),
     ),
 
+    ROBOTO(
+        MR.strings.book_font_roboto,
+        FontFamily("Roboto"),
+        FontAssets("fonts/roboto/Roboto.ttf", "fonts/roboto/Roboto-Italic.ttf", variableWeight = 100..900),
+    ),
+
+    /** As wide as Calibri letter for letter, which can't be bundled. */
+    CARLITO(
+        MR.strings.book_font_carlito,
+        FontFamily("Carlito"),
+        FontAssets(
+            "fonts/carlito/Carlito-Regular.ttf",
+            "fonts/carlito/Carlito-Italic.ttf",
+            bold = "fonts/carlito/Carlito-Bold.ttf",
+            boldItalic = "fonts/carlito/Carlito-BoldItalic.ttf",
+        ),
+    ),
+
+    /** As wide as Georgia letter for letter. */
+    GELASIO(
+        MR.strings.book_font_gelasio,
+        FontFamily("Gelasio"),
+        FontAssets("fonts/gelasio/Gelasio.ttf", "fonts/gelasio/Gelasio-Italic.ttf", variableWeight = 400..700),
+    ),
+    GARAMOND(
+        MR.strings.book_font_garamond,
+        FontFamily("EB Garamond"),
+        FontAssets(
+            "fonts/ebgaramond/EBGaramond.ttf",
+            "fonts/ebgaramond/EBGaramond-Italic.ttf",
+            variableWeight = 400..800,
+        ),
+    ),
+
     /** Declared by Readium itself. */
     OPEN_DYSLEXIC(MR.strings.book_font_open_dyslexic, FontFamily.OPEN_DYSLEXIC),
     MONOSPACE(MR.strings.book_font_monospace, FontFamily.MONOSPACE),

@@ -1,0 +1,9 @@
+{
+  "uniqueId": "font:roboto",
+  "name": "Roboto (font)",
+  "description": "Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)",
+  "website": "https://github.com/google/fonts/tree/main/ofl/roboto",
+  "licenses": [
+    "OFL-1.1-roboto"
+  ]
+}

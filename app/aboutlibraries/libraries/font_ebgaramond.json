@@ -1,0 +1,9 @@
+{
+  "uniqueId": "font:ebgaramond",
+  "name": "EB Garamond (font)",
+  "description": "Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)",
+  "website": "https://github.com/google/fonts/tree/main/ofl/ebgaramond",
+  "licenses": [
+    "OFL-1.1-ebgaramond"
+  ]
+}

@@ -12,7 +12,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 ### Added
-- Books: reading statistics, a "Notes and highlights" screen with export, book places, notes and reading time in backups, and your own TTF or OTF fonts in the book reader. Books with notes stay in the app when their file goes missing
+- Books: reading statistics, a "Notes and highlights" screen with export, book places, notes and reading time in backups, and more fonts in the book reader: Roboto, Carlito, Gelasio, Garamond and your own TTF or OTF files. Books with notes stay in the app when their file goes missing
 - Open EPUB files from your phone: tap one in a file manager or share it to Mihonz to start reading, or import several files or a whole folder at once from the library menu, an empty library or Browse → Books
 - Have books read aloud while the sentence is highlighted and the pages turn, also with the screen off, with speed, voice and a sleep timer, and scroll or turn pages hands-free, set the brightness and warmth of the page, follow along with a reading ruler, and look up selected text on Wikipedia
 - Rework the book reader: a single quiet progress number that opens into a card, menus in the colors of the page, an "Aa" sheet with fonts, spacing, layout and freely picked text and page colors, search in the book, bookmarks, highlights and notes, and moving to the next book of an entry

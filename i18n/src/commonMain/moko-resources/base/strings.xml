@@ -848,6 +848,10 @@
     <string name="book_font_lora">Lora</string>
     <string name="book_font_atkinson">Atkinson</string>
     <string name="book_font_inter">Inter</string>
+    <string name="book_font_roboto" translatable="false">Roboto</string>
+    <string name="book_font_carlito" translatable="false">Carlito</string>
+    <string name="book_font_gelasio" translatable="false">Gelasio</string>
+    <string name="book_font_garamond" translatable="false">Garamond</string>
     <string name="book_font_open_dyslexic">OpenDyslexic</string>
     <string name="book_theme_paper">Paper</string>
     <string name="book_theme_mint">Mint</string>
