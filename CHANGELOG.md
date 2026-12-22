@@ -7,6 +7,8 @@ Komado starts from Mihon v0.21.3 and the unreleased work that followed it. For w
 The format is a modified version of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+
+## [v0.21.3] - 2026-12-22
 ### Added
 - Books: reading statistics, a "Notes and highlights" screen with export, book places, notes and reading time in backups, and more fonts in the book reader: Roboto, Carlito, Gelasio, Garamond and your own TTF or OTF files. Books with notes stay in the app when their file goes missing
 - Open EPUB files from your phone: tap one in a file manager or share it to Komado to start reading, or import several files or a whole folder at once from the library menu, an empty library or Browse → Books
