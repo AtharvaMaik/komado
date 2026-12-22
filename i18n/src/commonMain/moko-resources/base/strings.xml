@@ -890,6 +890,9 @@
     <string name="book_larger">Larger text</string>
     <string name="book_animation">Page-turn animation</string>
     <string name="book_animation_slide">Slide</string>
+    <string name="book_animation_cover">Cover</string>
+    <string name="book_animation_curl">Curl</string>
+    <string name="book_animation_fade">Fade</string>
     <string name="book_animation_none">None</string>
     <string name="book_volume_keys">Volume keys turn pages</string>
     <string name="book_text_color">Text color</string>

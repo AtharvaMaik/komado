@@ -119,6 +119,8 @@ class EpubReaderActivity : BaseActivity() {
     /** Whether the touch going on paused scrolling or page turning, so it does nothing else. */
     private var touchPausedHandsFree = false
 
+    private lateinit var pageTurner: PageTurner
+
     private var brightnessAtDragStart = 0
 
     /** The sentence last turned to, so paused reading doesn't pull the reader back to it. */
@@ -201,8 +203,19 @@ class EpubReaderActivity : BaseActivity() {
         navigatorContainer.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
             viewModel.onPageLayout(view.paddingTop, view.height - view.paddingBottom)
         }
-        val page = BookPageLayout(this, ::onTouchPage, brightnessDrag)
+        val page = BookPageLayout(this, ::onTouchPage, brightnessDrag) { pageTurner }
+        val turnView = PageTurnView(this)
         page.addView(navigatorContainer)
+        page.addView(turnView)
+        pageTurner = PageTurner(
+            page = navigatorContainer,
+            turnView = turnView,
+            scope = lifecycleScope,
+            preferences = preferences,
+            navigator = ::navigator,
+            isSelecting = { selectionMode != null },
+            onDecided = { navigator?.let { viewModel.onLocatorChange(it.currentLocator.value) } },
+        )
         val warmth = View(this).apply { visibility = View.GONE }
         preferences.warmth.changes()
             .conflate()
@@ -383,7 +396,7 @@ class EpubReaderActivity : BaseActivity() {
         )
         navigator.currentLocator
             .drop(1)
-            .onEach(viewModel::onLocatorChange)
+            .onEach { if (!pageTurner.isUndecided.value) viewModel.onLocatorChange(it) }
             .launchIn(lifecycleScope)
         // The marks can have loaded first
         lifecycleScope.launch {
@@ -452,6 +465,8 @@ class EpubReaderActivity : BaseActivity() {
                         val playing = viewModel.state.value.readAloud?.playing == true
                         if (!playing && sentence == followedSentence) return@collectLatest
                         followedSentence = sentence
+                        // Letting go of a page would turn back from the wrong place
+                        pageTurner.isUndecided.first { !it }
                         if (whereOnPage(navigator, publication, sentence) != OnPage.VISIBLE) {
                             navigator.go(sentence, animated = false)
                         }
@@ -469,12 +484,17 @@ class EpubReaderActivity : BaseActivity() {
                     if (!run) return@collectLatest
                     val navigator = navigator ?: return@collectLatest
                     val publication = viewModel.state.value.publication ?: return@collectLatest
-                    val runner = HandsFreeRunner(navigator, publication, viewModel::onScrolled)
+                    val runner = HandsFreeRunner(
+                        navigator = navigator,
+                        publication = publication,
+                        turnPage = { pageTurner.turnAndWait(forward = true) },
+                        onScrolled = viewModel::onScrolled,
+                    )
                     val speed = { viewModel.state.value.handsFree?.speed ?: preferences.handsFreeSpeed.get() }
                     if (scroll) {
                         runner.scroll(speed)
                     } else {
-                        runner.turnPages(speed, preferences.pageAnimation::get)
+                        runner.turnPages(speed)
                     }
                     // Only the end of the book stops it from inside
                     viewModel.stopHandsFree()
@@ -560,7 +580,7 @@ class EpubReaderActivity : BaseActivity() {
 
         val ruler = readingRuler()
         if (turn != null) {
-            turnPage(forward = turn)
+            pageTurner.turn(forward = turn)
             if (ruler != null) viewModel.moveRuler(if (turn) ruler.first() else ruler.last())
             return
         }
@@ -589,15 +609,6 @@ class EpubReaderActivity : BaseActivity() {
         return ReadingRuler(state.pageTop.toFloat(), state.pageBottom.toFloat(), height)
     }
 
-    private fun turnPage(forward: Boolean) {
-        val animated = preferences.pageAnimation.get()
-        if (forward) {
-            navigator?.goForward(animated)
-        } else {
-            navigator?.goBackward(animated)
-        }
-    }
-
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val state = viewModel.state.value
         // Keys belong to whatever is open over the page, such as a text field
@@ -618,9 +629,11 @@ class EpubReaderActivity : BaseActivity() {
             else -> null
         } ?: return super.dispatchKeyEvent(event)
 
-        if (event.action == KeyEvent.ACTION_DOWN) {
+        // Holding a key down would otherwise queue up turns that go on after it's let go
+        val skipped = event.repeatCount > 0 && pageTurner.isTurning
+        if (event.action == KeyEvent.ACTION_DOWN && !skipped) {
             viewModel.pauseHandsFree()
-            turnPage(forward)
+            pageTurner.turn(forward)
         }
         return true
     }
@@ -711,6 +724,11 @@ class EpubReaderActivity : BaseActivity() {
         viewModel.pauseHandsFree()
         viewModel.saveHistory()
         super.onPause()
+    }
+
+    override fun onStop() {
+        if (::pageTurner.isInitialized) pageTurner.releasePictures()
+        super.onStop()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

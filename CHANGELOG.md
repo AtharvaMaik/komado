@@ -7,6 +7,10 @@ Komado starts from Mihon v0.21.3 and the unreleased work that followed it. For w
 The format is a modified version of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+### Added
+- Pick how the pages of a book turn: slide, cover, a curling page, fade or none. With cover, curl and fade the page follows your finger until you let go
+- Scroll through a whole book without stopping: at the end of a chapter keep going and the next one follows, and pressing a page key moves on by a screen
+
 ### Changed
 - Books start with smaller text. If you picked a size yourself, it stays
 

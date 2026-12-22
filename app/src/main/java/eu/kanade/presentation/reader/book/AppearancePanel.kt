@@ -72,6 +72,7 @@ import eu.kanade.tachiyomi.ui.reader.epub.BookTheme
 import eu.kanade.tachiyomi.ui.reader.epub.BookWeight
 import eu.kanade.tachiyomi.ui.reader.epub.CornerNumber
 import eu.kanade.tachiyomi.ui.reader.epub.EpubReaderPreferences
+import eu.kanade.tachiyomi.ui.reader.epub.PageTurn
 import eu.kanade.tachiyomi.ui.reader.epub.TapZones
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -221,6 +222,20 @@ private fun <T> Choices(options: List<T>, selected: T, label: @Composable (T) ->
         onSegmentClick = { onSelect(options[it]) },
     ) { index, _ ->
         Text(label(options[index]), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** For more options than fit side by side. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun <T> ChoiceChips(options: List<T>, selected: T, label: @Composable (T) -> String, onSelect: (T) -> Unit) {
+    FlowRow(
+        modifier = Modifier.padding(horizontal = PanelInset),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        options.forEach { option ->
+            ChoiceChip(text = label(option), selected = option == selected, onClick = { onSelect(option) })
+        }
     }
 }
 
@@ -435,11 +450,10 @@ private fun PreferenceSlider(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LayoutSettings(preferences: EpubReaderPreferences) {
     val scroll by preferences.scroll.collectAsState()
-    val animation by preferences.pageAnimation.collectAsState()
+    val pageTurn by preferences.pageTurn.collectAsState()
     val columns by preferences.columns.collectAsState()
     val tapZones by preferences.tapZones.collectAsState()
     val cornerNumber by preferences.cornerNumber.collectAsState()
@@ -466,13 +480,10 @@ private fun LayoutSettings(preferences: EpubReaderPreferences) {
         )
     }
 
-    PanelLabel(stringResource(MR.strings.book_animation))
-    Choices(
-        options = listOf(true, false),
-        selected = animation,
-        label = { stringResource(if (it) MR.strings.book_animation_slide else MR.strings.book_animation_none) },
-        onSelect = preferences.pageAnimation::set,
-    )
+    if (!scroll) {
+        PanelLabel(stringResource(MR.strings.book_animation))
+        ChoiceChips(PageTurn.entries, pageTurn, { stringResource(it.titleRes) }, preferences.pageTurn::set)
+    }
     PanelLabel(stringResource(MR.strings.book_columns))
     Choices(BookColumns.entries, columns, { stringResource(it.titleRes) }, preferences.columns::set)
 
@@ -485,18 +496,7 @@ private fun LayoutSettings(preferences: EpubReaderPreferences) {
     Choices(TapZones.entries, tapZones, { stringResource(it.titleRes) }, preferences.tapZones::set)
 
     PanelLabel(stringResource(MR.strings.book_corner_number))
-    FlowRow(
-        modifier = Modifier.padding(horizontal = PanelInset),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        CornerNumber.entries.forEach { option ->
-            ChoiceChip(
-                text = stringResource(option.titleRes),
-                selected = option == cornerNumber,
-                onClick = { preferences.cornerNumber.set(option) },
-            )
-        }
-    }
+    ChoiceChips(CornerNumber.entries, cornerNumber, { stringResource(it.titleRes) }, preferences.cornerNumber::set)
     Spacer(modifier = Modifier.height(4.dp))
     SwitchRow(stringResource(MR.strings.book_volume_keys), volumeKeys, preferences.volumeKeys::set)
     SwitchRow(stringResource(MR.strings.pref_keep_screen_on), keepScreenOn, preferences.keepScreenOn::set)
