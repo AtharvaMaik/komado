@@ -170,3 +170,6 @@ data object BookNotesRoute : NavKey
 
 @Serializable
 data object BookFontsRoute : NavKey
+
+@Serializable
+data object BookAppearanceRoute : NavKey

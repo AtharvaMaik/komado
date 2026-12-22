@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderSettingsViewModel
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
@@ -35,6 +36,28 @@ private val flashColors = listOf(
 
 @Composable
 internal fun ColumnScope.GeneralPage(viewModel: ReaderSettingsViewModel) {
+    val defaultReadingMode by viewModel.preferences.defaultReadingMode.collectAsState()
+    SettingsChipRow(MR.strings.pref_viewer_type) {
+        ReadingMode.entries.filter { it != ReadingMode.DEFAULT }.forEach { mode ->
+            FilterChip(
+                selected = defaultReadingMode == mode.flagValue,
+                onClick = { viewModel.preferences.defaultReadingMode.set(mode.flagValue) },
+                label = { Text(stringResource(mode.stringRes)) },
+            )
+        }
+    }
+
+    val defaultOrientation by viewModel.preferences.defaultOrientationType.collectAsState()
+    SettingsChipRow(MR.strings.pref_rotation_type) {
+        ReaderOrientation.entries.filter { it != ReaderOrientation.DEFAULT }.forEach { orientation ->
+            FilterChip(
+                selected = defaultOrientation == orientation.flagValue,
+                onClick = { viewModel.preferences.defaultOrientationType.set(orientation.flagValue) },
+                label = { Text(stringResource(orientation.stringRes)) },
+            )
+        }
+    }
+
     val readerTheme by viewModel.preferences.readerTheme.collectAsState()
 
     val flashPageState by viewModel.preferences.flashOnPageChange.collectAsState()
@@ -117,6 +140,18 @@ internal fun ColumnScope.GeneralPage(viewModel: ReaderSettingsViewModel) {
         label = stringResource(MR.strings.pref_keep_screen_on),
         pref = viewModel.preferences.keepScreenOn,
     )
+
+    val readWithVolumeKeys by viewModel.preferences.readWithVolumeKeys.collectAsState()
+    CheckboxItem(
+        label = stringResource(MR.strings.pref_read_with_volume_keys),
+        pref = viewModel.preferences.readWithVolumeKeys,
+    )
+    if (readWithVolumeKeys) {
+        CheckboxItem(
+            label = stringResource(MR.strings.pref_read_with_volume_keys_inverted),
+            pref = viewModel.preferences.readWithVolumeKeysInverted,
+        )
+    }
 
     CheckboxItem(
         label = stringResource(MR.strings.pref_read_with_long_tap),

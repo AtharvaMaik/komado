@@ -104,20 +104,28 @@ private fun ColumnScope.PagerViewerSettings(viewModel: ReaderSettingsViewModel) 
         pref = viewModel.preferences.cropBorders,
     )
 
-    CheckboxItem(
-        label = stringResource(MR.strings.pref_landscape_zoom),
-        pref = viewModel.preferences.landscapeZoom,
-    )
+    if (imageScaleType == 1) {
+        CheckboxItem(
+            label = stringResource(MR.strings.pref_landscape_zoom),
+            pref = viewModel.preferences.landscapeZoom,
+        )
+    }
 
-    CheckboxItem(
-        label = stringResource(MR.strings.pref_navigate_pan),
-        pref = viewModel.preferences.navigateToPan,
-    )
+    if (navigationModePager != 5) {
+        CheckboxItem(
+            label = stringResource(MR.strings.pref_navigate_pan),
+            pref = viewModel.preferences.navigateToPan,
+        )
+    }
 
     val dualPageSplitPaged by viewModel.preferences.dualPageSplitPaged.collectAsState()
     CheckboxItem(
         label = stringResource(MR.strings.pref_dual_page_split),
-        pref = viewModel.preferences.dualPageSplitPaged,
+        checked = dualPageSplitPaged,
+        onClick = {
+            viewModel.preferences.dualPageRotateToFit.set(false)
+            viewModel.preferences.dualPageSplitPaged.set(!dualPageSplitPaged)
+        },
     )
 
     if (dualPageSplitPaged) {
@@ -130,7 +138,11 @@ private fun ColumnScope.PagerViewerSettings(viewModel: ReaderSettingsViewModel) 
     val dualPageRotateToFit by viewModel.preferences.dualPageRotateToFit.collectAsState()
     CheckboxItem(
         label = stringResource(MR.strings.pref_page_rotate),
-        pref = viewModel.preferences.dualPageRotateToFit,
+        checked = dualPageRotateToFit,
+        onClick = {
+            viewModel.preferences.dualPageSplitPaged.set(false)
+            viewModel.preferences.dualPageRotateToFit.set(!dualPageRotateToFit)
+        },
     )
 
     if (dualPageRotateToFit) {
@@ -176,7 +188,11 @@ private fun ColumnScope.WebtoonViewerSettings(viewModel: ReaderSettingsViewModel
     val dualPageSplitWebtoon by viewModel.preferences.dualPageSplitWebtoon.collectAsState()
     CheckboxItem(
         label = stringResource(MR.strings.pref_dual_page_split),
-        pref = viewModel.preferences.dualPageSplitWebtoon,
+        checked = dualPageSplitWebtoon,
+        onClick = {
+            viewModel.preferences.dualPageRotateToFitWebtoon.set(false)
+            viewModel.preferences.dualPageSplitWebtoon.set(!dualPageSplitWebtoon)
+        },
     )
 
     if (dualPageSplitWebtoon) {
@@ -189,7 +205,11 @@ private fun ColumnScope.WebtoonViewerSettings(viewModel: ReaderSettingsViewModel
     val dualPageRotateToFitWebtoon by viewModel.preferences.dualPageRotateToFitWebtoon.collectAsState()
     CheckboxItem(
         label = stringResource(MR.strings.pref_page_rotate),
-        pref = viewModel.preferences.dualPageRotateToFitWebtoon,
+        checked = dualPageRotateToFitWebtoon,
+        onClick = {
+            viewModel.preferences.dualPageSplitWebtoon.set(false)
+            viewModel.preferences.dualPageRotateToFitWebtoon.set(!dualPageRotateToFitWebtoon)
+        },
     )
 
     if (dualPageRotateToFitWebtoon) {

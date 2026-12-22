@@ -82,7 +82,7 @@ class BackupBookDataTest {
             sessions += session
         }
     }
-    private val preferences = EpubReaderPreferences(mockk(), preferenceStore, mockk())
+    private val preferences = EpubReaderPreferences(mockk(), preferenceStore, mockk(relaxed = true))
     private val restorer = BookDataRestorer(
         mangaRepository,
         chapterRepository,

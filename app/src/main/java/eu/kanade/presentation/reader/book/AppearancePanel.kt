@@ -1,5 +1,6 @@
 package eu.kanade.presentation.reader.book
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -108,6 +109,7 @@ internal fun AppearancePanel(
 
     val pickedColor = picking
     if (pickedColor != null) {
+        BackHandler { picking = null }
         ColorPicker(preferences, pickedColor, onBack = { picking = null })
         return
     }

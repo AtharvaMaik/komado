@@ -65,6 +65,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -349,6 +350,21 @@ class ReaderViewModel(
                 }
                 chapterId = currentChapter.chapter.id
             }
+            .launchIn(viewModelScope)
+
+        readerPreferences.defaultReadingMode.changes()
+            .distinctUntilChanged()
+            .drop(1)
+            .onEach {
+                val current = manga ?: return@onEach
+                if (ReadingMode.fromPreference(current.readingMode.toInt()) != ReadingMode.DEFAULT) return@onEach
+                eventChannel.send(Event.RecreateViewer)
+            }
+            .launchIn(viewModelScope)
+        readerPreferences.defaultOrientationType.changes()
+            .distinctUntilChanged()
+            .drop(1)
+            .onEach { eventChannel.send(Event.SetOrientation(getMangaOrientation())) }
             .launchIn(viewModelScope)
 
         if (hasValidArgs) {
@@ -985,12 +1001,7 @@ class ReaderViewModel(
         readingModeJob = viewModelScope.launch(Dispatchers.IO) {
             setMangaViewerFlags.awaitSetReadingMode(manga.id, readingMode.flagValue.toLong())
             val updatedManga = getManga.await(manga.id)
-            val currChapters = state.value.viewerChapters
-            if (currChapters != null) {
-                // Save current page
-                val currChapter = currChapters.currChapter
-                currChapter.requestedPage = currChapter.chapter.lastPageRead
-
+            if (state.value.viewerChapters != null) {
                 mutableState.update { it.copy(manga = updatedManga) }
                 eventChannel.send(Event.ReloadViewerChapters)
             }
@@ -1021,12 +1032,7 @@ class ReaderViewModel(
         orientationJob = viewModelScope.launch(Dispatchers.IO) {
             setMangaViewerFlags.awaitSetOrientation(manga.id, orientation.flagValue.toLong())
             val updatedManga = getManga.await(manga.id)
-            val currChapters = state.value.viewerChapters
-            if (currChapters != null) {
-                // Save current page
-                val currChapter = currChapters.currChapter
-                currChapter.requestedPage = currChapter.chapter.lastPageRead
-
+            if (state.value.viewerChapters != null) {
                 mutableState.update { it.copy(manga = updatedManga) }
                 eventChannel.send(Event.SetOrientation(getMangaOrientation()))
                 eventChannel.send(Event.ReloadViewerChapters)
@@ -1262,6 +1268,9 @@ class ReaderViewModel(
 
     sealed interface Event {
         data object ReloadViewerChapters : Event
+
+        /** The reading mode changed while the entry stayed the same, which has to make a new viewer. */
+        data object RecreateViewer : Event
         data object PageChanged : Event
         data class SetOrientation(val orientation: Int) : Event
         data class SetCoverResult(val result: SetAsCoverResult) : Event

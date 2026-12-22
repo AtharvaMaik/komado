@@ -971,6 +971,8 @@
     <string name="book_notes_deleted">Deleted</string>
     <string name="book_notes_undo">Undo</string>
     <string name="book_notes_open">Open in book</string>
+    <string name="book_settings_title">Book pages</string>
+    <string name="book_settings_summary">Text, layout and colors, the same as the Aa menu in a book</string>
     <string name="book_fonts_title">Your fonts</string>
     <string name="book_fonts_summary">Use your own TTF or OTF files in books</string>
     <string name="book_fonts_add">Add font files</string>

@@ -62,7 +62,11 @@ class EpubReaderPreferences(
 
     val scroll: Preference<Boolean> = preferenceStore.getBoolean("pref_book_scroll", false)
 
-    val pageAnimation: Preference<Boolean> = preferenceStore.getBoolean("pref_book_page_animation", true)
+    // Shared with the image reader, so each is one switch wherever it's shown
+    val pageAnimation: Preference<Boolean> = readerPreferences.pageTransitions
+    val volumeKeys: Preference<Boolean> = readerPreferences.readWithVolumeKeys
+    val volumeKeysInverted: Preference<Boolean> = readerPreferences.readWithVolumeKeysInverted
+    val keepScreenOn: Preference<Boolean> = readerPreferences.keepScreenOn
 
     val columns: Preference<BookColumns> = preferenceStore.getEnum("pref_book_columns", BookColumns.AUTO)
 
@@ -70,10 +74,6 @@ class EpubReaderPreferences(
     val margins: Preference<Int> = preferenceStore.getInt("pref_book_margins", 10)
 
     val tapZones: Preference<TapZones> = preferenceStore.getEnum("pref_book_tap_zones", TapZones.EDGES)
-
-    val volumeKeys: Preference<Boolean> = preferenceStore.getBoolean("pref_book_volume_keys", false)
-
-    val keepScreenOn: Preference<Boolean> = preferenceStore.getBoolean("pref_book_keep_screen_on", true)
 
     val cornerNumber: Preference<CornerNumber> = preferenceStore.getEnum("pref_book_corner", CornerNumber.PERCENT)
 
@@ -192,9 +192,9 @@ class EpubReaderPreferences(
         ).forEach { it.delete() }
     }
 
+    /** Leaves out what the image reader shares. */
     fun resetLayout() {
-        listOf(scroll, pageAnimation, columns, margins, tapZones, volumeKeys, keepScreenOn, cornerNumber)
-            .forEach { it.delete() }
+        listOf(scroll, columns, margins, tapZones, cornerNumber).forEach { it.delete() }
     }
 
     fun resetColors() {

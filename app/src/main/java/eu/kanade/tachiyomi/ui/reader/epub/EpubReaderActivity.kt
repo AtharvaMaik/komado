@@ -605,11 +605,12 @@ class EpubReaderActivity : BaseActivity() {
         if (!pageInFront) return super.dispatchKeyEvent(event)
 
         // While it reads aloud the volume keys are for the voice
+        val volumeDownIsForward = !preferences.volumeKeysInverted.get()
         val useVolumeKeys = preferences.volumeKeys.get() && !state.menuVisible && state.readAloud?.playing != true
         val rightToLeft = navigator?.overflow?.value?.readingProgression == ReadingProgression.RTL
         val forward = when (event.keyCode) {
-            KeyEvent.KEYCODE_VOLUME_DOWN -> true.takeIf { useVolumeKeys }
-            KeyEvent.KEYCODE_VOLUME_UP -> false.takeIf { useVolumeKeys }
+            KeyEvent.KEYCODE_VOLUME_DOWN -> volumeDownIsForward.takeIf { useVolumeKeys }
+            KeyEvent.KEYCODE_VOLUME_UP -> (!volumeDownIsForward).takeIf { useVolumeKeys }
             KeyEvent.KEYCODE_DPAD_RIGHT -> !rightToLeft
             KeyEvent.KEYCODE_DPAD_LEFT -> rightToLeft
             KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_SPACE -> true
