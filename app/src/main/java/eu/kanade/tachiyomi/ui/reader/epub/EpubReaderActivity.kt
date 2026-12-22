@@ -366,10 +366,18 @@ class EpubReaderActivity : BaseActivity() {
             .launchIn(lifecycleScope)
     }
 
+    private val paginationListener = object : EpubNavigatorFragment.PaginationListener {
+        override fun onPageLoaded() {
+            // Otherwise the first key pressed after a touch scrolls to the chapter's first link
+            navigator?.publicationView?.webViews()?.forEach { it.settings.setNeedInitialFocus(false) }
+        }
+    }
+
     private fun attachNavigator(publication: Publication) {
         supportFragmentManager.fragmentFactory = EpubNavigatorFactory(publication).createFragmentFactory(
             initialLocator = viewModel.state.value.locator,
             initialPreferences = viewModel.currentEpubPreferences(),
+            paginationListener = paginationListener,
             configuration = navigatorConfiguration(),
         )
         supportFragmentManager.commitNow {

@@ -16,6 +16,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ### Fixed
 - Books: scrolling hands-free saves the right place
+- Books: the first key pressed after touching the page no longer jumps to a link
 
 ## [v0.21.6] - 2026-12-23
 ### Added
