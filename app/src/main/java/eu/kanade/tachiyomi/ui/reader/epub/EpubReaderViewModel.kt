@@ -481,6 +481,10 @@ class EpubReaderViewModel(
         commandChannel.trySend(Command.Copy(text))
     }
 
+    fun onLayoutChange(rightToLeft: Boolean, scrollsDown: Boolean) {
+        mutableState.update { it.copy(rightToLeft = rightToLeft, scrollsDown = scrollsDown) }
+    }
+
     override fun exportAnnotations() {
         val current = state.value
         val text = annotationsAsText(current.manga?.title.orEmpty(), current.annotations)
@@ -735,6 +739,9 @@ class EpubReaderViewModel(
         /** The location being read, where a recreated navigator starts. */
         val locator: Locator? = null,
         val positionCount: Int = 0,
+        /** Whether the pages follow each other from right to left, as the navigator lays them out. */
+        val rightToLeft: Boolean = false,
+        val scrollsDown: Boolean = false,
         val chapters: List<BookChapter> = emptyList(),
         val error: Throwable? = null,
         val menuVisible: Boolean = false,

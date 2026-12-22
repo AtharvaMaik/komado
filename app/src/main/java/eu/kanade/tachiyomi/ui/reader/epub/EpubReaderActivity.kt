@@ -406,6 +406,9 @@ class EpubReaderActivity : BaseActivity() {
             .drop(1)
             .onEach { if (!pageTurner.isUndecided.value) viewModel.onLocatorChange(it) }
             .launchIn(lifecycleScope)
+        navigator.overflow
+            .onEach { viewModel.onLayoutChange(navigator.isRightToLeft, navigator.scrollsDown) }
+            .launchIn(lifecycleScope)
         // The marks can have loaded first
         lifecycleScope.launch {
             applyDecorations(viewModel.state.value.annotations, viewModel.state.value.searchHighlight)
@@ -620,7 +623,8 @@ class EpubReaderActivity : BaseActivity() {
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val state = viewModel.state.value
         // Keys belong to whatever is open over the page, such as a text field
-        val pageInFront = state.panel == null && state.selection == null && state.editingId == null && !state.cardOpen
+        val pageInFront = state.panel == null && state.selection == null && state.editingId == null &&
+            !state.cardOpen && preferences.tutorialSeen.get()
         if (!pageInFront) return super.dispatchKeyEvent(event)
 
         // While it reads aloud the volume keys are for the voice

@@ -33,6 +33,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -84,6 +85,8 @@ import eu.kanade.presentation.reader.ReadingModeSelectDialog
 import eu.kanade.presentation.reader.appbars.ReaderAppBars
 import eu.kanade.presentation.reader.components.ChapterNavigatorType
 import eu.kanade.presentation.reader.settings.ReaderSettingsDialog
+import eu.kanade.presentation.reader.tutorial.ReaderTutorial
+import eu.kanade.presentation.reader.tutorial.mangaTutorial
 import eu.kanade.presentation.util.LEGACY_STORAGE_PERMISSION
 import eu.kanade.presentation.util.hasLegacyStoragePermission
 import eu.kanade.tachiyomi.R
@@ -106,6 +109,7 @@ import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
 import eu.kanade.tachiyomi.ui.reader.viewer.LocalPageColorFilter
 import eu.kanade.tachiyomi.ui.reader.viewer.Viewer
 import eu.kanade.tachiyomi.ui.reader.viewer.ViewerEasing
+import eu.kanade.tachiyomi.ui.reader.viewer.ViewerNavigation
 import eu.kanade.tachiyomi.ui.reader.viewer.ViewerNavigation.Action
 import eu.kanade.tachiyomi.ui.reader.viewer.ViewerNavigation.NavigationRegion
 import eu.kanade.tachiyomi.ui.webview.WebViewActivity
@@ -164,6 +168,7 @@ class ReaderActivity : BaseActivity() {
 
     private var menuToggleToast: Toast? = null
     private var readingModeToast: Toast? = null
+    private var isTutorialOpen = false
     private val displayRefreshHost by lazy { DisplayRefreshHost(readerPreferences) }
     private val navigationOverlayState = ReaderNavigationOverlayState()
 
@@ -248,10 +253,9 @@ class ReaderActivity : BaseActivity() {
 
             LaunchedEffect(brightness) { setWindowBrightness(brightness) }
 
-            val forceNavigationOverlay = remember { settingsViewModel.takeNavigationOverlayForNewUser() }
             LaunchedEffect(navigation) {
                 if (navigation == null) return@LaunchedEffect
-                val showOnStart = forceNavigationOverlay || settingsViewModel.general.value.navigationOverlayOnStart
+                val showOnStart = settingsViewModel.general.value.navigationOverlayOnStart
                 navigationOverlayState.setNavigation(navigation, showOnStart)
             }
 
@@ -321,6 +325,11 @@ class ReaderActivity : BaseActivity() {
 
                 MangaCoverTheme(manga = state.manga) {
                     AppBars(state = state)
+                }
+
+                if (keyViewer != null && navigation != null) {
+                    val readingMode = ReadingMode.fromPreference(viewModel.getMangaReadingMode())
+                    Tutorial(readingMode, navigation, onDone = focusRequester::requestFocus)
                 }
             }
 
@@ -470,6 +479,32 @@ class ReaderActivity : BaseActivity() {
             .launchIn(lifecycleScope)
     }
 
+    /** Shown the first time pages are read, and the first time a long strip is. */
+    @Composable
+    private fun Tutorial(readingMode: ReadingMode, navigation: ViewerNavigation, onDone: () -> Unit) {
+        val seen = if (readingMode.type == ReadingMode.ViewerType.Webtoon) {
+            readerPreferences.stripTutorialSeen
+        } else {
+            readerPreferences.pagesTutorialSeen
+        }
+        val isSeen by seen.collectAsState()
+        if (isSeen) return
+        DisposableEffect(Unit) {
+            isTutorialOpen = true
+            onDispose { isTutorialOpen = false }
+        }
+        val longTap by readerPreferences.readWithLongTap.collectAsState()
+        key(seen) {
+            ReaderTutorial(
+                steps = mangaTutorial(readingMode, navigation, longTap),
+                onDone = {
+                    seen.set(true)
+                    onDone()
+                },
+            )
+        }
+    }
+
     /**
      * Called when the activity is destroyed. Cleans up the viewer and any view.
      */
@@ -609,6 +644,8 @@ class ReaderActivity : BaseActivity() {
     private fun onKeyEvent(event: KeyEvent, easing: ViewerEasing?, scope: CoroutineScope): Boolean {
         val viewer = viewer ?: return false
         val navigation = settingsViewModel.navigation.value ?: return false
+        // The page behind the tutorial stays where it is
+        if (isTutorialOpen) return false
         val isUp = event.type == KeyEventType.KeyUp
         val action = when (event.key) {
             Key.VolumeDown, Key.VolumeUp -> {

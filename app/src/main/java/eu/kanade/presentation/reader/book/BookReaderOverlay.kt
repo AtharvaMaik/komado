@@ -25,11 +25,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import eu.kanade.presentation.reader.tutorial.ReaderTutorial
+import eu.kanade.presentation.reader.tutorial.bookTutorial
 import eu.kanade.tachiyomi.ui.reader.epub.BookReaderActions
 import eu.kanade.tachiyomi.ui.reader.epub.CornerNumber
 import eu.kanade.tachiyomi.ui.reader.epub.EpubReaderPreferences
 import eu.kanade.tachiyomi.ui.reader.epub.EpubReaderViewModel
 import eu.kanade.tachiyomi.ui.reader.epub.EpubReaderViewModel.Panel
+import eu.kanade.tachiyomi.ui.reader.epub.TapZones
 import tachiyomi.presentation.core.util.collectAsState
 import kotlin.math.roundToInt
 
@@ -197,8 +200,22 @@ fun BookReaderOverlay(
             state.brightnessShown?.let {
                 BrightnessLevel(it, Modifier.align(Alignment.Center))
             }
+
+            val tutorialSeen by preferences.tutorialSeen.collectAsState()
+            if (!tutorialSeen && state.publication != null) {
+                BookTutorial(state, preferences, tapsTurn = !scrolls)
+            }
         }
     }
+}
+
+@Composable
+private fun BookTutorial(state: EpubReaderViewModel.State, preferences: EpubReaderPreferences, tapsTurn: Boolean) {
+    val tapZones by preferences.tapZones.collectAsState()
+    ReaderTutorial(
+        steps = bookTutorial(state.scrollsDown, state.rightToLeft, tapsTurn && tapZones == TapZones.EDGES),
+        onDone = { preferences.tutorialSeen.set(true) },
+    )
 }
 
 private val cardSpring = androidx.compose.animation.core.spring<Float>(dampingRatio = 0.85f, stiffness = 400f)

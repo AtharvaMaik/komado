@@ -11,6 +11,7 @@ import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderPreferences
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
 import eu.kanade.tachiyomi.util.system.hasDisplayCutout
+import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.serialization.Serializable
 import mihon.app.di.appGraph
 import mihon.core.navigation.BookAppearanceRoute
@@ -68,6 +69,14 @@ data object SettingsReaderScreen : SearchableSettings {
                 preference = readerPref.loadAheadOnlyOverWifi,
                 title = stringResource(MR.strings.pref_load_ahead_only_over_wifi),
                 subtitle = stringResource(MR.strings.pref_load_ahead_only_over_wifi_summary),
+            ),
+            Preference.PreferenceItem.TextPreference(
+                title = stringResource(MR.strings.tutorial_again),
+                subtitle = stringResource(MR.strings.tutorial_again_summary),
+                onClick = {
+                    readerPref.showTutorialsAgain()
+                    context.toast(MR.strings.tutorial_again_done)
+                },
             ),
             getBooksGroup(),
             getDisplayGroup(readerPreferences = readerPref),

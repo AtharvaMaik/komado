@@ -10,6 +10,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 ### Added
 - Pick how the pages of a book turn: slide, cover, a curling page, fade or none. With cover, curl and fade the page follows your finger until you let go
 - Scroll through a whole book without stopping: at the end of a chapter keep going and the next one follows, and pressing a page key moves on by a screen
+- See how to read the first time you open a manga, a manhwa or a book. Settings → Reader shows it again
 
 ### Changed
 - Books start with smaller text. If you picked a size yourself, it stays

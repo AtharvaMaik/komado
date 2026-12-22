@@ -196,10 +196,14 @@ class ReaderPreferences(
         TappingInvertMode.NONE,
     )
 
-    val showNavigationOverlayNewUser: Preference<Boolean> = preferenceStore.getBoolean(
-        "reader_navigation_overlay_new_user",
-        true,
-    )
+    val pagesTutorialSeen: Preference<Boolean> =
+        preferenceStore.getBoolean(Preference.appStateKey("reader_tutorial_pages_seen"), false)
+
+    val stripTutorialSeen: Preference<Boolean> =
+        preferenceStore.getBoolean(Preference.appStateKey("reader_tutorial_strip_seen"), false)
+
+    val bookTutorialSeen: Preference<Boolean> =
+        preferenceStore.getBoolean(Preference.appStateKey("reader_tutorial_book_seen"), false)
 
     val showNavigationOverlayOnStart: Preference<Boolean> = preferenceStore.getBoolean(
         "reader_navigation_overlay_on_start",
@@ -270,6 +274,10 @@ class ReaderPreferences(
     )
 
     // endregion
+
+    fun showTutorialsAgain() {
+        listOf(pagesTutorialSeen, stripTutorialSeen, bookTutorialSeen).forEach { it.delete() }
+    }
 
     enum class FlashColor {
         BLACK,

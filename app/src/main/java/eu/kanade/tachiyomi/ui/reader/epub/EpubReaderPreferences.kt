@@ -70,6 +70,7 @@ class EpubReaderPreferences(
         )
 
     // Shared with the image reader, so each is one switch wherever it's shown
+    val tutorialSeen: Preference<Boolean> = readerPreferences.bookTutorialSeen
     val volumeKeys: Preference<Boolean> = readerPreferences.readWithVolumeKeys
     val volumeKeysInverted: Preference<Boolean> = readerPreferences.readWithVolumeKeysInverted
     val keepScreenOn: Preference<Boolean> = readerPreferences.keepScreenOn
