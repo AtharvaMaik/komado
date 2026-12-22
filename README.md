@@ -27,7 +27,7 @@ Komado is a free, open source manga reader and EPUB reader. It keeps both in one
 
 Get the APK from [the latest release](https://github.com/AtharvaMaik/komado/releases/latest) and open it on your phone. Take the `arm64-v8a` one for a recent phone, or the one without a type in its name if you're not sure. Android asks you to allow installs from your browser or file manager the first time.
 
-This version doesn't look for updates by itself, so check the releases page for new ones.
+Komado tells you when a new version is out. If you have v0.21.3, make a backup and uninstall it first, since later versions are signed with a different key.
 
 ## Read manga
 

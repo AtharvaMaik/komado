@@ -8,6 +8,11 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 
+## [v0.21.4] - 2026-12-22
+### Changed
+- Tell you when a new version of Komado is out
+- Sign the app with Komado's own key. To move from v0.21.3, make a backup, uninstall it, install this version and restore the backup. Later versions install over this one
+
 ## [v0.21.3] - 2026-12-22
 ### Added
 - Books: reading statistics, a "Notes and highlights" screen with export, book places, notes and reading time in backups, and more fonts in the book reader: Roboto, Carlito, Gelasio, Garamond and your own TTF or OTF files. Books with notes stay in the app when their file goes missing
