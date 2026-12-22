@@ -94,7 +94,7 @@ class LibraryFolders private constructor(
                 folders[category.id] = folder
                 return folder
             }
-            tree.children(null).forEach(::summarise)
+            tree.children(null).forEach { val _ = summarise(it) }
 
             return LibraryFolders(tree, entriesByCategory, folders, favoritesById)
         }
