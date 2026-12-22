@@ -15,9 +15,9 @@ Komado is a free, open source manga reader and EPUB reader. It keeps both in one
 
 [Manga](#read-manga) | [Books](#read-books) | [Library](#keep-it-tidy) | [Build it](#build-it) | [Move from Mihon](#move-from-mihon) | [Contribute](./CONTRIBUTING.md)
 
-<img src="./.github/assets/demo.webp" alt="A tour of Komado: folders in the library, an entry in the colors of its cover, the Zenless reader switch, and a book with its progress card, fonts, page colors and reading aloud" width="100%"/>
+<img src="./.github/assets/demo.webp" alt="A tour of Komado: folders in the library, an entry in the colors of its cover, a comic opened with the Zenless reader, and a book with its progress card, fonts, page colors and reading aloud" width="100%"/>
 
-<sub>Drawn from the app's own screens, with made-up titles and covers. Komado (小窓) is Japanese for "small window".</sub>
+<sub>Drawn from the app's own screens. The comic is <a href="https://www.peppercarrot.com">Pepper&amp;Carrot</a> by David Revoy, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Komado (小窓) is Japanese for "small window".</sub>
 
 </div>
 
@@ -138,6 +138,13 @@ Bugs and ideas are welcome in [the issues](https://github.com/AtharvaMaik/komado
 Komado is a modified version of [Mihon](https://github.com/mihonapp/mihon), which continues Tachiyomi. Most of what makes it work was written by their contributors. Komado isn't affiliated with or supported by Mihon, so please don't take questions about Komado to them.
 
 Books are shown with [Readium](https://github.com/readium/kotlin-toolkit).
+
+The pictures on this page show real works that may be shared:
+
+- Comic covers and pages are from [Pepper&Carrot](https://www.peppercarrot.com) by David Revoy, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They're cropped and resized to fit, and some episodes are shown as titles of their own.
+- Book covers are from [Standard Ebooks](https://standardebooks.org), which dedicates its work to the public domain.
+
+Neither is affiliated with Komado or endorses it.
 
 ## Disclaimer
 
