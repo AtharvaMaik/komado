@@ -29,6 +29,7 @@ import mihon.domain.book.model.Book
 import mihon.domain.book.model.BookCatalog
 import mihon.domain.book.model.BookCatalogError
 import mihon.domain.book.model.BookCatalogException
+import mihon.domain.book.model.BookFile
 import mihon.domain.book.service.LibraryBooks
 import mihon.domain.book.service.bookAuthorization
 import mihon.domain.book.service.chooseBookFile
@@ -63,9 +64,18 @@ class BookViewModel(
 
     val storageDirectory = storagePreferences.baseStorageDirectory
 
+    // Form fields stay out of navigation state. Reload them when a search opens a detail page directly.
+    private val listed = json.decodeFromString<Book>(bookJson).let { book ->
+        if (catalog == BookCatalog.OceanOfPdf && book.detailUrl != null) {
+            book.copy(downloads = emptyList(), restricted = false)
+        } else {
+            book
+        }
+    }
+
     val state: StateFlow<State>
         field = MutableStateFlow(
-            State(book = json.decodeFromString<Book>(bookJson), searchable = catalog?.searchTemplate != null),
+            State(book = listed, searchable = catalog?.searchTemplate != null),
         )
 
     private val eventChannel = Channel<Event>()
@@ -116,11 +126,24 @@ class BookViewModel(
         val catalog = catalog ?: return
         viewModelScope.launch {
             if (downloader.hasLibraryFolder()) {
-                downloader.start(catalog, state.value.book)
+                val file = chooseBookFile(state.value.book.downloads) ?: return@launch
+                if (catalog == BookCatalog.OceanOfPdf && file.form.isNotEmpty()) {
+                    state.update { it.copy(verification = file) }
+                } else {
+                    downloader.start(catalog, state.value.book)
+                }
             } else {
                 eventChannel.send(Event.PickFolder)
             }
         }
+    }
+
+    fun finishVerification(url: String?) {
+        if (state.value.verification == null) return
+        state.update { it.copy(verification = null) }
+        if (url == null || catalog != BookCatalog.OceanOfPdf) return
+        val selected = state.value.book.copy(downloads = listOf(BookFile(url)))
+        downloader.start(catalog, selected)
     }
 
     fun cancelDownload() {
@@ -142,6 +165,7 @@ class BookViewModel(
         val book: Book,
         val searchable: Boolean = false,
         val loadingDetails: Boolean = false,
+        val verification: BookFile? = null,
         val detailsError: BookCatalogError? = null,
         val download: BookDownload? = null,
         val libraryMangaId: Long? = null,

@@ -40,7 +40,9 @@ import kotlinx.serialization.json.Json
 import mihon.core.navigation.BookCatalogRoute
 import mihon.core.navigation.BookRoute
 import mihon.core.navigation.LocalNavigator
+import mihon.core.navigation.WebViewRoute
 import mihon.domain.book.model.Book
+import mihon.domain.book.model.BookCatalogError
 import mihon.domain.book.model.BookFacet
 import mihon.domain.book.model.BookSection
 import mihon.feature.books.components.BookConflictHost
@@ -51,6 +53,7 @@ import mihon.feature.books.components.BookPlaceholder
 import mihon.feature.books.components.BookSectionRow
 import mihon.feature.books.components.messageRes
 import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.Public
 import mihon.icons.materialsymbols.rounded.Refresh
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.GroupPosition
@@ -84,6 +87,7 @@ fun BookCatalogScreen(route: BookCatalogRoute) {
         },
         onClickBook = { navigator.push(BookRoute(route.catalogId, Json.encodeToString(it))) },
         onRefresh = viewModel::refresh,
+        onVerify = { navigator.push(WebViewRoute(it.url, useSystemUserAgent = true)) },
         onRetry = viewModel::retry,
         onLoadMore = viewModel::loadMore,
         onRetryMore = viewModel::retryMore,
@@ -102,6 +106,7 @@ fun BookCatalogContent(
     onClickSection: (BookSection) -> Unit,
     onClickBook: (Book) -> Unit,
     onRefresh: () -> Unit,
+    onVerify: (BookCatalogError.Verification) -> Unit,
     onRetry: () -> Unit,
     onLoadMore: () -> Unit,
     onRetryMore: () -> Unit,
@@ -127,7 +132,16 @@ fun BookCatalogContent(
             error != null && isEmpty -> EmptyScreen(
                 message = stringResource(error.messageRes),
                 modifier = Modifier.padding(contentPadding),
-                actions = listOf(
+                actions = listOfNotNull(
+                    if (error is BookCatalogError.Verification) {
+                        EmptyScreenAction(
+                            stringRes = MR.strings.book_ocean_verify,
+                            icon = MaterialSymbols.Rounded.Public,
+                            onClick = { onVerify(error) },
+                        )
+                    } else {
+                        null
+                    },
                     EmptyScreenAction(
                         stringRes = MR.strings.action_retry,
                         icon = MaterialSymbols.Rounded.Refresh,

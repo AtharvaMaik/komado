@@ -7,6 +7,8 @@ Komado starts from Mihon v0.21.3 and the unreleased work that followed it. For w
 The format is a modified version of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
+### Added
+- Search Ocean of PDF in Browse → Books, see covers and download EPUBs straight into your library.
 
 ## [v0.21.5] - 2026-12-22
 ### Added

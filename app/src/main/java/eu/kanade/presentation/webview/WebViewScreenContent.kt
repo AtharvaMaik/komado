@@ -68,7 +68,7 @@ fun WebViewScreenContent(
     onNavigateUp: () -> Unit,
     initialTitle: String?,
     url: String,
-    defaultUserAgentProvider: () -> String,
+    defaultUserAgentProvider: (() -> String)?,
     onShare: (String) -> Unit,
     onOpenInBrowser: (String) -> Unit,
     onClearCookies: (String) -> Unit,
@@ -328,7 +328,7 @@ fun WebViewScreenContent(
                     val userAgent = headers.entries
                         .firstOrNull { it.key.equals("User-Agent", ignoreCase = true) }
                         ?.value
-                    webView.setUserAgent(userAgent ?: defaultUserAgentProvider())
+                    (userAgent ?: defaultUserAgentProvider?.invoke())?.let(webView::setUserAgent)
                 },
                 onDispose = { webView ->
                     val window = windowStack.find { it.webView == webView }

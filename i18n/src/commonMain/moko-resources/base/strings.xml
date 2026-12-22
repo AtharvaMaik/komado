@@ -795,6 +795,10 @@
     <string name="book_error_unreachable">Couldn\'t reach the catalog. Check the address and your connection.</string>
     <string name="book_error_timeout">The catalog took too long to answer.</string>
     <string name="book_error_insecure">Couldn\'t make a secure connection to the catalog.</string>
+    <string name="book_ocean_verification">Ocean of PDF needs verification. Verify access, then return here and retry.</string>
+    <string name="book_ocean_download">Complete the site’s verification to add the EPUB to your library.</string>
+    <string name="book_ocean_verify">Verify access</string>
+    <string name="book_ocean_changed">Komado could not read this Ocean of PDF page. Try again later.</string>
     <string name="book_error_login">The catalog asks for a login, or the one given is wrong.</string>
     <string name="book_error_not_found">There\'s nothing at this address.</string>
     <string name="book_error_server">The catalog\'s server had a problem. Try again later.</string>

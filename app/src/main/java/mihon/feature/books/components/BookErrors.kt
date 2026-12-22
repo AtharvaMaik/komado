@@ -9,6 +9,8 @@ val BookCatalogError.messageRes: StringResource
         BookCatalogError.Unreachable -> MR.strings.book_error_unreachable
         BookCatalogError.Timeout -> MR.strings.book_error_timeout
         BookCatalogError.Insecure -> MR.strings.book_error_insecure
+        is BookCatalogError.Verification -> MR.strings.book_ocean_verification
+        BookCatalogError.SourceChanged -> MR.strings.book_ocean_changed
         BookCatalogError.Login -> MR.strings.book_error_login
         BookCatalogError.NotFound -> MR.strings.book_error_not_found
         BookCatalogError.Server -> MR.strings.book_error_server

@@ -65,6 +65,8 @@ import mihon.core.metro.AppCoroutineScope
 import mihon.core.metro.GraphProvider
 import mihon.core.migration.Migration
 import mihon.core.migration.Migrator
+import mihon.data.book.CatalogImageCalls
+import mihon.data.book.oceanClient
 import mihon.telemetry.TelemetryConfig
 import org.conscrypt.Conscrypt
 import tachiyomi.core.common.i18n.stringResource
@@ -227,7 +229,8 @@ class App : Application(), DefaultLifecycleObserver, SingletonImageLoader.Factor
             val sourceManager = sourceManager.value
             components {
                 // NetworkFetcher.Factory
-                add(OkHttpNetworkFetcherFactory(callFactoryLazy::value))
+                val images = CatalogImageCalls(callFactoryLazy) { callFactoryLazy.value.oceanClient(context) }
+                add(OkHttpNetworkFetcherFactory(images))
                 // Decoder.Factory
                 add(ImageDecoder.Factory())
                 // Fetcher.Factory

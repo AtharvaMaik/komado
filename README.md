@@ -67,6 +67,7 @@ Your progress is one small number in the corner. Tap it for the pages and time l
 | **Page** | Pages or scrolling, 7 color themes, or any text and page color you pick |
 | **Listening** | Read aloud with a choice of voice, speed and sleep timer, also with the screen off |
 | **Notes** | Highlights in 4 colors, notes, bookmarks, search in the book, and export |
+| **Books** | Inbuilt EPUB downloader |
 | **Hands-free** | Pages that turn or scroll by themselves, and a reading ruler |
 
 Open an EPUB from any file manager, import a whole folder, or find something new under **Browse > Books**. [Project Gutenberg](https://www.gutenberg.org) and [Standard Ebooks](https://standardebooks.org) are built in, and you can add any OPDS catalog, such as one from Calibre-Web, Kavita or Komga.

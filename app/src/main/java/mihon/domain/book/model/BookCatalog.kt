@@ -3,7 +3,7 @@ package mihon.domain.book.model
 import kotlinx.serialization.Serializable
 
 /**
- * An OPDS catalog of books. The password of one with a login is stored apart from it.
+ * A catalog of books. The password of one with a login is stored apart from it.
  *
  * @param searchTemplate address with `{searchTerms}` in it, or null when the catalog can't be searched.
  */
@@ -17,7 +17,16 @@ data class BookCatalog(
     val builtIn: Boolean = false,
 ) {
     companion object {
+        val OceanOfPdf = BookCatalog(
+            id = "oceanofpdf",
+            name = "Ocean of PDF",
+            url = "https://oceanofpdf.com/",
+            searchTemplate = "https://oceanofpdf.com/?s={searchTerms}",
+            builtIn = true,
+        )
+
         val BuiltIn = listOf(
+            OceanOfPdf,
             // Gutenberg's OpenSearch description is missing, so the template is set here
             BookCatalog(
                 id = "gutenberg",

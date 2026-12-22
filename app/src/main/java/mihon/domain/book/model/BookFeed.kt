@@ -1,6 +1,7 @@
 package mihon.domain.book.model
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 /** One page of a catalog. All addresses in it are absolute http or https. */
 data class BookFeed(
@@ -66,6 +67,7 @@ data class BookFile(
     val url: String,
     val title: String? = null,
     val length: Long? = null,
+    @Transient val form: Map<String, String> = emptyMap(),
 )
 
 @Serializable

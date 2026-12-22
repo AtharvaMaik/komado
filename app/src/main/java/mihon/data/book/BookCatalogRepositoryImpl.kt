@@ -1,5 +1,6 @@
 package mihon.data.book
 
+import android.content.Context
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -22,6 +23,7 @@ import mihon.domain.book.model.BookFeed
 import mihon.domain.book.repository.BookCatalogRepository
 import mihon.domain.book.service.bookAuthorization
 import okhttp3.CacheControl
+import okhttp3.Call
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
@@ -45,10 +47,17 @@ private const val DOWNLOAD_BUFFER_BYTES = 64 * 1024
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class BookCatalogRepositoryImpl(
+    context: Context,
     private val network: NetworkHelper,
     private val preferenceStore: PreferenceStore,
     private val json: Json,
 ) : BookCatalogRepository {
+
+    private val ocean by lazy {
+        OceanOfPdfSource(network.client.oceanClient(context)) { url, fresh ->
+            readOceanPage(context, url, fresh)
+        }
+    }
 
     // Private because some servers put a key in the address
     private val addedCatalogs = catalogs(Preference.privateKey("book_catalogs"))
@@ -120,7 +129,11 @@ class BookCatalogRepositoryImpl(
         password: String?,
         fresh: Boolean,
     ): BookFeed = withContext(Dispatchers.IO) {
-        fetch(catalog, url, password, fresh) { content, finalUrl -> parseBookFeed(content, finalUrl) }
+        if (catalog == BookCatalog.OceanOfPdf) {
+            reportingErrors { ocean.feed(url, fresh) }
+        } else {
+            fetch(catalog, url, password, fresh) { content, finalUrl -> parseBookFeed(content, finalUrl) }
+        }
     }
 
     override suspend fun getSearchTemplate(catalog: BookCatalog, url: String, password: String?): String? {
@@ -137,42 +150,61 @@ class BookCatalogRepositoryImpl(
         target: File,
         onProgress: (Long, Long?) -> Unit,
     ) = withContext(Dispatchers.IO) {
-        val client = client(catalog, getPassword(catalog.id), callTimeout = Duration.ZERO)
-        val call = client.newCall(Request.Builder().url(url).cacheControl(CacheControl.FORCE_NETWORK).build())
         reportingErrors {
-            call.await().use { response ->
-                response.requireSuccess()
-                val total = response.body.contentLength().takeIf { it > 0 }
-                coroutineScope {
-                    // Reading blocks, so cancelling has to close the connection under it
-                    val canceller = launch {
-                        try {
-                            awaitCancellation()
-                        } finally {
-                            call.cancel()
-                        }
-                    }
-                    val buffer = ByteArray(DOWNLOAD_BUFFER_BYTES)
-                    var received = 0L
-                    response.body.byteStream().use { input ->
-                        target.outputStream().use { output ->
-                            while (true) {
-                                ensureActive()
-                                val count = input.read(buffer)
-                                if (count < 0) break
-                                try {
-                                    output.write(buffer, 0, count)
-                                } catch (e: IOException) {
-                                    throw BookCatalogException(BookCatalogError.Storage, e)
-                                }
-                                received += count
-                                onProgress(received, total)
-                            }
-                        }
-                    }
-                    canceller.cancel()
+            if (catalog == BookCatalog.OceanOfPdf) {
+                ocean.download(url) { call, response, limit ->
+                    saveBook(call, response, target, onProgress, limit)
+                }
+            } else {
+                val client = client(catalog, getPassword(catalog.id), callTimeout = Duration.ZERO)
+                val request = Request.Builder().url(url).cacheControl(CacheControl.FORCE_NETWORK).build()
+                val call = client.newCall(request)
+                call.await().use { response ->
+                    response.requireSuccess()
+                    saveBook(call, response, target, onProgress, Long.MAX_VALUE)
                 }
             }
+        }
+    }
+
+    private suspend fun saveBook(
+        call: Call,
+        response: Response,
+        target: File,
+        onProgress: (Long, Long?) -> Unit,
+        limit: Long,
+    ) {
+        val total = response.body.contentLength().takeIf { it > 0 }
+        if (total != null && total > limit) throw BookCatalogException(BookCatalogError.TooLarge)
+        coroutineScope {
+            // Reading blocks, so cancelling has to close the connection under it
+            val canceller = launch {
+                try {
+                    awaitCancellation()
+                } finally {
+                    call.cancel()
+                }
+            }
+            val buffer = ByteArray(DOWNLOAD_BUFFER_BYTES)
+            var received = 0L
+            response.body.byteStream().use { input ->
+                target.outputStream().use { output ->
+                    while (true) {
+                        ensureActive()
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        if (received + count > limit) throw BookCatalogException(BookCatalogError.TooLarge)
+                        try {
+                            output.write(buffer, 0, count)
+                        } catch (e: IOException) {
+                            throw BookCatalogException(BookCatalogError.Storage, e)
+                        }
+                        received += count
+                        onProgress(received, total)
+                    }
+                }
+            }
+            canceller.cancel()
         }
     }
 

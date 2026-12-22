@@ -46,7 +46,7 @@ fun WebViewScreen(
         initialTitle = route.initialTitle,
         url = route.url,
         headers = headers.orEmpty(),
-        defaultUserAgentProvider = viewModel::defaultUserAgentProvider,
+        defaultUserAgentProvider = if (route.useSystemUserAgent) null else viewModel::defaultUserAgentProvider,
         onUrlChange = setAssistUrl,
         onShare = { viewModel.shareWebpage(context, it) },
         onOpenInBrowser = { viewModel.openInBrowser(context, it) },

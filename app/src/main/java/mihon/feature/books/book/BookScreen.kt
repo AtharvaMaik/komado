@@ -48,12 +48,14 @@ import mihon.core.navigation.BookCatalogRoute
 import mihon.core.navigation.BookRoute
 import mihon.core.navigation.LocalNavigator
 import mihon.core.navigation.MangaRoute
+import mihon.domain.book.model.BookCatalogError
 import mihon.domain.book.model.BookLink
 import mihon.feature.books.components.BookConflictHost
 import mihon.feature.books.components.BookCover
 import mihon.feature.books.components.BookErrorContent
 import mihon.feature.books.components.BookPill
 import mihon.feature.books.components.BookSectionRow
+import mihon.feature.books.components.VerifyOceanAccess
 import mihon.feature.books.components.messageRes
 import mihon.feature.books.download.BookDownload
 import mihon.feature.books.download.BookDownloadError
@@ -113,6 +115,7 @@ fun BookScreen(route: BookRoute) {
         onClickSubject = { navigator.push(BookCatalogRoute(route.catalogId, query = it)) },
         onClickRelated = { navigator.push(BookCatalogRoute(route.catalogId, url = it.url, title = it.title)) },
     )
+    state.verification?.let { OceanDownloadDialog(it, viewModel::finishVerification) }
     BookConflictHost()
 }
 
@@ -322,6 +325,8 @@ private fun BookAction(
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(bottom = 8.dp),
                 )
+                val reason = (download.error as? BookDownloadError.Catalog)?.error
+                if (reason is BookCatalogError.Verification) VerifyOceanAccess(reason)
                 ActionButton(
                     label = stringResource(MR.strings.action_retry),
                     icon = MaterialSymbols.Rounded.Download,

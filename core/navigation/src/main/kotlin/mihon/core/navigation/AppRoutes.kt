@@ -14,6 +14,7 @@ data class WebViewRoute(
     val url: String,
     val initialTitle: String? = null,
     val sourceId: Long? = null,
+    val useSystemUserAgent: Boolean = false,
 ) : NavKey
 
 @Serializable

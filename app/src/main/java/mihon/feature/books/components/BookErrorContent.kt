@@ -12,6 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import mihon.core.navigation.LocalNavigator
+import mihon.core.navigation.WebViewRoute
 import mihon.domain.book.model.BookCatalogError
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
@@ -32,8 +34,17 @@ fun BookErrorContent(error: BookCatalogError, onRetry: () -> Unit, modifier: Mod
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
+        if (error is BookCatalogError.Verification) VerifyOceanAccess(error)
         TextButton(onClick = onRetry) {
             Text(text = stringResource(MR.strings.action_retry))
         }
+    }
+}
+
+@Composable
+fun VerifyOceanAccess(error: BookCatalogError.Verification) {
+    val navigator = LocalNavigator.current
+    TextButton(onClick = { navigator.push(WebViewRoute(error.url, useSystemUserAgent = true)) }) {
+        Text(stringResource(MR.strings.book_ocean_verify))
     }
 }

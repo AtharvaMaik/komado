@@ -12,7 +12,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -29,11 +31,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import coil3.compose.AsyncImage
 import coil3.network.NetworkHeaders
 import coil3.network.httpHeaders
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import kotlinx.coroutines.CancellationException
+import mihon.data.book.catalogHost
+import mihon.data.book.oceanCover
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /**
  * A book's cover, or one drawn from its [title] and [author] when the catalog has none.
@@ -51,7 +59,9 @@ fun BookCover(
     authorization: String? = null,
     large: Boolean = false,
 ) {
+    var retryImage by remember(url) { mutableStateOf(false) }
     var failed by remember(url) { mutableStateOf(false) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { failed = false }
     val coverModifier = modifier
         .aspectRatio(2f / 3f)
         .clip(shape)
@@ -61,12 +71,32 @@ fun BookCover(
     }
 
     val context = LocalContext.current
-    val request = remember(url, authorization) {
+    val image: Any? = if (retryImage) {
+        key(url) {
+            val bytes by produceState<ByteArray?>(null) {
+                try {
+                    value = oceanCover(context, url)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    failed = true
+                }
+            }
+            bytes
+        }
+    } else {
+        url
+    }
+    if (image == null) {
+        DrawnCover(title, author, large, coverModifier)
+        return
+    }
+    val request = remember(image, authorization) {
         ImageRequest.Builder(context)
-            .data(url)
+            .data(image)
             .crossfade(true)
             .apply {
-                if (authorization != null) {
+                if (image is String && authorization != null) {
                     httpHeaders(NetworkHeaders.Builder().set("Authorization", authorization).build())
                 }
             }
@@ -76,7 +106,9 @@ fun BookCover(
         model = request,
         contentDescription = null,
         placeholder = ColorPainter(MaterialTheme.colorScheme.surfaceContainerHighest),
-        onError = { failed = true },
+        onError = {
+            if (!retryImage && url.toHttpUrlOrNull()?.catalogHost() == true) retryImage = true else failed = true
+        },
         contentScale = ContentScale.Crop,
         modifier = coverModifier,
     )
