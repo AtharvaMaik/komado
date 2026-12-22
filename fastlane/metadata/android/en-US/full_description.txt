@@ -1,9 +1,10 @@
-Features:
-* Read your way with customizable viewing modes, including traditional right-to-left, left-to-right, and long strip for webtoons.
-* Organize your collection into custom categories, see unread badges, and get automatic updates when new chapters drop.
-* Sync your reading progress automatically with popular services like MangaBaka, MyAnimeList, AniList, Kitsu, and more.
-* Download chapters for offline reading and easily back up your entire library and settings for safe keeping or device migration.
-* Enjoy a beautiful Material You interface with full theme customization, including a strict True Dark mode.
-* And much more...
+Komado reads manga, webtoons, comics and books.
 
-The developer of this application does not have any affiliation with the content providers available, and this application hosts zero content.
+* Zenless reader: the current and next chapter load in full, so you never wait between pages or chapters.
+* A book reader for EPUB files, with your choice of fonts, spacing and colors, highlights, notes and read aloud.
+* Free books from Project Gutenberg and Standard Ebooks, or your own OPDS catalog.
+* Folders inside folders to organize your library.
+* Reading progress in step with MangaBaka, MyAnimeList, AniList, Kitsu and more.
+* Downloads for offline reading, and backups of your library, progress and notes.
+
+Komado is based on Mihon. It has no affiliation with the content providers available, and hosts no content.

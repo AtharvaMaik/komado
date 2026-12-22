@@ -1,72 +1,78 @@
 <div align="center">
 
-<a href="https://mihon.app">
-    <img src="./.github/assets/logo.png" alt="Mihon logo" title="Mihon logo" width="80"/>
-</a>
+<img src="./.github/assets/logo.png" alt="Komado logo" width="112"/>
 
-# Mihon [App](#)
+# Komado
 
-### Full-featured reader
-Discover and read manga, webtoons, comics, and more – easier than ever on your Android device.
+**Manga and books in one calm reader for Android.**
 
-[![Discord server](https://img.shields.io/discord/1195734228319617024.svg?label=&labelColor=6A7EC2&color=7389D8&logo=discord&logoColor=FFFFFF)](https://discord.gg/mihon)
-[![GitHub downloads](https://img.shields.io/github/downloads/mihonapp/mihon/total?label=downloads&labelColor=27303D&color=0D1117&logo=github&logoColor=FFFFFF&style=flat)](https://mihon.app/download)
-
-[![CI](https://img.shields.io/github/actions/workflow/status/mihonapp/mihon/build.yml?labelColor=27303D)](https://github.com/mihonapp/mihon/actions/workflows/build_push.yml)
-[![License: Apache-2.0](https://img.shields.io/github/license/mihonapp/mihon?labelColor=27303D&color=0877d2)](/LICENSE)
-[![Translation status](https://img.shields.io/weblate/progress/mihon?labelColor=27303D&color=946300)](https://hosted.weblate.org/engage/mihon/)
-
-## Download
-
-[![Mihon Stable](https://img.shields.io/github/release/mihonapp/mihon.svg?maxAge=3600&label=Stable&labelColor=06599d&color=043b69)](https://mihon.app/download)
-[![Mihon Beta](https://img.shields.io/github/v/release/mihonapp/mihon-preview.svg?maxAge=3600&label=Beta&labelColor=2c2c47&color=1c1c39)](https://mihon.app/download)
-
-*Requires Android 8.0 or higher.*
-
-## Features
-
-<div align="left">
-
-* Local reading of content.
-* A configurable reader with multiple viewers, reading directions and other settings.
-* Tracker support: [MangaBaka](https://mangabaka.org), [MyAnimeList](https://myanimelist.net/), [AniList](https://anilist.co/), [Kitsu](https://kitsu.app/), [MangaUpdates](https://mangaupdates.com), [Shikimori](https://shikimori.one), [Bangumi](https://bgm.tv/), and [Hikka](https://hikka.io/) support.
-* Categories to organize your library.
-* Light and dark themes.
-* Schedule updating your library for new chapters.
-* Create backups locally to read offline or to your desired cloud service.
-* Plus much more...
+<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="The library" width="23%"/>
+<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="The library as folders" width="23%"/>
+<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="The page of an entry, in the colors of its cover" width="23%"/>
+<img src="./fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="A book being read aloud" width="23%"/>
 
 </div>
 
-## Contributing
+Komado (小窓) means "small window" in Japanese. It needs Android 8.0 or higher.
 
-[Code of conduct](./CODE_OF_CONDUCT.md) · [Contributing guide](./CONTRIBUTING.md)
+## Read manga
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+- **Zenless reader**: loads the chapter you open and the next one in full, moves between them without a break, and deletes pages once you're past them. Turn it on at the top of the More tab; it works with every reading mode.
+- Right to left, left to right, vertical and long strip reading, with auto scroll.
+- Sources come as extensions, which you add yourself.
+- Download chapters, or read your own files.
+- Keep your progress in step with MangaBaka, MyAnimeList, AniList, Kitsu, MangaUpdates, Shikimori, Bangumi and Hikka.
 
-Before reporting a new issue, take a look at the [FAQ](https://mihon.app/docs/faq/general), the [changelog](https://mihon.app/changelogs/) and the already opened [issues](https://github.com/mihonapp/mihon/issues); if you got any questions, join our [Discord server](https://discord.gg/mihon).
+## Read books
 
+- Open EPUB files from your phone, or import a whole folder of them.
+- Find free books from Project Gutenberg and Standard Ebooks, or add your own OPDS catalog.
+- Choose the font, spacing, layout, and any text and page color. Add your own TTF or OTF fonts.
+- Highlight, take notes, bookmark, and search in the book.
+- Have a book read aloud, with the sentence highlighted and a sleep timer.
+- Progress is one small number in the corner. Tap it for pages and time left.
 
-### Repositories
+## Keep it tidy
 
-[![mihonapp/website - GitHub](https://github-stats-extended.vercel.app/api/pin/?username=mihonapp&repo=website&bg_color=161B22&text_color=c9d1d9&title_color=0877d2&icon_color=0877d2&border_radius=8&hide_border=true&description_lines_count=2)](https://github.com/mihonapp/website/)
-[![mihonapp/bitmap.kt - GitHub](https://github-stats-extended.vercel.app/api/pin/?username=mihonapp&repo=bitmap.kt&bg_color=161B22&text_color=c9d1d9&title_color=0877d2&icon_color=0877d2&border_radius=8&hide_border=true&description_lines_count=2)](https://github.com/mihonapp/bitmap.kt/)
+- Folders inside folders for your library.
+- The Calm look, with light, dark and cover-colored pages.
+- Backups that hold your library, progress, highlights and notes.
 
-### Credits
+## Move from Mihon
 
-Thank you to all the people who have contributed!
+Komado is a separate app and starts empty. To bring your library over:
 
-<a href="https://github.com/mihonapp/mihon/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=mihonapp/mihon" alt="Mihon app contributors" title="Mihon app contributors" width="800"/>
-</a>
+1. In Mihon, go to **More → Data and storage → Create backup**. Tick **Include sensitive settings** to keep your tracker logins, and keep that file to yourself.
+2. In Komado, choose the same storage folder as before to keep your downloads.
+3. Restore the backup, then check your library before you remove the old app.
 
-### Disclaimer
+Fonts you added and passwords of book catalogs aren't in the backup, so add those again.
 
-The developer(s) of this application does not have any affiliation with the content providers available, and this application hosts zero content.
+## Build it
 
-### License
+You need a JDK and the Android SDK.
 
-<pre>
+```shell
+./gradlew assembleRelease
+```
+
+The APKs land in `app/build/outputs/apk/release`. Komado only checks for updates when it's built with `-Pupdate-repo=<owner>/<name>`, the GitHub repository to look for releases in.
+
+See the [contributing guide](./CONTRIBUTING.md) to work on the code.
+
+## Credits
+
+Komado is a modified version of [Mihon](https://github.com/mihonapp/mihon), which continues Tachiyomi. Most of what makes it work was written by their contributors. Komado isn't affiliated with or supported by Mihon, so please don't take questions about Komado to them.
+
+Books are shown with [Readium](https://github.com/readium/kotlin-toolkit).
+
+## Disclaimer
+
+Komado has no affiliation with the content providers available, and hosts no content.
+
+## License
+
+```
 Copyright © 2015 Javier Tomás
 Copyright © 2024 Mihon Open Source Project
 
@@ -81,6 +87,4 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
-</pre>
-
-</div>
+```

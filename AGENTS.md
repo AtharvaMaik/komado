@@ -1,6 +1,6 @@
-# Mihon
+# Komado
 
-An Android manga reader in Kotlin and Jetpack Compose.
+An Android manga and book reader in Kotlin and Jetpack Compose, based on Mihon.
 
 ## Contributions
 
@@ -36,8 +36,12 @@ Write for the reader, not the line limit. Break complex expressions over lines a
 rather than packing logic onto one line. Don't shadow names: when two values would clash, give each a name that says
 what it is, not an arbitrary variant of the other.
 
-Base English strings live in `i18n/src/commonMain/moko-resources/base/`. Translations come from Weblate, so don't
-hand-edit the translated locale files.
+Base English strings live in `i18n/src/commonMain/moko-resources/base/`. The translated locale files came from Mihon, so
+don't hand-edit them, except to remove a string that's gone.
+
+Packages keep their `mihon`, `tachiyomi` and `eu.kanade.tachiyomi` names, so extensions keep working and fixes from Mihon
+stay easy to bring over. Never change the `mihon://` and `app.mihon://` tracker login addresses, which are registered with
+those services. Anything a user sees says Komado.
 
 Every file holding substantial code copied from elsewhere names its source, copyright holders and licence in its header,
 wherever the code lands: `// From <repo url>` for a verbatim copy, or `// Adapted from <repo url>` for code that was
