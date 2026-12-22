@@ -496,6 +496,19 @@ class EpubReaderViewModel(
         commandChannel.trySend(Command.Copy(text))
     }
 
+    override fun shareQuote(annotationId: Long, color: Int) {
+        val current = state.value
+        val annotation = current.annotations.find { it.id == annotationId } ?: return
+        val text = Locator.fromJSON(JSONObject(annotation.locator))?.text?.highlight ?: return
+        val quote = Quote(
+            text = text,
+            title = current.manga?.title.orEmpty(),
+            author = current.publication?.metadata?.authors.orEmpty().joinToString { it.name },
+            color = color,
+        )
+        commandChannel.trySend(Command.ShareQuote(quote))
+    }
+
     /** Shows what comes before [pageStart], the first thing on the page the book opened at after some days away. */
     suspend fun recap(pageStart: Locator) {
         val current = state.value
@@ -863,6 +876,7 @@ class EpubReaderViewModel(
         data class OpenBook(val mangaId: Long, val chapterId: Long) : Command
         data class Copy(val text: String) : Command
         data class Share(val text: String) : Command
+        data class ShareQuote(val quote: Quote) : Command
         data object ReadAloud : Command
         data object ResumeReadAloud : Command
         data object Close : Command

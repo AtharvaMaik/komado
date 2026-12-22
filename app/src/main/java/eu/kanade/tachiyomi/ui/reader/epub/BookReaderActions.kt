@@ -30,6 +30,7 @@ interface BookReaderActions {
     fun deleteAnnotation(annotationId: Long) {}
     fun goToAnnotation(annotationId: Long) {}
     fun copyText(text: String) {}
+    fun shareQuote(annotationId: Long, color: Int) {}
     fun exportAnnotations() {}
     fun cancelSelection() {}
     fun startReadAloud() {}

@@ -1047,6 +1047,8 @@
     <string name="book_brightness">Brightness</string>
     <string name="book_brightness_system">System</string>
     <string name="book_warmth">Warmth</string>
+    <string name="book_share_quote">Share as a picture</string>
+    <string name="book_share_quote_error">Couldn\'t make the picture</string>
     <string name="book_recap_title">Previously</string>
     <string name="book_recap_continue">Continue</string>
     <string name="book_edge_brightness">Drag left edge for brightness</string>

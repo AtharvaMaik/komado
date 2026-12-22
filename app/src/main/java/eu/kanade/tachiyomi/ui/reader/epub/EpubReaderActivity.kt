@@ -27,13 +27,17 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.withStarted
 import eu.kanade.presentation.reader.book.BookReaderOverlay
 import eu.kanade.tachiyomi.R
+import eu.kanade.tachiyomi.data.saver.Image
+import eu.kanade.tachiyomi.data.saver.Location
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
 import eu.kanade.tachiyomi.ui.reader.epub.readaloud.OnPage
 import eu.kanade.tachiyomi.ui.reader.epub.readaloud.whereOnPage
 import eu.kanade.tachiyomi.util.system.copyToClipboard
 import eu.kanade.tachiyomi.util.system.isNightMode
+import eu.kanade.tachiyomi.util.system.toShareIntent
 import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.view.setComposeContent
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -46,6 +50,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import logcat.LogPriority
 import mihon.app.di.AppGraph
@@ -67,7 +72,9 @@ import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.annotation.model.BookAnnotation
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.util.collectAsState
+import java.io.IOException
 import kotlin.math.roundToInt
+import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
@@ -717,7 +724,25 @@ class EpubReaderActivity : BaseActivity() {
                     .putExtra(Intent.EXTRA_TEXT, command.text)
                 startActivity(Intent.createChooser(share, null))
             }
+            is EpubReaderViewModel.Command.ShareQuote -> lifecycleScope.launch { shareQuote(command.quote) }
             EpubReaderViewModel.Command.Close -> finish()
+        }
+    }
+
+    private suspend fun shareQuote(quote: Quote) {
+        val colors = preferences.colors(isNightMode())
+        val customFonts = viewModel.state.value.customFonts
+        try {
+            val picture = withContext(Dispatchers.IO) {
+                val card = drawQuoteCard(quote, colors, preferences.quoteTypeface(this@EpubReaderActivity, customFonts))
+                // Its own file each time, as the app shared to last can still be reading it
+                val name = "quote_${Clock.System.now().toEpochMilliseconds()}"
+                graph.imageSaver.save(Image.Cover(card, name, Location.Cache))
+            }
+            startActivity(picture.toShareIntent(this))
+        } catch (e: IOException) {
+            logcat(LogPriority.ERROR, e)
+            toast(MR.strings.book_share_quote_error)
         }
     }
 

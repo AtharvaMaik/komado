@@ -48,6 +48,7 @@ import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Close
 import mihon.icons.materialsymbols.rounded.ContentCopy
 import mihon.icons.materialsymbols.rounded.Delete
+import mihon.icons.materialsymbols.rounded.Share
 import org.json.JSONObject
 import org.readium.r2.shared.publication.Locator
 import tachiyomi.domain.annotation.model.BookAnnotation
@@ -150,6 +151,9 @@ private fun EditAnnotation(annotation: BookAnnotation, actions: BookReaderAction
             }
             BarButton(MaterialSymbols.Rounded.ContentCopy, MR.strings.action_copy_to_clipboard) {
                 actions.copyText(locator.text.highlight.orEmpty())
+            }
+            BarButton(MaterialSymbols.Rounded.Share, MR.strings.book_share_quote) {
+                actions.shareQuote(annotation.id, color)
             }
             Box(modifier = Modifier.weight(1f))
             Button(onClick = { actions.updateAnnotation(annotation.id, color, note.text.toString()) }) {
