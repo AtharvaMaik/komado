@@ -37,8 +37,8 @@ android {
     defaultConfig {
         applicationId = "app.komado"
 
-        versionCode = 41
-        versionName = "0.21.5"
+        versionCode = 42
+        versionName = "0.21.6"
 
         buildConfigField("boolean", "TELEMETRY_INCLUDED", "${Config.includeTelemetry}")
         buildConfigField("boolean", "UPDATER_ENABLED", "${Config.updateRepository != null}")
