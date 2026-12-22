@@ -1,8 +1,7 @@
 name: Release
+# Needs the signing secrets, so it is started by hand on a version tag.
 on:
-  push:
-    tags:
-      - v*
+  workflow_dispatch:
 
 env:
   KOMADO_GITHUB_RELEASE: true
