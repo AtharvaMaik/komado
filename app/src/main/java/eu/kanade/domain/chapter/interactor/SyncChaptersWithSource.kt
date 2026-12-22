@@ -15,6 +15,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import tachiyomi.data.chapter.ChapterSanitizer
+import tachiyomi.domain.annotation.repository.BookAnnotationRepository
 import tachiyomi.domain.chapter.interactor.ShouldUpdateDbChapter
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.chapter.model.ChapterRemoteUpdate
@@ -35,6 +36,7 @@ class SyncChaptersWithSource(
     private val downloadManager: DownloadManager,
     private val downloadProvider: DownloadProvider,
     private val chapterRepository: ChapterRepository,
+    private val bookAnnotationRepository: BookAnnotationRepository,
     private val shouldUpdateDbChapter: ShouldUpdateDbChapter,
     private val updateManga: UpdateManga,
     private val getExcludedScanlators: GetExcludedScanlators,
@@ -162,7 +164,14 @@ class SyncChaptersWithSource(
             }
         }
 
-        val removedChapters = dbChapters.filterNot { it.url in sourceUrls }
+        val missingChapters = dbChapters.filterNot { it.url in sourceUrls }
+        val removedChapters = if (source.isLocal() && missingChapters.isNotEmpty()) {
+            // A missing file can come back, unlike the notes deleted with its chapter
+            val annotatedIds = bookAnnotationRepository.getByMangaIds(listOf(manga.id)).map { it.chapterId }.toSet()
+            missingChapters.filterNot { it.id in annotatedIds }
+        } else {
+            missingChapters
+        }
 
         // The source no longer lists these, so their queued downloads could only fail
         removedChapters.mapNotNull { downloadManager.getQueuedDownloadOrNull(it.id) }

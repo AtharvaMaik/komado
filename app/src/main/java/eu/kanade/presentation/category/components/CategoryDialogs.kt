@@ -1,6 +1,7 @@
 package eu.kanade.presentation.category.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -37,6 +38,7 @@ import tachiyomi.domain.category.model.Category
 import tachiyomi.domain.category.model.CategoryTree
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.padding
+import tachiyomi.presentation.core.i18n.pluralStringResource
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Composable
@@ -164,6 +166,7 @@ fun CategoryDeleteDialog(
     onDismissRequest: () -> Unit,
     onDelete: () -> Unit,
     category: String,
+    subFolderCount: Int,
 ) {
     AlertDialog(
         onDismissRequest = onDismissRequest,
@@ -184,7 +187,18 @@ fun CategoryDeleteDialog(
             Text(text = stringResource(MR.strings.delete_category))
         },
         text = {
-            Text(text = stringResource(MR.strings.delete_category_confirmation, category))
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(text = stringResource(MR.strings.delete_category_confirmation, category))
+                if (subFolderCount > 0) {
+                    Text(
+                        text = pluralStringResource(
+                            MR.plurals.delete_category_sub_folders,
+                            subFolderCount,
+                            subFolderCount,
+                        ),
+                    )
+                }
+            }
         },
     )
 }

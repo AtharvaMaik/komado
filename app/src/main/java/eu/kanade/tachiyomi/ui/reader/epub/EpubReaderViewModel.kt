@@ -308,6 +308,7 @@ class EpubReaderViewModel(
     }
 
     private fun recordPace() {
+        if (incognitoMode) return
         val shownAt = positionShownAt ?: return
         val pace = state.value.pace.add(shownAt.elapsedNow())
         preferences.pace.set(pace.serialize())

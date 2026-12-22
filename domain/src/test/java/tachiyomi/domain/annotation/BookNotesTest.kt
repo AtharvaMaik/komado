@@ -128,6 +128,14 @@ class BookNotesTest {
     }
 
     @Test
+    fun `markdown keeps code fences and indents in a note from swallowing the rest`() {
+        val groups = groupBookNotes(listOf(note(1, note = "~~~\n    indented")))
+        val markdown = exportBookNotes(groups, BookNotesFormat.MARKDOWN, "Bookmark")
+
+        markdown shouldContain "\n\\~\\~\\~\nindented"
+    }
+
+    @Test
     fun `text lists every book`() {
         val groups = groupBookNotes(
             listOf(

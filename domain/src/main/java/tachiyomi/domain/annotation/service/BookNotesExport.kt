@@ -61,10 +61,10 @@ private fun markdown(groups: List<BookNotesGroup>, bookmarkLabel: String): Strin
 
 /** Keeps text from a book or a note from turning into headings, links, emphasis or HTML. */
 private fun String.escapeMarkdown(): String {
-    val escaped = replace(Regex("""[\\`*_\[\]<>|]"""), """\\$0""")
-    return escaped.replace(Regex("""^(\s*)([#+\-=]|\d+(?=[.)]))""")) { match ->
-        val (indent, marker) = match.destructured
-        if (marker.first().isDigit()) match.value + "\\" else "$indent\\$marker"
+    // An indented line would turn into a code block
+    val escaped = trimStart().replace(Regex("""[\\`*_\[\]<>|~]"""), """\\$0""")
+    return escaped.replace(Regex("""^([#+\-=]|\d+(?=[.)]))""")) { match ->
+        if (match.value.first().isDigit()) match.value + "\\" else "\\" + match.value
     }
 }
 

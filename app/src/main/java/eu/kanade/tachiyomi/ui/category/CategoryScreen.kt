@@ -82,6 +82,7 @@ fun CategoryScreen() {
                 onDismissRequest = viewModel::dismissDialog,
                 onDelete = { viewModel.deleteCategory(dialog.category.id) },
                 category = dialog.category.name,
+                subFolderCount = successState.tree.descendantIds(dialog.category.id).size,
             )
         }
     }

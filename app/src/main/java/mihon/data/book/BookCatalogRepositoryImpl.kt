@@ -50,8 +50,20 @@ class BookCatalogRepositoryImpl(
     private val json: Json,
 ) : BookCatalogRepository {
 
-    private val addedCatalogs: Preference<List<BookCatalog>> = preferenceStore.getObjectFromString(
-        key = "book_catalogs",
+    // Private because some servers put a key in the address
+    private val addedCatalogs = catalogs(Preference.privateKey("book_catalogs"))
+
+    init {
+        // Where they were before, and where a backup from then puts them
+        val exposed = catalogs("book_catalogs")
+        if (exposed.isSet()) {
+            addedCatalogs.getAndSet { current -> (current + exposed.get()).distinctBy { it.id } }
+            exposed.delete()
+        }
+    }
+
+    private fun catalogs(key: String): Preference<List<BookCatalog>> = preferenceStore.getObjectFromString(
+        key = key,
         defaultValue = emptyList(),
         serializer = { json.encodeToString(it) },
         deserializer = { json.decodeFromString<List<BookCatalog>>(it) },

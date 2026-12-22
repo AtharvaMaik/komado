@@ -18,6 +18,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -125,8 +126,9 @@ class BookNotesViewModel(
     }
 
     /** The file name and text of an export, which takes all of a book's notes whatever is being filtered. */
-    private fun content(chapterId: Long?, format: BookNotesFormat): Pair<String, String> {
-        val groups = state.value.groups.filter { chapterId == null || it.chapterId == chapterId }
+    private suspend fun content(chapterId: Long?, format: BookNotesFormat): Pair<String, String> {
+        // Picking where to save can outlive the app, which then starts without the notes
+        val groups = state.first { !it.loading }.groups.filter { chapterId == null || it.chapterId == chapterId }
         check(groups.isNotEmpty()) { "Nothing to export" }
         val title = groups.singleOrNull()?.title.takeIf { chapterId != null }
             ?: context.stringResource(MR.strings.book_notes_title)

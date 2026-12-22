@@ -11,6 +11,8 @@ import io.mockk.mockk
 import io.mockk.slot
 import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
+import tachiyomi.domain.annotation.model.BookAnnotation
+import tachiyomi.domain.annotation.repository.BookAnnotationRepository
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.chapter.repository.ChapterRepository
 import tachiyomi.domain.manga.model.Manga
@@ -19,6 +21,7 @@ import tachiyomi.source.local.LocalSource
 class SyncRenamedFilesTest {
 
     private val repository = mockk<ChapterRepository>(relaxed = true)
+    private val annotations = mockk<BookAnnotationRepository> { coEvery { getByMangaIds(any()) } returns emptyList() }
     private val source = mockk<Source> { every { id } returns LocalSource.ID }
     private val manga = Manga.create().copy(id = 1, title = "Shelf", source = LocalSource.ID)
     private val removed = slot<List<Long>>()
@@ -27,6 +30,7 @@ class SyncRenamedFilesTest {
         downloadManager = mockk(relaxed = true) { every { getQueuedDownloadOrNull(any()) } returns null },
         downloadProvider = mockk(relaxed = true) { every { isChapterDirNameChanged(any(), any()) } returns false },
         chapterRepository = repository,
+        bookAnnotationRepository = annotations,
         shouldUpdateDbChapter = mockk { coEvery { await(any(), any()) } returns false },
         updateManga = mockk(relaxed = true),
         getExcludedScanlators = mockk { coEvery { await(any<Long>()) } returns emptySet() },
@@ -64,6 +68,16 @@ class SyncRenamedFilesTest {
             listed = listOf(listed("Shelf/b.epub", "Another Story")),
         ) shouldContainExactly listOf(1L)
         coVerify(exactly = 0) { repository.updateUrl(any(), any()) }
+    }
+
+    @Test
+    fun `a missing book with notes keeps its chapter`() {
+        val note = mockk<BookAnnotation> { every { chapterId } returns 1 }
+        coEvery { annotations.getByMangaIds(listOf(1)) } returns listOf(note)
+        sync(
+            stored = listOf(stored(1, "Shelf/a.epub", "The Lantern Coast"), stored(2, "Shelf/b.epub", "Other")),
+            listed = listOf(listed("Shelf/c.epub", "Another Story")),
+        ) shouldContainExactly listOf(2L)
     }
 
     @Test

@@ -163,4 +163,8 @@
         <item quantity="one">%1$d entry</item>
         <item quantity="other">%1$d entries</item>
     </plurals>
+    <plurals name="delete_category_sub_folders">
+        <item quantity="one">The folder inside it is deleted too. Entries stay in your library.</item>
+        <item quantity="other">The %1$d folders inside it are deleted too. Entries stay in your library.</item>
+    </plurals>
 </resources>
