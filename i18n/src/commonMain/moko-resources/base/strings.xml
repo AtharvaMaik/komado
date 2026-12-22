@@ -880,7 +880,7 @@
     <string name="book_corner_pages_left">Pages left</string>
     <string name="book_corner_time_left">Time left</string>
     <string name="book_tab_text">Text</string>
-    <string name="book_tab_colors">Colours</string>
+    <string name="book_tab_colors">Colors</string>
     <string name="book_appearance">Appearance</string>
     <string name="book_reset">Reset to defaults</string>
     <string name="book_own_styling">Use the book\'s own styling</string>
@@ -896,8 +896,8 @@
     <string name="book_animation_slide">Slide</string>
     <string name="book_animation_none">None</string>
     <string name="book_volume_keys">Volume keys turn pages</string>
-    <string name="book_text_color">Text colour</string>
-    <string name="book_page_color">Page colour</string>
+    <string name="book_text_color">Text color</string>
+    <string name="book_page_color">Page color</string>
     <string name="book_match_system">Match system light and dark</string>
     <string name="book_light_theme">When the system is light</string>
     <string name="book_dark_theme">When the system is dark</string>
@@ -906,7 +906,7 @@
     <string name="book_fix">Fix</string>
     <string name="book_shade">Shade</string>
     <string name="book_hue">Hue</string>
-    <string name="book_hex">Colour code</string>
+    <string name="book_hex">Color code</string>
     <string name="book_preview">The lamps came on one harbour at a time.</string>
     <string name="book_progress">Reading progress</string>
     <string name="book_left">%1$s left</string>
