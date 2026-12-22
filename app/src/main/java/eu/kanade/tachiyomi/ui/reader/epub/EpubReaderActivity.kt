@@ -413,6 +413,16 @@ class EpubReaderActivity : BaseActivity() {
                 assets.boldItalic?.let { face(it, FontStyle.ITALIC, FontWeight.BOLD) }
             }
         }
+        // One file each, which the web view slants and thickens by itself
+        viewModel.state.value.customFonts.forEach { font ->
+            configuration.addFontFamilyDeclaration(font.family) {
+                addFontFace {
+                    addSource(font.url)
+                    setFontStyle(FontStyle.NORMAL)
+                    setFontWeight(FontWeight.NORMAL)
+                }
+            }
+        }
         return configuration
     }
 

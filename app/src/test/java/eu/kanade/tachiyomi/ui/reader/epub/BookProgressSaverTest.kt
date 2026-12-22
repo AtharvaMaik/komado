@@ -19,6 +19,8 @@ import tachiyomi.domain.chapter.interactor.GetChapter
 import tachiyomi.domain.chapter.interactor.UpdateChapter
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.chapter.model.ChapterUpdate
+import tachiyomi.domain.reading.interactor.RecordBookReadingSession
+import kotlin.time.Duration.Companion.minutes
 
 class BookProgressSaverTest {
 
@@ -28,6 +30,8 @@ class BookProgressSaverTest {
     private val getChapter = mockk<GetChapter> { coEvery { await(1) } answers { stored } }
     private val trackChapter = mockk<TrackChapter>(relaxed = true)
     private val trackPreferences = mockk<TrackPreferences> { every { autoUpdateTrack.get() } returns true }
+
+    private val recordBookReadingSession = mockk<RecordBookReadingSession>(relaxed = true)
 
     private fun saver(untilWritten: CompletableDeferred<Unit> = writing) = BookProgressSaver(
         context = mockk(),
@@ -44,6 +48,7 @@ class BookProgressSaverTest {
             }
         },
         upsertHistory = mockk(relaxed = true),
+        recordBookReadingSession = recordBookReadingSession,
         trackChapter = trackChapter,
         trackPreferences = trackPreferences,
     )
@@ -82,6 +87,14 @@ class BookProgressSaverTest {
         untilWritten.complete(Unit)
         job.cancelAndJoin()
         stored.lastPageRead shouldBe 40
+    }
+
+    @Test
+    fun `time in the book counts towards its statistics with the pages turned`() = runBlocking {
+        saver().recordHistory(1, 10.minutes, positionsRead = 12)
+        saver().recordHistory(1, 20.minutes)
+        coVerify(exactly = 1) { recordBookReadingSession.await(1, any(), 10.minutes, 12) }
+        coVerify(exactly = 1) { recordBookReadingSession.await(1, any(), 20.minutes, 0) }
     }
 
     @Test

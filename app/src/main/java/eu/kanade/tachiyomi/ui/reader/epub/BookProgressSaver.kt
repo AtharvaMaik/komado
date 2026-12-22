@@ -18,6 +18,7 @@ import tachiyomi.domain.chapter.interactor.UpdateChapter
 import tachiyomi.domain.chapter.model.ChapterUpdate
 import tachiyomi.domain.history.interactor.UpsertHistory
 import tachiyomi.domain.history.model.HistoryUpdate
+import tachiyomi.domain.reading.interactor.RecordBookReadingSession
 import kotlin.math.roundToInt
 import kotlin.time.Clock
 import kotlin.time.Duration
@@ -34,6 +35,7 @@ class BookProgressSaver(
     private val getChapter: GetChapter,
     private val updateChapter: UpdateChapter,
     private val upsertHistory: UpsertHistory,
+    private val recordBookReadingSession: RecordBookReadingSession,
     private val trackChapter: TrackChapter,
     private val trackPreferences: TrackPreferences,
 ) {
@@ -72,9 +74,12 @@ class BookProgressSaver(
         }
     }
 
-    suspend fun recordHistory(chapterId: Long, readFor: Duration) {
+    /** Records time spent in the book, with the [positionsRead] by turning pages, which listening doesn't. */
+    suspend fun recordHistory(chapterId: Long, readFor: Duration, positionsRead: Int = 0) {
         withContext(NonCancellable) {
-            upsertHistory.await(HistoryUpdate(chapterId, Clock.System.now(), readFor.inWholeMilliseconds))
+            val now = Clock.System.now()
+            upsertHistory.await(HistoryUpdate(chapterId, now, readFor.inWholeMilliseconds))
+            recordBookReadingSession.await(chapterId, now - readFor, readFor, positionsRead)
         }
     }
 

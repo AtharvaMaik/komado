@@ -13,6 +13,7 @@ import org.readium.r2.shared.util.mediatype.MediaType
 import org.readium.r2.shared.util.toAbsoluteUrl
 import org.readium.r2.streamer.PublicationOpener
 import org.readium.r2.streamer.parser.DefaultPublicationParser
+import tachiyomi.domain.font.model.CustomFont
 import java.io.IOException
 
 /**
@@ -24,9 +25,9 @@ class EpubPublicationOpener(
 ) {
 
     /**
-     * Opens the epub [file]. The caller closes the returned publication.
+     * Opens the epub [file], whose pages can also use [fonts]. The caller closes the returned publication.
      */
-    suspend fun open(file: UniFile): Publication = withContext(Dispatchers.IO) {
+    suspend fun open(file: UniFile, fonts: List<CustomFont> = emptyList()): Publication = withContext(Dispatchers.IO) {
         val url = file.uri.toAbsoluteUrl() ?: error("Invalid book location ${file.uri}")
         val httpClient = DefaultHttpClient()
         val assetRetriever = AssetRetriever(context.contentResolver, httpClient)
@@ -35,7 +36,12 @@ class EpubPublicationOpener(
         )
         val asset = assetRetriever.retrieve(url, MediaType.EPUB)
             .getOrElse { throw IOException(it.message) }
-        publicationOpener.open(asset, allowUserInteraction = false)
+        publicationOpener
+            .open(
+                asset = asset,
+                allowUserInteraction = false,
+                onCreatePublication = { container = ContainerWithFonts(container, fonts) },
+            )
             .getOrElse {
                 asset.close()
                 throw IOException(it.message)

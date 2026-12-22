@@ -37,6 +37,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import logcat.LogPriority
 import mihon.core.metro.AppCoroutineScope
+import mihon.feature.books.notes.EXTRA_BOOK_LOCATOR
 import org.json.JSONObject
 import org.readium.r2.navigator.epub.EpubPreferences
 import org.readium.r2.shared.ExperimentalReadiumApi
@@ -55,6 +56,8 @@ import tachiyomi.domain.chapter.interactor.GetChapter
 import tachiyomi.domain.chapter.interactor.GetChaptersByMangaId
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.chapter.service.getChapterSort
+import tachiyomi.domain.font.interactor.GetCustomFonts
+import tachiyomi.domain.font.model.CustomFont
 import tachiyomi.domain.manga.interactor.GetManga
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.source.local.LocalSource
@@ -80,6 +83,7 @@ class EpubReaderViewModel(
     private val saver: BookProgressSaver,
     private val readAloudPlayer: ReadAloudPlayer,
     private val getIncognitoState: GetIncognitoState,
+    private val getCustomFonts: GetCustomFonts,
     private val getBookAnnotations: GetBookAnnotations,
     private val insertBookAnnotation: InsertBookAnnotation,
     private val updateBookAnnotation: UpdateBookAnnotation,
@@ -103,6 +107,13 @@ class EpubReaderViewModel(
     private val mangaId = savedState.get<Long>(EXTRA_MANGA) ?: -1L
     private val chapterId = savedState.get<Long>(EXTRA_CHAPTER) ?: -1L
 
+    /** A note to open the book at, only the first time, as the reader can move on from there. */
+    private val openAt = savedState.remove<String>(EXTRA_BOOK_LOCATOR)
+
+    /** Whether the book was opened at a note and no page turned since, which keeps the place being read. */
+    private var onlyLooking = openAt != null
+    private var showingNote = openAt != null
+
     val hasValidArgs = mangaId != -1L && chapterId != -1L
 
     private val mutableState = MutableStateFlow(State(pace = ReadingPace.parse(preferences.pace.get())))
@@ -118,6 +129,9 @@ class EpubReaderViewModel(
 
     private var incognitoMode = false
     private var readStartTime: Instant? = null
+
+    /** The pages turned since [readStartTime]. */
+    private var positionsRead = 0
     private var pendingProgressSave: Job? = null
     private var searchJob: Job? = null
     private var searchHighlightJob: Job? = null
@@ -178,8 +192,10 @@ class EpubReaderViewModel(
         incognitoMode = getIncognitoState.await(manga.source)
         val format = localSource.getFormat(chapter.toSChapter())
         val file = (format as? Format.Epub)?.file ?: error("${chapter.url} is not an epub")
-        val publication = publicationOpener.open(file)
-        val initialLocator = getInitialLocator(chapter, publication)
+        val customFonts = getCustomFonts.subscribe().first()
+        val publication = publicationOpener.open(file, customFonts)
+        val placeRead = getInitialLocator(chapter, publication)
+        val note = openAt?.let { Locator.fromJSON(JSONObject(it)) }
         val positions = publication.positionsByReadingOrder()
         places = positions.map { resource ->
             resource.map { BookPlace(it.locations.position ?: 1, it.locations.totalProgression ?: 0.0) }
@@ -189,7 +205,9 @@ class EpubReaderViewModel(
                 manga = manga,
                 chapter = chapter,
                 publication = publication,
-                locator = initialLocator,
+                locator = note ?: placeRead,
+                jumpOrigin = placeRead.takeIf { note != null },
+                customFonts = customFonts,
                 positionCount = positions.sumOf { resource -> resource.size },
                 chapters = bookChapters(publication, positions),
             )
@@ -243,10 +261,15 @@ class EpubReaderViewModel(
     fun currentEpubPreferences(): EpubPreferences = toEpubPreferences(device.value)
 
     private fun toEpubPreferences(current: Device): EpubPreferences {
-        return preferences.toEpubPreferences(current.systemDark, current.landscape)
+        return preferences.toEpubPreferences(current.systemDark, current.landscape, state.value.customFonts)
     }
 
     fun onLocatorChange(locator: Locator) {
+        if (showingNote) {
+            // The note coming on screen isn't a turned page
+            showingNote = false
+            jumpSettlesAt = TimeSource.Monotonic.markNow() + JUMP_SETTLE_TIME
+        }
         val previousPosition = state.value.position
         val position = locator.locations.position ?: previousPosition
         val jumping = jumpSettlesAt?.hasPassedNow() == false
@@ -258,7 +281,12 @@ class EpubReaderViewModel(
             positionShownAt = TimeSource.Monotonic.markNow()
         }
         val turnedPage = !jumping && position != previousPosition
-        if (turnedPage) onlyJumped = false
+        if (turnedPage) {
+            onlyJumped = false
+            onlyLooking = false
+            // Further than this, a link was followed
+            if (!aloud && position - previousPosition in 1..MAX_PAGE_STEP) positionsRead += position - previousPosition
+        }
         mutableState.update {
             it.copy(
                 locator = locator,
@@ -269,7 +297,7 @@ class EpubReaderViewModel(
             )
         }
         // While it reads aloud, the sentence is the position and the player saves it
-        if (incognitoMode || aloud) return
+        if (incognitoMode || aloud || onlyLooking) return
         positionReadAloud = false
         preferences.locator(chapterId).set(locator.toJSON().toString())
         pendingProgressSave?.cancel()
@@ -294,6 +322,7 @@ class EpubReaderViewModel(
     private fun jump(locator: Locator) {
         jumpSettlesAt = TimeSource.Monotonic.markNow() + JUMP_SETTLE_TIME
         onlyJumped = true
+        onlyLooking = false
         interruptPace()
         commandChannel.trySend(Command.Go(locator))
     }
@@ -543,14 +572,16 @@ class EpubReaderViewModel(
 
     private fun recordReadTime() {
         val since = readStartTime ?: return
+        val positions = positionsRead
         readStartTime = null
+        positionsRead = 0
         if (incognitoMode) return
         val duration = Clock.System.now() - since
-        appScope.launch(Dispatchers.Main.immediate) { saver.recordHistory(chapterId, duration) }
+        appScope.launch(Dispatchers.Main.immediate) { saver.recordHistory(chapterId, duration, positions) }
     }
 
     private suspend fun saveProgress() {
-        if (incognitoMode || positionReadAloud) return
+        if (incognitoMode || positionReadAloud || onlyLooking) return
         val current = state.value
         val totalProgression = current.locator?.locations?.totalProgression ?: return
         saver.save(mangaId, chapterId, totalProgression, current.atEnd, canFinish = !onlyJumped)
@@ -566,6 +597,7 @@ class EpubReaderViewModel(
         }
         if (playing) {
             positionReadAloud = true
+            onlyLooking = false
             pendingProgressSave?.cancel()
         }
         if (playing && !wasPlaying) recordReadTime()
@@ -719,6 +751,8 @@ class EpubReaderViewModel(
         /** Where the reading ruler was last put, or null for the top of the page. */
         val rulerY: Float? = null,
         val brightnessShown: Int? = null,
+        /** The reader's own fonts, as they were when the book was opened. */
+        val customFonts: List<CustomFont> = emptyList(),
     ) {
         val progress: Float
             get() = locator?.locations?.totalProgression?.toFloat() ?: 0f
@@ -786,6 +820,9 @@ class EpubReaderViewModel(
         const val EXTRA_CHAPTER = "chapter"
 
         private const val MAX_SEARCH_RESULTS = 500
+
+        /** The positions a page can cover, such as with small text or two columns. */
+        private const val MAX_PAGE_STEP = 5
         private val PROGRESS_SAVE_DELAY = 1.seconds
         private val JUMP_SETTLE_TIME = 1500.milliseconds
         private val SEARCH_DEBOUNCE = 300.milliseconds

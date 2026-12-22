@@ -79,6 +79,7 @@ import mihon.icons.materialsymbols.rounded.Add
 import mihon.icons.materialsymbols.rounded.Palette
 import mihon.icons.materialsymbols.rounded.Remove
 import tachiyomi.core.common.preference.Preference
+import tachiyomi.domain.font.model.CustomFont
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.SegmentedControl
 import tachiyomi.presentation.core.i18n.stringResource
@@ -98,6 +99,7 @@ internal enum class PickedColor { TEXT, PAGE }
 @Composable
 internal fun AppearancePanel(
     preferences: EpubReaderPreferences,
+    customFonts: List<CustomFont> = emptyList(),
     initialTab: AppearanceTab = AppearanceTab.TEXT,
     initialPicking: PickedColor? = null,
 ) {
@@ -130,7 +132,7 @@ internal fun AppearancePanel(
             .padding(bottom = 16.dp),
     ) {
         when (tab) {
-            AppearanceTab.TEXT -> TextSettings(preferences)
+            AppearanceTab.TEXT -> TextSettings(preferences, customFonts)
             AppearanceTab.LAYOUT -> LayoutSettings(preferences)
             AppearanceTab.COLORS -> ColorSettings(preferences, onPick = { picking = it })
         }
@@ -150,9 +152,10 @@ internal fun AppearancePanel(
 }
 
 @Composable
-private fun TextSettings(preferences: EpubReaderPreferences) {
+private fun TextSettings(preferences: EpubReaderPreferences, customFonts: List<CustomFont>) {
     val fontSize by preferences.fontSize.collectAsState()
     val font by preferences.font.collectAsState()
+    val customFont by preferences.customFont.collectAsState()
     val weight by preferences.fontWeight.collectAsState()
     val align by preferences.textAlign.collectAsState()
     val hyphens by preferences.hyphens.collectAsState()
@@ -162,7 +165,16 @@ private fun TextSettings(preferences: EpubReaderPreferences) {
         size = fontSize,
         onChange = { preferences.fontSize.set(it.coerceIn(EpubReaderPreferences.FONT_SIZES)) },
     )
-    FontCards(selected = font, onSelect = preferences.font::set)
+    FontCards(
+        selected = font,
+        onSelect = {
+            preferences.customFont.delete()
+            preferences.font.set(it)
+        },
+        customFonts = customFonts,
+        selectedCustom = customFonts.find { it.id == customFont },
+        onSelectCustom = { preferences.customFont.set(it.id) },
+    )
 
     PanelLabel(stringResource(MR.strings.book_weight))
     Choices(BookWeight.entries, weight, { stringResource(it.titleRes) }, preferences.fontWeight::set)
@@ -294,7 +306,13 @@ private fun StepButton(
 
 /** The fonts, each shown in its own typeface. */
 @Composable
-private fun FontCards(selected: BookFont, onSelect: (BookFont) -> Unit) {
+private fun FontCards(
+    selected: BookFont,
+    onSelect: (BookFont) -> Unit,
+    customFonts: List<CustomFont>,
+    selectedCustom: CustomFont?,
+    onSelectCustom: (CustomFont) -> Unit,
+) {
     val assets = LocalContext.current.assets
     val typefaces = remember {
         BookFont.entries.associateWith { font ->
@@ -309,36 +327,57 @@ private fun FontCards(selected: BookFont, onSelect: (BookFont) -> Unit) {
             }
         }
     }
+    val customTypefaces = remember(customFonts) { customFonts.associate { it.id to FontFamily(Font(it.file)) } }
     val listState = rememberLazyListState()
-    LaunchedEffect(Unit) { listState.scrollToItem((selected.ordinal - 1).coerceAtLeast(0)) }
+    LaunchedEffect(Unit) {
+        val index = selectedCustom?.let { customFonts.indexOf(it) } ?: (customFonts.size + selected.ordinal)
+        listState.scrollToItem((index - 1).coerceAtLeast(0))
+    }
     LazyRow(
         state = listState,
         contentPadding = PaddingValues(horizontal = PanelInset, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        items(BookFont.entries, key = { it.name }) { font ->
-            val isSelected = font == selected
-            Column(
-                modifier = Modifier
-                    .size(width = 92.dp, height = 76.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    .border(selectionBorder(isSelected), RoundedCornerShape(16.dp))
-                    .selectable(selected = isSelected, role = Role.RadioButton) { onSelect(font) }
-                    .padding(horizontal = 6.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Text(text = "Aa", fontSize = 24.sp, lineHeight = 30.sp, fontFamily = typefaces[font], maxLines = 1)
-                Text(
-                    text = stringResource(font.titleRes),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+        items(customFonts, key = { it.id }) { font ->
+            FontCard(
+                name = font.name,
+                typeface = customTypefaces[font.id],
+                selected = font == selectedCustom,
+                onClick = { onSelectCustom(font) },
+            )
         }
+        items(BookFont.entries, key = { it.name }) { font ->
+            FontCard(
+                name = stringResource(font.titleRes),
+                typeface = typefaces[font],
+                selected = selectedCustom == null && font == selected,
+                onClick = { onSelect(font) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun FontCard(name: String, typeface: FontFamily?, selected: Boolean, onClick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .size(width = 92.dp, height = 76.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .border(selectionBorder(selected), RoundedCornerShape(16.dp))
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Text(text = "Aa", fontSize = 24.sp, lineHeight = 30.sp, fontFamily = typeface, maxLines = 1)
+        Text(
+            text = name,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

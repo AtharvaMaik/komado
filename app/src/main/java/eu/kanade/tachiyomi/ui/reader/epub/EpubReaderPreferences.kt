@@ -17,6 +17,7 @@ import org.readium.r2.shared.ExperimentalReadiumApi
 import tachiyomi.core.common.preference.Preference
 import tachiyomi.core.common.preference.PreferenceStore
 import tachiyomi.core.common.preference.getEnum
+import tachiyomi.domain.font.model.CustomFont
 import org.readium.r2.navigator.preferences.Theme as ReadiumTheme
 
 @OptIn(ExperimentalReadiumApi::class)
@@ -32,6 +33,9 @@ class EpubReaderPreferences(
     val fontSize: Preference<Int> = preferenceStore.getInt("pref_book_font_size", 10)
 
     val font: Preference<BookFont> = preferenceStore.getEnum("pref_book_font", BookFont.ORIGINAL)
+
+    /** The id of the reader's own font to use instead of [font], as long as it's still there. */
+    val customFont: Preference<String> = preferenceStore.getString("pref_book_custom_font", "")
 
     val fontWeight: Preference<BookWeight> = preferenceStore.getEnum("pref_book_font_weight", BookWeight.REGULAR)
 
@@ -126,9 +130,9 @@ class EpubReaderPreferences(
     /** Changes each time a setting that affects how the book is drawn does. */
     fun changes(): Flow<Unit> = combine(
         listOf(
-            fontSize, font, fontWeight, lineHeight, letterSpacing, wordSpacing, paragraphSpacing, paragraphIndent,
-            textAlign, hyphens, publisherStyles, scroll, pageAnimation, columns, margins, theme, customText,
-            customPage, matchSystem, lightTheme, darkTheme, dimImages,
+            fontSize, font, customFont, fontWeight, lineHeight, letterSpacing, wordSpacing, paragraphSpacing,
+            paragraphIndent, textAlign, hyphens, publisherStyles, scroll, pageAnimation, columns, margins, theme,
+            customText, customPage, matchSystem, lightTheme, darkTheme, dimImages,
         ).map { preference -> preference.changes().map { } } + readerPreferences.readerTheme.changes().map { },
     ) { }
 
@@ -183,8 +187,8 @@ class EpubReaderPreferences(
 
     fun resetText() {
         listOf(
-            fontSize, font, fontWeight, lineHeight, letterSpacing, wordSpacing, paragraphSpacing, paragraphIndent,
-            textAlign, hyphens, publisherStyles,
+            fontSize, font, customFont, fontWeight, lineHeight, letterSpacing, wordSpacing, paragraphSpacing,
+            paragraphIndent, textAlign, hyphens, publisherStyles,
         ).forEach { it.delete() }
     }
 
@@ -200,7 +204,11 @@ class EpubReaderPreferences(
         ).forEach { it.delete() }
     }
 
-    fun toEpubPreferences(systemDark: Boolean, landscape: Boolean): EpubPreferences {
+    fun toEpubPreferences(
+        systemDark: Boolean,
+        landscape: Boolean,
+        customFonts: List<CustomFont>,
+    ): EpubPreferences {
         val publisherStylesOn = publisherStyles.get()
         val colors = colors(systemDark)
         val advanced = !publisherStylesOn
@@ -209,7 +217,7 @@ class EpubReaderPreferences(
             textColor = Color(colors.text),
             theme = if (colors.isDark) ReadiumTheme.DARK else ReadiumTheme.LIGHT,
             imageFilter = ImageFilter.DARKEN.takeIf { colors.isDark && dimImages.get() },
-            fontFamily = font.get().family,
+            fontFamily = customFonts.find { it.id == customFont.get() }?.family ?: font.get().family,
             fontSize = fontSize.get() / 10.0,
             fontWeight = fontWeight.get().value,
             lineHeight = (lineHeight.get() / 10.0).takeIf { advanced },

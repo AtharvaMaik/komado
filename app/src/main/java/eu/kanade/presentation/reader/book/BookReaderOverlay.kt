@@ -165,7 +165,7 @@ fun BookReaderOverlay(
                 heightFraction = 0.54f,
                 scrim = false,
             ) {
-                AppearancePanel(preferences)
+                AppearancePanel(preferences, state.customFonts)
             }
             ReaderPanel(
                 visible = panel == Panel.CONTENTS,
