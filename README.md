@@ -42,7 +42,7 @@ Turn it on at the top of the **More** tab. It works with every reading mode.
 
 - Right to left, left to right, vertical and long strip
 - Auto scroll, with its speed in the reader's menu
-- Sources as extensions, which you add yourself
+- Extensions made for Mihon, old and new, from the stores you add
 - Chapters to download, or your own files
 - Progress kept in step with your tracker
 
