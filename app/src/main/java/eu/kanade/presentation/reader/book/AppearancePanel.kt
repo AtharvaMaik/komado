@@ -563,6 +563,7 @@ private fun ColorSettings(preferences: EpubReaderPreferences, onPick: (PickedCol
     val lightTheme by preferences.lightTheme.collectAsState()
     val darkTheme by preferences.darkTheme.collectAsState()
     val dimImages by preferences.dimImages.collectAsState()
+    val eveningWarmth by preferences.eveningWarmth.collectAsState()
     val edgeBrightness by preferences.edgeBrightness.collectAsState()
     val rulerLines by preferences.rulerLines.collectAsState()
 
@@ -584,6 +585,7 @@ private fun ColorSettings(preferences: EpubReaderPreferences, onPick: (PickedCol
     PreferenceSlider(preferences, preferences.warmth, warmth, 0..100, changesStyle = false) {
         if (it == 0) off else "$it%"
     }
+    SwitchRow(stringResource(MR.strings.book_evening_warmth), eveningWarmth, preferences.eveningWarmth::set)
 
     ColorRow(stringResource(MR.strings.book_text_color), colors.text) { onPick(PickedColor.TEXT) }
     ColorRow(stringResource(MR.strings.book_page_color), colors.page) { onPick(PickedColor.PAGE) }

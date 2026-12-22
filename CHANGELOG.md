@@ -13,6 +13,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - See how to read the first time you open a manga, a manhwa or a book. Settings → Reader shows it again
 - Get a reminder of what you read last when you come back to a book after two days or more
 - Share a highlight as a picture, set in the font and colors of the book
+- Have the page of a book warm up by itself in the evening, from the colors in its Aa menu
 
 ### Changed
 - Books start with smaller text. If you picked a size yourself, it stays

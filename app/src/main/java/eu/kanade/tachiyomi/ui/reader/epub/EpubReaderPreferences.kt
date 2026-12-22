@@ -110,6 +110,9 @@ class EpubReaderPreferences(
     /** How strongly the page is warmed, as a percentage. */
     val warmth: Preference<Int> = preferenceStore.getInt("pref_book_warmth", 0)
 
+    /** Whether the page warms up by itself in the evening, unless [warmth] already makes it warmer. */
+    val eveningWarmth: Preference<Boolean> = preferenceStore.getBoolean("pref_book_evening_warmth", false)
+
     /** Whether dragging along the left edge of the page changes the brightness. */
     val edgeBrightness: Preference<Boolean> = preferenceStore.getBoolean("pref_book_edge_brightness", false)
 
@@ -207,7 +210,7 @@ class EpubReaderPreferences(
     fun resetColors() {
         listOf(
             theme, customText, customPage, matchSystem, lightTheme, darkTheme, dimImages, brightness, warmth,
-            edgeBrightness, rulerLines,
+            eveningWarmth, edgeBrightness, rulerLines,
         ).forEach { it.delete() }
     }
 

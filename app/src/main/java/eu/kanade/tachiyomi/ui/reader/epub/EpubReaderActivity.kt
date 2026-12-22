@@ -38,7 +38,9 @@ import eu.kanade.tachiyomi.util.system.toShareIntent
 import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.view.setComposeContent
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
@@ -49,9 +51,12 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import logcat.LogPriority
 import mihon.app.di.AppGraph
 import mihon.core.metro.metroGraph
@@ -76,6 +81,7 @@ import java.io.IOException
 import kotlin.math.roundToInt
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -104,6 +110,7 @@ class EpubReaderActivity : BaseActivity() {
         private val JUMP_DELAY = 600.milliseconds
 
         private val LOAD_TIMEOUT = 10.seconds
+        private val WARMTH_INTERVAL = 1.minutes
 
         /** How often the book is laid out again while a setting is dragged. */
         private val LAYOUT_INTERVAL = 80.milliseconds
@@ -228,7 +235,7 @@ class EpubReaderActivity : BaseActivity() {
             onDecided = { navigator?.let { viewModel.onLocatorChange(it.currentLocator.value) } },
         )
         val warmth = View(this).apply { visibility = View.GONE }
-        preferences.warmth.changes()
+        combine(preferences.warmth.changes(), automaticWarmth(), ::maxOf)
             .conflate()
             .onEach {
                 warmth.setWarmth(it)
@@ -241,6 +248,16 @@ class EpubReaderActivity : BaseActivity() {
             addView(warmth)
             padPage(this, navigatorContainer)
         }
+    }
+
+    /** The warmth for the time of day, or none when that's off. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun automaticWarmth(): Flow<Int> = preferences.eveningWarmth.changes().transformLatest { isOn ->
+        while (isOn) {
+            emit(eveningWarmth(Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time))
+            delay(WARMTH_INTERVAL)
+        }
+        emit(0)
     }
 
     private fun onTouchPage() {
