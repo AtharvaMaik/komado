@@ -5,7 +5,9 @@ import org.gradle.api.Project
 interface BuildConfig {
     val includeTelemetry: Boolean
     val uploadCrashlyticsMapping: Boolean
-    val enableUpdater: Boolean
+
+    /** The GitHub repository, as `owner/name`, whose releases the app offers as updates. Without one it never checks. */
+    val updateRepository: String?
     val includeDependencyInfo: Boolean
 }
 
@@ -24,13 +26,11 @@ val Project.Config: BuildConfig get() = object : BuildConfig {
         }
         ?: Distribution.LOCAL
 
-    override val includeTelemetry: Boolean = project.flag("include-telemetry")
-        ?: (distribution == Distribution.CI || distribution == Distribution.GITHUB)
+    override val includeTelemetry: Boolean = project.flag("include-telemetry") ?: false
 
     override val uploadCrashlyticsMapping: Boolean = includeTelemetry && (distribution == Distribution.GITHUB)
 
-    override val enableUpdater: Boolean = project.flag("enable-updater")
-        ?: (distribution != Distribution.LOCAL)
+    override val updateRepository: String? = project.providers.gradleProperty("update-repo").orNull
 
     override val includeDependencyInfo: Boolean = project.flag("include-dependency-info") ?: false
 }
