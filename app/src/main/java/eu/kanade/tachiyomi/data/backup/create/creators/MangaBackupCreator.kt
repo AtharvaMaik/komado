@@ -6,18 +6,23 @@ import eu.kanade.tachiyomi.data.backup.models.BackupExternalLink
 import eu.kanade.tachiyomi.data.backup.models.BackupExtraInfo
 import eu.kanade.tachiyomi.data.backup.models.BackupHistory
 import eu.kanade.tachiyomi.data.backup.models.BackupManga
+import eu.kanade.tachiyomi.data.backup.models.toBackupBookAnnotation
+import eu.kanade.tachiyomi.data.backup.models.toBackupBookSession
 import eu.kanade.tachiyomi.data.backup.models.toBackupChapter
 import eu.kanade.tachiyomi.data.backup.models.toBackupTracking
+import eu.kanade.tachiyomi.ui.reader.epub.EpubReaderPreferences
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import mihon.core.common.extensions.toByteArray
 import mihon.core.common.extensions.toEpochMillisOrZero
+import tachiyomi.domain.annotation.repository.BookAnnotationRepository
 import tachiyomi.domain.category.repository.CategoryRepository
 import tachiyomi.domain.chapter.repository.ChapterRepository
 import tachiyomi.domain.history.repository.HistoryRepository
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.domain.manga.repository.MangaRepository
+import tachiyomi.domain.reading.repository.BookReadingSessionRepository
 import tachiyomi.domain.track.repository.TrackRepository
 
 @Inject
@@ -27,6 +32,9 @@ class MangaBackupCreator(
     private val categoryRepository: CategoryRepository,
     private val historyRepository: HistoryRepository,
     private val trackRepository: TrackRepository,
+    private val bookAnnotationRepository: BookAnnotationRepository,
+    private val bookReadingSessionRepository: BookReadingSessionRepository,
+    private val bookReaderPreferences: EpubReaderPreferences,
 ) {
 
     /**
@@ -56,6 +64,17 @@ class MangaBackupCreator(
         val tracksByMangaId = if (options.tracking) trackRepository.getTracksByMangaIds(mangaIds) else emptyMap()
         val historyByMangaId = if (options.history) historyRepository.getHistoryByMangaIds(mangaIds) else emptyMap()
 
+        val annotationsByChapterId = if (options.chapters) {
+            bookAnnotationRepository.getByMangaIds(mangaIds).groupBy { it.chapterId }
+        } else {
+            emptyMap()
+        }
+        val sessionsByChapterId = if (options.history) {
+            bookReadingSessionRepository.getByMangaIds(mangaIds).groupBy { it.chapterId }
+        } else {
+            emptyMap()
+        }
+
         return mangas.map { manga ->
             val mangaObject = manga.toBackupManga()
             val chapters = chaptersByMangaId[manga.id].orEmpty()
@@ -63,7 +82,14 @@ class MangaBackupCreator(
             mangaObject.excludedScanlators = excludedScanlatorsByMangaId[manga.id].orEmpty()
 
             if (options.chapters) {
-                mangaObject.chapters = chapters.map { it.toBackupChapter() }
+                mangaObject.chapters = chapters.map { chapter ->
+                    chapter.toBackupChapter().also { backupChapter ->
+                        backupChapter.bookPosition = bookReaderPreferences.locator(chapter.id).get()
+                            .takeIf { it.isNotEmpty() }
+                        backupChapter.bookAnnotations = annotationsByChapterId[chapter.id].orEmpty()
+                            .map { it.toBackupBookAnnotation() }
+                    }
+                }
             }
 
             if (options.categories) {
@@ -80,6 +106,9 @@ class MangaBackupCreator(
                     // A chapter removed since its history was read takes that history with it
                     val url = chapterUrlsById[history.chapterId] ?: return@mapNotNull null
                     BackupHistory(url, history.readAt.toEpochMillisOrZero(), history.readDuration)
+                }
+                mangaObject.bookSessions = chapters.flatMap { chapter ->
+                    sessionsByChapterId[chapter.id].orEmpty().map { it.toBackupBookSession(chapter.url) }
                 }
             }
 

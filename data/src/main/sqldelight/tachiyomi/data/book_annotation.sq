@@ -32,3 +32,17 @@ WHERE id = :id;
 delete:
 DELETE FROM book_annotation
 WHERE id = :id;
+
+getAllWithBooks:
+SELECT A.id, A.chapter_id, A.type, A.locator, A.color, A.note, A.created_at, M.id, M.remote_title, C.remote_name
+FROM book_annotation A
+JOIN chapter C ON C.id = A.chapter_id
+JOIN manga M ON M.id = C.manga_id
+ORDER BY A.created_at;
+
+getByMangaIds:
+SELECT A.id, A.chapter_id, A.type, A.locator, A.color, A.note, A.created_at
+FROM book_annotation A
+JOIN chapter C ON C.id = A.chapter_id
+WHERE C.manga_id IN :mangaIds
+ORDER BY A.created_at;

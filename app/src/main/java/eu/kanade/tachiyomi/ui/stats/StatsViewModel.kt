@@ -16,9 +16,13 @@ import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.data.track.TrackerManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.TimeZone
 import tachiyomi.domain.history.interactor.GetTotalReadDuration
 import tachiyomi.domain.library.model.LibraryManga
 import tachiyomi.domain.library.service.LibraryPreferences
@@ -27,9 +31,13 @@ import tachiyomi.domain.library.service.LibraryPreferences.Companion.MANGA_NON_C
 import tachiyomi.domain.library.service.LibraryPreferences.Companion.MANGA_NON_READ
 import tachiyomi.domain.manga.interactor.GetLibraryManga
 import tachiyomi.domain.manga.model.MangaStatus
+import tachiyomi.domain.reading.interactor.GetBookReadingStats
+import tachiyomi.domain.reading.service.BookReadingStats
 import tachiyomi.domain.track.interactor.GetTracksPerManga
 import tachiyomi.domain.track.model.Track
 import tachiyomi.source.local.isLocal
+import java.time.temporal.WeekFields
+import java.util.Locale
 
 @Inject
 @ViewModelKey
@@ -41,7 +49,16 @@ class StatsViewModel(
     private val getTracksPerManga: GetTracksPerManga,
     private val preferences: LibraryPreferences,
     private val trackerManager: TrackerManager,
+    getBookReadingStats: GetBookReadingStats,
 ) : ViewModel() {
+
+    /** Null while loading. */
+    val books: StateFlow<BookReadingStats?> = getBookReadingStats
+        .subscribe(
+            timeZone = TimeZone.currentSystemDefault(),
+            firstDayOfWeek = DayOfWeek(WeekFields.of(Locale.getDefault()).firstDayOfWeek.value),
+        )
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
     val state: StateFlow<StatsScreenState>
         field = MutableStateFlow<StatsScreenState>(StatsScreenState.Loading)

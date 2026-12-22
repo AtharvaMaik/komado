@@ -1,0 +1,31 @@
+CREATE TABLE book_reading_session(
+    id INTEGER NOT NULL PRIMARY KEY,
+    chapter_id INTEGER NOT NULL,
+    started_at INTEGER NOT NULL,
+    duration INTEGER NOT NULL,
+    positions_read INTEGER NOT NULL,
+    UNIQUE(chapter_id, started_at),
+    FOREIGN KEY(chapter_id) REFERENCES chapter (id)
+    ON DELETE CASCADE
+);
+
+getAll:
+SELECT chapter_id, started_at, duration, positions_read
+FROM book_reading_session;
+
+getByMangaIds:
+SELECT S.chapter_id, S.started_at, S.duration, S.positions_read
+FROM book_reading_session S
+JOIN chapter C ON C.id = S.chapter_id
+WHERE C.manga_id IN :mangaIds
+ORDER BY S.started_at;
+
+getFinishedCount:
+SELECT count(*)
+FROM chapter
+WHERE user_read = 1
+AND id IN (SELECT chapter_id FROM book_reading_session);
+
+insert:
+INSERT OR IGNORE INTO book_reading_session(chapter_id, started_at, duration, positions_read)
+VALUES (:chapterId, :startedAt, :duration, :positionsRead);

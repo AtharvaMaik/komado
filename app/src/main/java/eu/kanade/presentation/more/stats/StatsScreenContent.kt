@@ -14,12 +14,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import eu.kanade.presentation.more.stats.components.StatsItem
 import eu.kanade.presentation.more.stats.components.StatsOverviewItem
+import eu.kanade.presentation.more.stats.components.bookStats
 import eu.kanade.presentation.more.stats.data.StatsData
 import eu.kanade.presentation.util.toDurationString
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.CollectionsBookmark
 import mihon.icons.materialsymbols.rounded.LocalLibrary
 import mihon.icons.materialsymbols.rounded.Schedule
+import tachiyomi.domain.reading.service.BookReadingStats
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.SectionCard
 import tachiyomi.presentation.core.components.material.padding
@@ -31,6 +33,8 @@ import kotlin.time.toDuration
 @Composable
 fun StatsScreenContent(
     state: StatsScreenState.Success,
+    books: BookReadingStats?,
+    onClickNotes: () -> Unit,
     paddingValues: PaddingValues,
 ) {
     LazyColumn(
@@ -49,6 +53,7 @@ fun StatsScreenContent(
         item {
             TrackerStats(state.trackers)
         }
+        bookStats(books, onClickNotes)
     }
 }
 

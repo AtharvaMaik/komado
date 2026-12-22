@@ -19,6 +19,7 @@ class MangaRestorer(
     private val getCategories: GetCategories,
     private val fetchInterval: FetchInterval,
     private val sourceManager: SourceManager,
+    private val bookDataRestorer: BookDataRestorer,
 ) {
 
     private val timeZone = TimeZone.currentSystemDefault()
@@ -26,7 +27,8 @@ class MangaRestorer(
     private val currentFetchWindow = fetchInterval.getWindow(now.date, timeZone)
 
     /**
-     * Restores [backupMangas] all together, so either every one of them is restored or none is.
+     * Restores [backupMangas] all together, so either every one of them is restored or none is. What belongs to their
+     * books follows once their chapters exist; restoring it again adds nothing.
      */
     suspend fun restore(
         backupMangas: List<BackupManga>,
@@ -67,5 +69,6 @@ class MangaRestorer(
                     ?.let { nextUpdate = it }
             }
         }
+        bookDataRestorer.restore(backupMangas)
     }
 }

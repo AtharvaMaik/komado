@@ -45,6 +45,10 @@ class BackupChapter(
     @ProtoNumber(23) var views: Long? = null,
     @ProtoNumber(24) var likes: Long? = null,
     @ProtoNumber(25) var hasMusic: Boolean = false,
+    // Mihonz values start at 900, clear of the numbers upstream is likely to take
+    /** The exact place reached in a book, as the reader's locator JSON. */
+    @ProtoNumber(900) var bookPosition: String? = null,
+    @ProtoNumber(901) var bookAnnotations: List<BackupBookAnnotation> = emptyList(),
 ) {
     fun toChapterImpl(): Chapter {
         return Chapter.create().copy(

@@ -1,5 +1,6 @@
 package tachiyomi.data.annotation
 
+import app.cash.sqldelight.async.coroutines.awaitAsList
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -8,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import tachiyomi.data.Database
 import tachiyomi.data.subscribeToList
 import tachiyomi.domain.annotation.model.BookAnnotation
+import tachiyomi.domain.annotation.model.BookNote
 import tachiyomi.domain.annotation.repository.BookAnnotationRepository
 
 @Inject
@@ -19,19 +21,46 @@ class BookAnnotationRepositoryImpl(
 
     override fun getByChapterIdAsFlow(chapterId: Long): Flow<List<BookAnnotation>> {
         return database.book_annotationQueries
-            .getByChapterId(chapterId) { id, chapter, type, locator, color, note, createdAt ->
-                BookAnnotation(
-                    id = id,
-                    chapterId = chapter,
-                    type = BookAnnotation.Type.entries[type.toInt()],
-                    locator = locator,
-                    color = color.toInt(),
-                    note = note,
-                    createdAt = createdAt,
+            .getByChapterId(chapterId, ::mapAnnotation)
+            .subscribeToList()
+    }
+
+    override fun getAllNotesAsFlow(): Flow<List<BookNote>> {
+        return database.book_annotationQueries
+            .getAllWithBooks { id, chapterId, type, locator, color, note, createdAt, mangaId, title, chapterName ->
+                BookNote(
+                    annotation = mapAnnotation(id, chapterId, type, locator, color, note, createdAt),
+                    mangaId = mangaId,
+                    entryTitle = title,
+                    chapterName = chapterName,
                 )
             }
             .subscribeToList()
     }
+
+    override suspend fun getByMangaIds(mangaIds: List<Long>): List<BookAnnotation> {
+        return database.book_annotationQueries
+            .getByMangaIds(mangaIds, ::mapAnnotation)
+            .awaitAsList()
+    }
+
+    private fun mapAnnotation(
+        id: Long,
+        chapterId: Long,
+        type: Long,
+        locator: String,
+        color: Long,
+        note: String,
+        createdAt: Long,
+    ) = BookAnnotation(
+        id = id,
+        chapterId = chapterId,
+        type = BookAnnotation.Type.entries[type.toInt()],
+        locator = locator,
+        color = color.toInt(),
+        note = note,
+        createdAt = createdAt,
+    )
 
     override suspend fun insert(annotation: BookAnnotation) {
         database.book_annotationQueries.insert(

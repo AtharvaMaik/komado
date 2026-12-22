@@ -46,6 +46,8 @@ import eu.kanade.tachiyomi.ui.webview.WebViewScreen
 import mihon.feature.books.book.BookScreen
 import mihon.feature.books.catalog.BookCatalogScreen
 import mihon.feature.books.edit.BookCatalogEditScreen
+import mihon.feature.books.fonts.BookFontsScreen
+import mihon.feature.books.notes.BookNotesScreen
 import mihon.feature.books.search.BookSearchScreen
 import mihon.feature.migration.config.MigrationConfigScreen
 import mihon.feature.migration.list.MigrationListScreen
@@ -129,6 +131,12 @@ fun EntryProviderScope<NavKey>.appEntries() {
     }
     entry<BookSearchRoute> {
         BookSearchScreen()
+    }
+    entry<BookNotesRoute> {
+        BookNotesScreen()
+    }
+    entry<BookFontsRoute> {
+        BookFontsScreen()
     }
     entry<SourcesFilterRoute> {
         SourcesFilterScreen()

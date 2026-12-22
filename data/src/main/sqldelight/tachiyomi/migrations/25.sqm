@@ -1,0 +1,11 @@
+-- One stretch of reading in the book reader, for the reading statistics
+CREATE TABLE book_reading_session(
+    id INTEGER NOT NULL PRIMARY KEY,
+    chapter_id INTEGER NOT NULL,
+    started_at INTEGER NOT NULL,
+    duration INTEGER NOT NULL,
+    positions_read INTEGER NOT NULL,
+    UNIQUE(chapter_id, started_at),
+    FOREIGN KEY(chapter_id) REFERENCES chapter (id)
+    ON DELETE CASCADE
+);

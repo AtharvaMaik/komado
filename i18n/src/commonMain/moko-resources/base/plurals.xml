@@ -155,4 +155,12 @@
         <item quantity="one">%1$d couldn\'t be imported</item>
         <item quantity="other">%1$d couldn\'t be imported</item>
     </plurals>
+    <plurals name="book_stats_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="book_notes_count">
+        <item quantity="one">%1$d entry</item>
+        <item quantity="other">%1$d entries</item>
+    </plurals>
 </resources>

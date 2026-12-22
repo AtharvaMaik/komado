@@ -7,6 +7,7 @@ import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.more.stats.StatsScreenContent
 import eu.kanade.presentation.more.stats.StatsScreenState
+import mihon.core.navigation.BookNotesRoute
 import mihon.core.navigation.LocalNavigator
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.Scaffold
@@ -19,6 +20,7 @@ fun StatsScreen() {
 
     val viewModel = metroViewModel<StatsViewModel>()
     val state by viewModel.state.collectAsState()
+    val books by viewModel.books.collectAsState()
 
     Scaffold(
         topBar = { scrollBehavior ->
@@ -36,6 +38,8 @@ fun StatsScreen() {
 
         StatsScreenContent(
             state = state as StatsScreenState.Success,
+            books = books,
+            onClickNotes = { navigator.push(BookNotesRoute) },
             paddingValues = paddingValues,
         )
     }

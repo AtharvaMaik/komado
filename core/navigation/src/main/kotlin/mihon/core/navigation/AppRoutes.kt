@@ -164,3 +164,9 @@ data class BookRoute(
 
 @Serializable
 data object BookSearchRoute : NavKey
+
+@Serializable
+data object BookNotesRoute : NavKey
+
+@Serializable
+data object BookFontsRoute : NavKey

@@ -12,6 +12,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 
 ## [Unreleased]
 ### Added
+- Books: reading statistics, a "Notes and highlights" screen with export, book places, notes and reading time in backups, and a place to add your own fonts
 - Open EPUB files from your phone: tap one in a file manager or share it to Mihonz to start reading, or import several files or a whole folder at once from the library menu, an empty library or Browse → Books
 - Rework the book reader: a single quiet progress number that opens into a card, menus in the colors of the page, an "Aa" sheet with fonts, spacing, layout and freely picked text and page colors, search in the book, bookmarks, highlights and notes, and moving to the next book of an entry
 - Add the "Calm" look, the default theme for new installs: large titles that shrink as you scroll, a floating tab bar, settings in rounded groups, segmented tabs, rounder sheets and gentler animations, with "Show tab labels" and "Start screen" options under Settings → Appearance
