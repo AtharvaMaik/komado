@@ -199,7 +199,6 @@
     <string name="pref_skip_read_chapters">Прескочи поглавља означена као прочитана</string>
     <string name="filter_mode_multiply">Помножи</string>
     <string name="filter_mode_screen">Екран</string>
-    <string name="label_help">Помоћ</string>
     <string name="no_results_found">Нема пронађених резултата</string>
     <string name="action_webview_back">Назад</string>
     <string name="action_webview_forward">Напред</string>
@@ -294,12 +293,10 @@
     <string name="manga_info_expand">Више</string>
     <string name="in_library">У колекцији</string>
     <string name="add_to_library">Додати у колекцију</string>
-    <string name="local_source_help_guide">Водич за локалне изворе</string>
     <string name="pinned_sources">Закачено</string>
     <string name="last_used_source">Последње коришћено</string>
     <string name="downloaded_only_summary">Филтрира све наслове у колекцији</string>
     <string name="check_for_updates">Провери ажурирања</string>
-    <string name="website">Вебсајт</string>
     <string name="restoring_backup_canceled">Враћање је отказано</string>
     <string name="restoring_backup_error">Враћање на резервну копију није успело</string>
     <string name="restore_in_progress">Враћање је већ у току</string>
@@ -422,7 +419,6 @@
     <string name="channel_complete">Завршено</string>
     <string name="channel_new_chapters">Ажурирања поглавља</string>
     <string name="download_insufficient_space">Неуспешно преузимање поглавља због недовољне меморије</string>
-    <string name="getting_started_guide">Почетни водич</string>
     <string name="update_check_eol">Ова Android верзија више није подржана</string>
     <string name="chapter_settings_updated">Ажурирана су подразумевана подешаваља поглавља</string>
     <string name="download_notifier_unknown_error">Није могуће преузети поглавље због неочекиване грешке</string>
@@ -437,7 +433,6 @@
     <string name="ext_installer_legacy">Првобитни метод</string>
     <string name="ext_installer_shizuku_unavailable_dialog">Инсталирајте и покрените Shizuku да би користили Shizuku као инсталер додатака.</string>
     <string name="filter_mode_lighten">Посветли (Dodge)</string>
-    <string name="tracking_guide">Водич за праћење</string>
     <string name="pref_hide_threshold">Осетљивост за сакривање менија при померању</string>
     <string name="pref_show_navigation_mode">Прикажи начин навигације</string>
     <string name="track_finished_reading_date">Датум завршетка</string>
@@ -506,22 +501,17 @@
     <string name="pref_clear_history">Избриши историју</string>
     <string name="clear_history_completed">Историја је избрисана</string>
     <string name="clear_history_confirmation">Да ли сте сигурни? Цела историја ће бити изгубљена.</string>
-    <string name="migration_help_guide">Водич за миграцију извора</string>
-    <string name="download_queue_size_warning">Упозорење: велики број преузимања може довести до успоравања извора и/или блокирања %s-а. Додирни да сазнаш више.</string>
-    <string name="notification_size_warning">Велика ажурирања штете изворима и могу довести до споријег ажурирања и повећања потрошње батерије. Кликни да сазнаш више.</string>
     <string name="ext_update_all">Ажурирај све</string>
     <string name="clear_database_source_item_count">Број наслова у бази података које нису у колекцији: %1$d</string>
     <string name="extension_api_error">Преузимање листе додатака није успело</string>
     <string name="pref_auto_clear_chapter_cache">Испразни кеш меморију поглавља током покретања апликације</string>
     <string name="database_clean">Нема ништа за чишћење</string>
     <string name="pref_update_only_completely_read">Прескочи уносе са непрочитаним поглављима</string>
-    <string name="privacy_policy">Политика приватности</string>
     <string name="cancelled">Отказано</string>
     <string name="on_hiatus">На паузи</string>
     <string name="pref_update_only_started">Прескочи уносе који нису започети</string>
     <string name="action_show_manga">Прикажи наслов</string>
     <string name="action_move_to_top_all_for_series">Помакни наслов на врх</string>
-    <string name="library_errors_help">За помоћ о томе како да поправите грешке у ажурирању колекције, погледајте %1$s</string>
     <string name="skipped_reason_not_started">Прескочено јер ниједно поглавље није прочитано</string>
     <string name="action_display_cover_only_grid">Мрежа насловница</string>
     <string name="pref_navigate_pan">Померај широке слике</string>
@@ -648,7 +638,6 @@
     <string name="pref_update_only_in_release_period">Предвиди очекивано време изласка</string>
     <string name="track_delete_remote_text">Такође уклони из %s</string>
     <string name="track_activity_name">Запис праћења</string>
-    <string name="information_cloudflare_help">Додирни овде за помоћ са Cloudflare-ом</string>
     <string name="download_cache_invalidated">Индекс преузимања поништен</string>
     <string name="delete_downloaded">Обриши преузет садржај</string>
     <string name="action_filter_interval_custom">Прилагођен интервал преузимања</string>
@@ -687,7 +676,6 @@
     <string name="onboarding_permission_action_grant">Одобри</string>
     <string name="onboarding_heading">Добро дошли!</string>
     <string name="pref_onboarding_guide">Водич за прво покретање</string>
-    <string name="onboarding_guides_new_user">Користш %s први пут? Препоручујемо да погледаш водич за покретање</string>
     <string name="onboarding_guides_returning_user">Поново инсталираш %s?</string>
     <string name="onboarding_permission_ignore_battery_opts_description">Избегни прекиде при дуготрајном ажурирању колекције, преузимању и обнављању резервне копије</string>
     <string name="onboarding_permission_ignore_battery_opts">Коришћење батерије у позадини</string>
@@ -695,8 +683,6 @@
     <string name="no_location_set">Није постављена локација за складиштење</string>
     <string name="onboarding_storage_info">Одабери путању у коју ће %1$s чувати преузимања поглавља, резервне копије и друго. \n \nПрепоручујемо коришћење засебне путање \n \nОдабрана путања: %2$s</string>
     <string name="theme_nord">Норд</string>
-    <string name="onboarding_storage_help_info">Ажурураш са старије верзије и не знаш шта да изабереш? Потражи информације у водичу складиштења.</string>
-    <string name="onboarding_storage_help_action">Водич складиштења</string>
     <string name="ext_permission_install_apps_warning">За инсталацију додатака потребне су дозволе. Додирни овде за одобрење</string>
     <string name="invalid_backup_file_error">Грешка:</string>
     <string name="manga_interval_custom_amount">Прилагођена учесталост ажурирања:</string>

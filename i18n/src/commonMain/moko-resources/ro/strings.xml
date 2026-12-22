@@ -255,7 +255,6 @@
     <string name="filter_mode_darken">Întunecă</string>
     <string name="pref_skip_read_chapters">Treci peste capitolele marcate ca Citit</string>
     <string name="pref_read_with_long_tap">Afișare la atingerea lungă</string>
-    <string name="label_help">Ajutor</string>
     <string name="no_results_found">Nici un rezultat găsit</string>
     <string name="migration_selection_prompt">Selectați o sursă din care să migrați</string>
     <string name="action_webview_back">Înapoi</string>
@@ -319,19 +318,17 @@
     <string name="add_tracking">Urmărește</string>
     <string name="in_library">În bibliotecă</string>
     <string name="add_to_library">Adaugă în bibliotecă</string>
-    <string name="information_webview_required">WebView este necesar pentru Mihon</string>
+    <string name="information_webview_required">WebView este necesar pentru Komado</string>
     <string name="recent_manga_time">Ch. %1$s - %2$s</string>
     <string name="manga_info_collapse">Mai puțin</string>
     <string name="manga_info_expand">Mai mult</string>
     <string name="licenses">Licențele open source</string>
-    <string name="website">Pagină web</string>
     <string name="restoring_backup_error">Restaurarea copiei de rezervă a eșuat</string>
     <string name="creating_backup_error">Crearea copiei de rezervă a eșuat</string>
     <string name="label_downloaded_only">Doar descărcate</string>
     <string name="restoring_backup_canceled">Restaurare anulată</string>
     <string name="restore_in_progress">Restaurarea este deja în curs de desfășurare</string>
     <string name="backup_in_progress">Crearea copiei de rezervă este deja în curs de desfășurare</string>
-    <string name="local_source_help_guide">Ghid sursă locală</string>
     <string name="last_used_source">Data ultimei utilizări</string>
     <string name="check_for_updates">Verifică pentru actualizări</string>
     <string name="restore_duration">%1$02d minute, %2$02d secunde</string>
@@ -397,7 +394,6 @@
     <string name="clear_history_completed">Istoricul a fost șters</string>
     <string name="spen_next_page">Pagina următoare</string>
     <string name="spen_previous_page">Pagina anterioară</string>
-    <string name="migration_help_guide">Ghid de migrare a sursei</string>
     <string name="file_picker_error">Nicio aplicație de ales fișiere nu a fost găsite</string>
     <string name="pref_dual_page_invert">Inversează plasamentul paginilor duble despărțite</string>
     <string name="pref_dual_page_split">Împărțire pagini duble</string>
@@ -464,8 +460,6 @@
     <string name="skipped_reason_completed">Ignorata deoarece seria este completa</string>
     <string name="skipped_reason_not_started">Ignorat din cauza lipsei de capitolel citite</string>
     <string name="local_invalid_format">Format de capitol invalid</string>
-    <string name="download_queue_size_warning">Atenție : actualizarile mari în masă vor face sursele mai incete și/sau vor bloca %s. Apăsați pentru mai multe informatii.</string>
-    <string name="getting_started_guide">Ghidul de inceput</string>
     <string name="skipped_reason_not_caught_up">Ignorata deoarece sunt capitole necitite</string>
     <string name="empty_backup_error">Nu există intrări în bibliotecă pentru a face backupuri</string>
     <string name="delete_category">Ștergeți categoria</string>
@@ -518,7 +512,6 @@
     <string name="categorized_display_settings">Setări per categorie pentru sortare și afișare</string>
     <string name="rotation_type">Tip de rotație</string>
     <string name="rotation_portrait">Portret</string>
-    <string name="privacy_policy">Politica de confidențialitate</string>
     <string name="auto_download_while_reading">Descărcă automat în timp ce citiți</string>
     <string name="ext_info_version">Versiune</string>
     <string name="ext_info_language">Limbă</string>
@@ -542,7 +535,6 @@
     <string name="description_placeholder">Fără descriere</string>
     <string name="notification_incognito_text">Dezactivează modul incognito</string>
     <string name="download_ahead_info">Funcționează numai dacă capitolul curent + următorul sunt deja descărcate.</string>
-    <string name="library_errors_help">Pentru ajutor în cum se repară erori de actualizări de bibliotecă, vezi %1$s</string>
     <string name="pref_grayscale">Alb-negru</string>
     <string name="rotation_landscape">Peisaj</string>
     <string name="pref_landscape_zoom">Măriți imaginea în format peisaj</string>
@@ -552,7 +544,6 @@
     <string name="pref_reset_viewer_flags_summary">Resetați modul de citire si orientare pentru toate seriile</string>
     <string name="download_ahead">Descarcă înainte</string>
     <string name="multi_lang">Multiple</string>
-    <string name="notification_size_warning">Actualizări mari dăunează surselor și pot duce la actualizări mai lente și creșterea nivelului de utilizare a bateriei. Apasă pentru a afla mai multe.</string>
     <string name="label_background_activity">Activități în fundal</string>
     <string name="update_check_open">Deschide pe GitHub</string>
     <string name="not_installed">Nu este instalat</string>
@@ -560,7 +551,6 @@
     <string name="action_search_hint">Caută…</string>
     <string name="theme_tidalwave">Tsunami</string>
     <string name="ext_installer_legacy">Versiune veche</string>
-    <string name="tracking_guide">Ghid de urmărire</string>
     <string name="rotation_reverse_portrait">Format portret întors</string>
     <string name="pref_reset_viewer_flags_success">Toate setările de citire au fost resetate</string>
     <string name="popular">Populare</string>
@@ -636,7 +626,6 @@
     <string name="label_data_storage">Date și stocare</string>
     <string name="action_filter_interval_custom">Frecvență de actualizare personalizată</string>
     <string name="pref_storage_location">Locație de stocare</string>
-    <string name="information_cloudflare_help">Atinge aici pentru ajutor cu Cloudflare</string>
     <string name="action_create">Creați</string>
     <string name="relative_time_span_never">Niciodată</string>
     <string name="pref_flash_page_summ">Reduceți imaginile fantomă pe ecranele e-ink</string>
@@ -688,8 +677,6 @@
     <string name="onboarding_heading">Bine ați venit!</string>
     <string name="onboarding_action_next">Următorul</string>
     <string name="onboarding_storage_action_select">Selectează un folder</string>
-    <string name="onboarding_storage_help_info">Actualizați de la o versiune mai veche și nu sunteți sigur ce să selectați? Pentru mai multe informații, consultați ghidul de stocare.</string>
-    <string name="onboarding_storage_help_action">Ghid de stocare</string>
     <string name="onboarding_permission_install_apps">Permisiunea de a instala aplicații</string>
     <string name="onboarding_permission_install_apps_description">Pentru a instala extensii sursă.</string>
     <string name="onboarding_permission_ignore_battery_opts">Utilizarea bateriei în fundal</string>
@@ -709,7 +696,6 @@
     <string name="onboarding_storage_info">Selectează un folder unde %1$s va păstra capitolele descărcate, copiile de rezervă, și altele. \n \nSe recomanda folosirea unui folder dedicat. \n \nFolder-ul selectat: %2$s</string>
     <string name="onboarding_permission_notifications">Permisiune de notificare</string>
     <string name="onboarding_permission_notifications_description">Primiți notificări pentru actualizările bibliotecii și altele.</string>
-    <string name="onboarding_guides_new_user">Nou pe %s? Vă recomandăm să consultați ghidul introductiv.</string>
     <string name="ext_permission_install_apps_warning">Sunt necesare permisiuni pentru instalarea de extensii. Atingeți aici pentru a permite.</string>
     <string name="ext_revoke_trust">Revocați încrederea extensiilor necunoscute</string>
     <string name="label_upcoming">Viitoare</string>
@@ -717,7 +703,6 @@
     <string name="action_add_anyway">Adăugați oricum</string>
     <string name="pref_webtoon_disable_zoom_out">Dezactivați funcția de zoom-out</string>
     <string name="action_view_upcoming">Vizualizați actualizările viitoare</string>
-    <string name="upcoming_guide">Ghidul viitor</string>
     <string name="upcoming_calendar_next">Luna următoare</string>
     <string name="upcoming_calendar_prev">Luna anterioară</string>
     <string name="manga_interval_expected_update_null">Această manga este fie finalizată, fie nu există preconizare pentru data lansării.</string>
@@ -819,20 +804,8 @@
     <string name="migrationListScreen.matchWithoutChapterToast">Nu s-au găsit capitole, această intrare nu poate fi utilizată pentru migrare</string>
     <string name="pref_disallow_non_ascii_filenames">Nu permiteți nume de fișiere non-ASCII</string>
     <string name="pref_disallow_non_ascii_filenames_details">Asigurți compatibilitatea cu anumite medii de stocare care nu suportă Unicode. Când această opțiune este activată, va trebui să redenumiți manual directoarele sursă și cele de manga, înlocuind caracterele non-ASCII cu reprezentările lor hexadecimale UTF-8 cu litere mici. Fișierele capitolelor nu trebuie redenumite.</string>
-    <string name="label_support_us">Sustineti-ne</string>
     <string name="action_webview_close_tab">Inchide tab-ul</string>
     <string name="pref_download_concurrent_pages_summary">Pagini descarcate simultan pe sursa</string>
     <string name="download_bookmarked">Adaugat la preferate</string>
     <string name="action_filter_excluded_scanlators">Filtreaza scanatorii exclusi</string>
-    <string name="supportUsScreen.perks">Abonatii au acces la canale exclusive, iar in viitor vor beneficia de si mai multe beneficii.</string>
-    <string name="supportUsScreen.donationPlatform.patreon">Patreon (preferabil)</string>
-    <string name="supportUsScreen.currentlySupportedBy">Mihon este sustinut de %d+ contribuitori. Va multumim tuturor pentru sustinere. Haideti sa imbunatatim impreuna Mihon.</string>
-    <string name="supportUsScreen.contactForDetailsMessage">Pentru optiuni alternative, sau orice intrebare despre subiect, alatura-te serverului nostru de Discord.</string>
-    <string name="supportUsScreen.contactPlatform">Discord</string>
-    <string name="donationCampaign.title">Iti place aplicatia?</string>
-    <string name="donationCampaign.paragraph1">Salut! Sunt dezvoltatorul principal al Mihon si as dori sa va rog sa luati in considerare sprijinirea financiara a proiectului. Cu un sprijin suficient, voi putea lucra la Mihon cu norma intreaga si ma voi puteam concentra atat pe probleme vechi, cat si pe functii noi solicitatate de comunitate.</string>
-    <string name="donationCampaign.paragraph2">Puteti face o donatie fie prin Patreon (metoda preferata), fie prin OpenCollective. Daca aveti intrebari sau doriti sa ne sprijiniti prin alte metode, nu ezitati sa ma contactati pe serverul de Discord al aplicatie Mihon.</string>
-    <string name="donationCampaign.paragraph3">In orice caz, Mihon va continua sa fie intretinut de mine si de voluntari si va ramane open source.</string>
-    <string name="donationCampaign.contactPlatform">Discord</string>
-    <string name="donationCampaign.dismiss">Ignora</string>
 </resources>

@@ -15,7 +15,6 @@
     <string name="label_migration">Migrácia</string>
     <string name="label_extensions">Rozšírenia</string>
     <string name="label_extension_info">Info o rozšíreniach</string>
-    <string name="label_help">Pomoc</string>
     <string name="action_settings">Nastavenia</string>
     <string name="action_filter">Filter</string>
     <string name="action_filter_bookmarked">Uložené</string>
@@ -95,7 +94,7 @@
     <string name="ext_untrusted">Odobrať dôveru</string>
     <string name="ext_uninstall">Odinštalovať</string>
     <string name="untrusted_extension">Nedôveryhodné rozšírenie</string>
-    <string name="untrusted_extension_message">Toto rozšírenie bolo podpísané nedôveryhodným certifikátom a nebolo aktivované. \n \nŠkodlivé rozšírenie môže čítať všetky prihlasovacie údaje uložené v Mihon alebo spúšťať ľubovoľný kód. \n \nDôverovaním tohto certifikátu akceptujete tieto riziká.</string>
+    <string name="untrusted_extension_message">Toto rozšírenie bolo podpísané nedôveryhodným certifikátom a nebolo aktivované. \n \nŠkodlivé rozšírenie môže čítať všetky prihlasovacie údaje uložené v Komado alebo spúšťať ľubovoľný kód. \n \nDôverovaním tohto certifikátu akceptujete tieto riziká.</string>
     <string name="pref_fullscreen">Na celú obrazovku</string>
     <string name="pref_page_transitions">Animácia prechodov strán</string>
     <string name="pref_double_tap_anim_speed">Rýchlosť animácie pre dvojité ťuknutie</string>
@@ -374,7 +373,6 @@
     <string name="theme_tidalwave">Prílivová vlna</string>
     <string name="pref_category_delete_chapters">Odstrániť kapitoly</string>
     <string name="save_chapter_as_cbz">Uložiť ako archív CBZ</string>
-    <string name="tracking_guide">Príručka k sledovačom</string>
     <string name="enhanced_services">Vylepšené sledovače</string>
     <string name="label_network">Sieť</string>
     <string name="pref_auto_clear_chapter_cache">Vymazanie vyrovnávacej pamäte kapitoly pri zatvorení aplikácie</string>
@@ -383,7 +381,7 @@
     <string name="error_sharing_cover">Chyba pri zdieľaní obalu</string>
     <string name="loader_not_implemented_error">Zdroj sa nenašiel</string>
     <string name="empty_screen">No, toto je trápne</string>
-    <string name="information_webview_required">WebView je potrebné pre Mihon</string>
+    <string name="information_webview_required">WebView je potrebné pre Komado</string>
     <string name="popular">Populárne</string>
     <string name="reading_list">Zoznam čítania</string>
     <string name="track_finished_reading_date">Dátum ukončenia</string>
@@ -413,7 +411,6 @@
     <string name="restore_miui_warning">Zálohovanie/obnovenie nemusí fungovať správne, ak je vypnutá optimalizácia MIUI.</string>
     <string name="pref_disable_battery_optimization">Zakázať optimalizáciu batérie</string>
     <string name="logout_success">Teraz ste odhlásení</string>
-    <string name="local_source_help_guide">Príručka pre lokálne zdroje</string>
     <string name="unknown_author">Neznámy autor</string>
     <string name="clipboard_copy_error">Nepodarilo sa skopírovať do schránky</string>
     <string name="channel_errors">Chyby</string>
@@ -509,7 +506,6 @@
     <string name="ext_updates_pending">Čakajúce aktualizácie</string>
     <string name="spen_next_page">Ďalšia strana</string>
     <string name="update_check_open">Otvoriť na GitHub-e</string>
-    <string name="getting_started_guide">Príručka pre začiatočníkov</string>
     <string name="notification_incognito_text">Zakázať režim inkognito</string>
     <string name="manga_info_collapse">Menej</string>
     <string name="enhanced_tracking_info">Služby, ktoré poskytujú rozšírené funkcie pre konkrétne zdroje. Mangy sú automaticky sledované po pridaní do vašej knižnice.</string>
@@ -530,7 +526,6 @@
     <string name="source_filter_empty_screen">Nenašiel sa žiadny nainštalovaný zdroj</string>
     <string name="pref_navigate_pan">Prejsť na posúvanie</string>
     <string name="downloaded_chapters">Stiahnuté kapitoly</string>
-    <string name="migration_help_guide">Príručka k migrácií zdrojov</string>
     <string name="pref_reset_viewer_flags_success">Všetky nastavenia čítačky sa obnovia</string>
     <string name="label_background_activity">Aktivita na pozadí</string>
     <string name="pref_disable_battery_optimization_summary">Pomáha s aktualizáciami a zálohovaním knižnice na pozadí</string>
@@ -555,15 +550,11 @@
     <string name="pref_clear_webview_data">Vymazanie údajov WebView</string>
     <string name="webview_data_deleted">Údaje WebView boli vymazané</string>
     <string name="manga_info_expand">Viac</string>
-    <string name="download_queue_size_warning">Upozornenie: Veľké hromadné sťahovanie môže viesť k spomaleniu zdrojov a/alebo blokovaniu %s. Klepnutím sa dozviete viac.</string>
-    <string name="notification_size_warning">Veľké aktualizácie poškodzujú zdroje a môžu viesť k pomalším aktualizáciám a tiež k zvýšeniu spotreby batérie. Klepnutím sa dozviete viac.</string>
     <string name="creating_backup_error">Zálohovanie zlyhalo</string>
     <string name="action_track">Sledovať</string>
-    <string name="website">Webová stránka</string>
     <string name="pref_reader_actions">Akcie</string>
     <string name="custom_cover">Vlastný obal</string>
     <string name="action_move_to_top_all_for_series">Presunúť sériu na začiatok</string>
-    <string name="privacy_policy">Zásady ochrany osobných údajov</string>
     <string name="are_you_sure">Ste si istí?</string>
     <string name="rotation_portrait">Na výšku</string>
     <string name="pref_user_agent_string">Predvolený reťazec pre User-Agent</string>
@@ -573,7 +564,6 @@
     <string name="email">Emailová adresa</string>
     <string name="pref_skip_filtered_chapters">Preskočiť filtrované kapitoly</string>
     <string name="in_library">V knižnici</string>
-    <string name="library_errors_help">Pomoc s opravou chýb aktualizácie knižnice nájdete v %1$s</string>
     <string name="skipped_reason_completed">Preskočené, pretože séria je dokončená</string>
     <string name="skipped_reason_not_caught_up">Preskočené, pretože obsahuje neprečítané kapitoly</string>
     <string name="skipped_reason_not_started">Preskočené, pretože neboli prečítané žiadne kapitoly</string>
@@ -622,8 +612,6 @@
     <string name="pref_onboarding_guide">Príručka na úvod</string>
     <string name="onboarding_description">Poďme najprv nastaviť nejaké veci. Vždy ich môžete neskôr zmeniť.</string>
     <string name="onboarding_storage_info">Vyberte priečinok, kde %1$s bude ukladať stiahnuté kapitoly, zálohy a ďalšie.\n\nOdporúčame použiť samostatný priečinok špecificky pre túto aplikáciu.\n\nVybraný priečinok: %2$s</string>
-    <string name="onboarding_storage_help_info">Aktualizujete zo staršej verzie, a nie ste si istí, čo vybrať? Viac informácií nájdete v príručke úložiska.</string>
-    <string name="onboarding_storage_help_action">Príručka úložiska</string>
     <string name="onboarding_permission_install_apps_description">Na inštaláciu rozšírení zdrojov.</string>
     <string name="onboarding_permission_notifications">Povolenie posielania notifikácii</string>
     <string name="onboarding_permission_notifications_description">Notifikácie o aktualizáciach v knižnici a podobne.</string>
@@ -634,10 +622,8 @@
     <string name="onboarding_permission_analytics">Povoliť analytické dáta</string>
     <string name="onboarding_permission_analytics_description">Posielať anonymizované dáta o používaní aplikácie vývojárom pre zlepšenie zážitku.</string>
     <string name="onboarding_permission_action_grant">Povoliť</string>
-    <string name="onboarding_guides_new_user">Prvý krát používate %s? Odporúčame prečítať si príručku pre začiatočníkov.</string>
     <string name="onboarding_guides_returning_user">Inštalujete %s znovu?</string>
     <string name="pref_appearance_summary">Téma, dátum a formát času</string>
-    <string name="upcoming_guide">Príručka pre nadchádzajúce</string>
     <string name="track_activity_name">Prihlásenie do sledovača</string>
     <string name="private_settings">Zahrnúť citlivé nastavenia (napr. prihlasovacie údaje do sledovačov)</string>
     <string name="confirm_tracker_update">Aktualizovať postup na sledovačoch po kapitolu %d?</string>

@@ -255,7 +255,6 @@
     <string name="filter_mode_screen">Protegeix</string>
     <string name="filter_mode_lighten">Esquiva / Il·lumina</string>
     <string name="filter_mode_darken">Crema / Enfosqueix</string>
-    <string name="label_help">Ajuda</string>
     <string name="no_results_found">No s’ha trobat cap resultat</string>
     <string name="migration_selection_prompt">Seleccioneu una font a migrar</string>
     <string name="action_webview_back">Endarrere</string>
@@ -323,7 +322,6 @@
     <string name="manga_info_collapse">Menys</string>
     <string name="manga_info_expand">Més</string>
     <string name="licenses">Llicències de codi obert</string>
-    <string name="website">Lloc web</string>
     <string name="label_downloaded_only">Només els baixats</string>
     <string name="recent_manga_time">Cap. %1$s - %2$s</string>
     <string name="restoring_backup_error">Ha fallat la restauració de la còpia de seguretat</string>
@@ -331,7 +329,6 @@
     <string name="restoring_backup_canceled">S’ha cancel·lat la restauració</string>
     <string name="restore_in_progress">Ja s’està fent una restauració</string>
     <string name="backup_in_progress">Ja s’està fent una còpia de seguretat</string>
-    <string name="local_source_help_guide">Guia de fonts locals</string>
     <string name="last_used_source">Utilitzada per darrera vegada</string>
     <string name="check_for_updates">Comprova si hi ha actualitzacions</string>
     <string name="restore_duration">%1$02d min i %2$02d s</string>
@@ -397,7 +394,6 @@
     <string name="clear_history_completed">S’ha buidat l’historial</string>
     <string name="spen_next_page">Pàgina següent</string>
     <string name="spen_previous_page">Pàgina anterior</string>
-    <string name="migration_help_guide">Guia de migració de fonts</string>
     <string name="file_picker_error">No s’ha trobat cap aplicació de selecció de fitxers</string>
     <string name="track_finished_reading_date">Data de finalització</string>
     <string name="track_started_reading_date">Data d’inici</string>
@@ -455,7 +451,6 @@
     <string name="error_saving_cover">S’ha produït un error en desar la portada</string>
     <string name="cover_saved">S’ha desat la portada</string>
     <string name="manga_cover">Portada</string>
-    <string name="tracking_guide">Guia de seguiment</string>
     <string name="off">Desactivat</string>
     <string name="on">Activat</string>
     <string name="categorized_display_settings">Opcions d’ordenació per categoria</string>
@@ -497,8 +492,6 @@
     <string name="restore_miui_warning">És possible que la còpia de seguretat i la restauració no funcionin correctament si l’Optimització del MIUI està desactivada.</string>
     <string name="label_background_activity">Activitat en segon pla</string>
     <string name="pref_tablet_ui_mode">Interfície de tauleta</string>
-    <string name="getting_started_guide">Guia d’introducció</string>
-    <string name="privacy_policy">Política de privadesa</string>
     <string name="ext_install_service_notif">S’està instal·lant l’extensió…</string>
     <string name="ext_installer_pref">Instal·lador</string>
     <string name="ext_installer_legacy">Antic</string>
@@ -507,7 +500,6 @@
     <string name="about_dont_kill_my_app">Alguns fabricants tenen restriccions addicionals per a les aplicacions que finalitzen els serveis en segon pla. Aquest lloc web té més informació de com solucionar-ho.</string>
     <string name="clear_database_source_item_count">Hi ha %1$d elements a la base de dades que no són a la biblioteca</string>
     <string name="cancelled">Cancel·lada</string>
-    <string name="library_errors_help">Per a obtenir ajuda per a resoldre errors d’actualització de la biblioteca, vegeu %1$s</string>
     <string name="extension_api_error">No s’han pogut obtenir les extensions disponibles</string>
     <string name="pref_update_only_completely_read">Omet els elements amb capítols no llegits</string>
     <string name="save_chapter_as_cbz">Desa com a arxiu CBZ</string>
@@ -518,8 +510,6 @@
     <string name="on_hiatus">En pausa</string>
     <string name="action_track">Segueix</string>
     <string name="ext_app_info">Informació de l’aplicació</string>
-    <string name="download_queue_size_warning">Advertència: Les baixades massa grosses poden fer que les fonts es tornin més lentes i/o bloquin el %s. Premeu per a obtenir-ne més informació.</string>
-    <string name="notification_size_warning">Les actualitzacions grosses perjudiquen les fonts i poden implicar actualitzacions més lentes i un augment en l’ús de bateria. Premeu per a obtenir-ne més informació.</string>
     <string name="pref_landscape_zoom">Amplia automàticament les imatges amples</string>
     <string name="action_show_manga">Mostra l’element</string>
     <string name="pref_navigate_pan">Fes panoràmiques les imatges amples</string>
@@ -655,7 +645,6 @@
     <string name="create_backup_file_error">No s’ha pogut crear un fitxer de còpia de seguretat</string>
     <string name="track_activity_name">Inici de sessió al servei de seguiment</string>
     <string name="download_cache_invalidated">S’està recreant l’índex de baixades</string>
-    <string name="information_cloudflare_help">Premeu aquí per a obtenir ajuda amb el Cloudflare</string>
     <string name="unlock_app_title">Desbloca %s</string>
     <string name="exception_offline">No hi ha connexió a Internet</string>
     <string name="exception_http">HTTP %d, comproveu el lloc web en una WebView</string>
@@ -688,7 +677,6 @@
     <string name="action_bar_up_description">Navega cap amunt</string>
     <string name="onboarding_storage_action_select">Selecciona una carpeta</string>
     <string name="pref_onboarding_guide">Guia de benvinguda</string>
-    <string name="onboarding_guides_new_user">No heu fet servir mai el %s? Us recomanem que reviseu la guia de benvinguda.</string>
     <string name="onboarding_action_finish">Comença</string>
     <string name="onboarding_heading">Et donem la benvinguda!</string>
     <string name="onboarding_guides_returning_user">Heu reinstal·lat %s?</string>
@@ -708,8 +696,6 @@
     <string name="invalid_backup_file_error">Error complet:</string>
     <string name="ext_permission_install_apps_warning">Calen permisos per a instal·lar extensions. Premeu aquí per a concedir-les.</string>
     <string name="private_settings">Inclou-hi configuració sensible (per exemple, testimonis d’autenticació dels serveis de seguiment)</string>
-    <string name="onboarding_storage_help_action">Guia d’emmagatzematge</string>
-    <string name="onboarding_storage_help_info">Heu actualitzat d’una versió més antiga i no sabeu què heu de seleccionar? Consulteu la guia d’emmagatzematge per a més informació.</string>
     <string name="theme_nord">Nòrdic</string>
     <string name="pref_library_update_smart_update">Actualitzacions intel·ligents</string>
     <string name="ext_revoke_trust">Revoca les extensions de confiança desconegudes</string>
@@ -717,7 +703,6 @@
     <string name="manga_interval_custom_amount">Freqüència d’actualització personalitzada:</string>
     <string name="file_picker_uri_permission_unsupported">No s’ha pogut obtenir accés persistent a la carpeta. És possible que l’aplicació es comporti de manera inesperada.</string>
     <string name="label_upcoming">Pròxim</string>
-    <string name="upcoming_guide">Guia de pròximes actualitzacions</string>
     <string name="upcoming_calendar_next">Mes següent</string>
     <string name="action_add_anyway">Afegeix igualment</string>
     <string name="pref_webtoon_disable_zoom_out">Desactiva l’allunyament</string>
@@ -824,7 +809,6 @@
     <string name="migrationListScreen.progressDialog.cancelLabel">Cancel·la</string>
     <string name="migrationListScreen.matchWithoutChapterToast">No s’ha trobat cap capítol, aquest element no es pot utilitzar per a migrar</string>
     <string name="action_filter_excluded_scanlators">Filtra els scanlators exclosos</string>
-    <string name="label_support_us">Doneu-nos suport</string>
     <string name="theme_tokyonight">Nit a Tòquio</string>
     <string name="pref_category_extensions">Extensions</string>
     <string name="pref_allowed_content_warnings">Advertències de contingut permeses</string>
@@ -893,18 +877,6 @@
     <string name="considering">Considerant</string>
     <string name="pref_filter_update_categories_details">Les actualitzacions de les categories excloses no es mostraran fins i tot si són també en qualsevol categoria inclosa.</string>
     <string name="pref_filter_upcoming_categories_details">Els elements de les categories excloses no es mostren, fins i tot si són també en qualsevol categoria inclosa.</string>
-    <string name="supportUsScreen.perks">Els mecenes tenen accés a canals exclusius, i en el futur tindran més avantatges.</string>
-    <string name="supportUsScreen.donationPlatform.patreon">Patreon (preferit)</string>
-    <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>
-    <string name="supportUsScreen.currentlySupportedBy">El Mihon rep el suport de més de %d mecenes. Volem donar-vos les gràcies a tots vosaltres. Junts, fem que el Mihon sigui encara millor.</string>
-    <string name="supportUsScreen.contactForDetailsMessage">Per a opcions alternatives o altres qüestions relacionades, uniu-vos al nostre servidor del Discord.</string>
-    <string name="supportUsScreen.contactPlatform">Discord</string>
-    <string name="donationCampaign.title">Us agrada l’aplicació?</string>
-    <string name="donationCampaign.paragraph1">Ep! Sóc el desenvolupador principal del Mihon, i m’agradaria demanar-vos que considereu donar suport financer al desenvolupament de l’aplicació. Amb prou suport, podré treballar en el Mihon a temps complet i centrar-me a corregir problemes que fa temps que existeixen i a desenvolupar funcionalitats molt demanades.</string>
-    <string name="donationCampaign.paragraph2">Podeu fer un donatiu mitjançant el Patreon (preferit) o OpenCollective. Si teniu qüestions o voleu donar-hi suport mitjançant altres mètodes alternatius, no dubteu a contactar amb mi mitjançant el servidor del Discord del Mihon.</string>
-    <string name="donationCampaign.paragraph3">Sigui com sigui, els voluntaris i jo continuarem mantenint el Mihon i continuarà sent de codi obert.</string>
-    <string name="donationCampaign.contactPlatform">Discord</string>
-    <string name="donationCampaign.dismiss">Ignora</string>
     <string name="refresh_tracker_profile">Actualitza el perfil del servei de seguiment</string>
     <string name="refresh_tracker_success">S’ha actualitzat el perfil de %s</string>
     <string name="refresh_tracker_error">S’ha produït un error en actualitzar %1$s: %2$s</string>

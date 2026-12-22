@@ -10,7 +10,6 @@
     <string name="label_library">ბიბლიოთეკა</string>
     <string name="label_recent_updates">განახლებები</string>
     <string name="label_recent_manga">ისტორია</string>
-    <string name="label_help">დახმარება</string>
     <string name="action_settings">პარამეტრები</string>
     <string name="action_menu">მენიუ</string>
     <string name="action_filter">ფილტრი</string>
@@ -205,7 +204,6 @@
     <string name="pref_refresh_library_covers">ბიბლიოთეკის მანგების ყდის ცვლილება</string>
     <string name="battery_optimization_disabled">ელემენტის ოპტიმიზაცუა უკვე გამორთულია</string>
     <string name="battery_optimization_setting_activity_not_found">ვერ მოხერხდა მოწყობილობის პარამეტრების გახსნა</string>
-    <string name="website">ვებსაიტი</string>
     <string name="version">ვერსია</string>
     <string name="check_for_updates">განახლებების მოძებნა</string>
     <string name="label_downloaded_only">მხოლოდ გადმოწერილები</string>
@@ -337,7 +335,6 @@
     <string name="pref_disable_battery_optimization_summary">ეხმარება უკანა ფონში მიმდინარე ბიბლიოთეკის განახლებებსდა რეზერვს</string>
     <string name="licenses">ღია კოდის ლიცენზია</string>
     <string name="pinned_sources">მიმაგრებული</string>
-    <string name="local_source_help_guide">ლოკალური წყაროს გიდი</string>
     <string name="dialog_with_checkbox_reset">ამ ჩანაწერის ყველა თავის თავიდან წაკითხვა</string>
     <string name="custom_filter">პრესონიფიცირებული ფილტრი</string>
     <string name="set_as_cover">ყდად დაყენება</string>
@@ -345,7 +342,7 @@
     <string name="confirm_set_image_as_cover">გამოვიყენოთ ეს სურათი ყდის ნახატად?</string>
     <string name="information_no_recent_manga">ბოლო ხანებში არაფერი არ არის წაკითხული</string>
     <string name="information_empty_category">შენ არ გაქვს კატეგორიები, აირჩიე \"+\" ღილაკი რათა შექმნა ერთი, შენი ბიბლიოთეკის დასაორგანიზებლად.</string>
-    <string name="information_webview_required">WebView არის აუცილებელი Mihon-ს სამუშაოდ</string>
+    <string name="information_webview_required">WebView არის აუცილებელი Komado-ს სამუშაოდ</string>
     <string name="information_webview_outdated">გთხოვთ განაახლოთ WebView აპლიკაცია უკეთესი თავსებდობისთვის</string>
     <string name="download_notifier_downloader_title">გადმომწერი</string>
     <string name="download_notifier_title_error">შეცდომა</string>

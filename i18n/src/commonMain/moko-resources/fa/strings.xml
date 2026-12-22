@@ -80,7 +80,6 @@
     <string name="information_no_recent_manga">هیچ چیز مانگاای به تازگی خوانده شده</string>
     <string name="information_no_recent">هیچ قسمت جدیدی یافت نشد</string>
     <string name="information_no_downloads">لیست دانلود خالی است</string>
-    <string name="label_help">راهنما</string>
     <string name="label_extension_info">اطلاعات افزونه</string>
     <string name="label_extensions">افزونه‌ها</string>
     <string name="label_migration">تغییر منبع</string>
@@ -97,7 +96,6 @@
     <string name="licensed">مجوزدار</string>
     <string name="unknown">نامعلوم</string>
     <string name="ongoing">در حال پخش</string>
-    <string name="local_source_help_guide">راهنمای منبع محلی</string>
     <string name="browse">مرور</string>
     <string name="latest">جدیدترین</string>
     <string name="action_global_search_hint">جست و جو در تمام منابع…</string>
@@ -298,7 +296,6 @@
     <string name="check_for_updates">بررسی برای به آپدیت‌ها</string>
     <string name="licenses">مجوزهای منبع باز</string>
     <string name="version">نسخهٔ</string>
-    <string name="website">وب سایت</string>
     <string name="battery_optimization_setting_activity_not_found">تنظیمات دستگاه باز نشد</string>
     <string name="battery_optimization_disabled">بهینه سازی باتری از قبل غیرفعال شده است</string>
     <string name="pref_disable_battery_optimization_summary">به بروزرسانی‌ها و پشتیبان‌گیری از کتابخانه در حالت پس زمینه کمک می‌کند</string>
@@ -397,7 +394,6 @@
     <string name="share_page_info">%1$s: %2$s, صفحه %3$d</string>
     <string name="chapter_settings">تنظیمات قسمت ها</string>
     <string name="file_picker_error">هیچ نرم افزار انتخاب فایلی یافت نشد</string>
-    <string name="migration_help_guide">راهنمای تعویض منبع</string>
     <string name="pref_clear_history">پاک کردن سابقه</string>
     <string name="nav_zone_left">چپ</string>
     <string name="nav_zone_right">راست</string>
@@ -419,7 +415,6 @@
     <string name="unread">خوانده نشده</string>
     <string name="update_check_eol">این نسخه آندروید دیگر پشتیبانی نمی‌شود</string>
     <string name="update_check_open">بازکردن در گیت هاب</string>
-    <string name="getting_started_guide">راهنمای شروع</string>
     <string name="information_empty_category_dialog">شما هنوز هیچ دسته‌بندی ندارید.</string>
     <string name="pref_navigate_pan">هنگام ضربه زدن تصاویر را عریض کنید</string>
     <string name="pref_landscape_zoom">بزرگنمایی تصویر چشم انداز</string>
@@ -535,7 +530,6 @@
     <string name="action_display_show_continue_reading_button">نمایش دکمه ادامه خواندن</string>
     <string name="download_ahead_info">اگر قسمت فعلی و بعدی دانلود شده باشند، تنها برای ورودی‌های کتابخانه کار می‌کند.</string>
     <string name="backup_restore_content_full">ممکن است لازم باشد افزونه‌های احتمالیِ موجود نبودن را نصب کنید و پس از آن، برای استفاده از سرویس‌های ردیابی، به آن‌ها وارد شوید.</string>
-    <string name="tracking_guide">راهنمای ردیابی</string>
     <string name="pref_skip_dupe_chapters">چپتر های تکراری را رد کن</string>
     <string name="enhanced_tracking_info">فعالسازی سرویس پیشرفته برای منابعی که پشتیبانی کنند. کار های افزوده شده به کتابخانه به صورت خودکار ردگیری میشوند.</string>
     <string name="action_track">ردگیری</string>
@@ -558,7 +552,6 @@
     <string name="action_sort_tracker_score">امتیاز رهگیز</string>
     <string name="label_data_storage">داده های و ذخیره سازی</string>
     <string name="action_ok">باشه</string>
-    <string name="download_queue_size_warning">هشدار: حجم زیاد بارگیری ممکن است باعث اهسته تر شدن سرعت ویا مسدود کردن %s از منبع شود. برای اطلاعات بیشتر لمس کنید.</string>
     <string name="skipped_reason_not_always_update">به دلیل این که این سری نیازی به به روز رسانی نداشت رد شد</string>
     <string name="skipped_reason_not_caught_up">به دلیل وجود چپتر های خوانده نشده رد شد</string>
     <string name="skipped_reason_not_started">به دلیل این که هیچ چپتری خوانده نشده بود رد شد</string>
@@ -581,7 +574,6 @@
     <string name="onboarding_permission_ignore_battery_opts">استفاده از باطری</string>
     <string name="onboarding_permission_ignore_battery_opts_description">از وقفه در به روز رسانی های کتاب خانه، بارگیری و پشتیبان گیری های طولانی اجتناب کنید.</string>
     <string name="onboarding_permission_action_grant">اعطا کردن</string>
-    <string name="onboarding_guides_new_user">به %s نا آشنا هستید؟ ما پیشنهاد میکنیم تا یک سر به راهنمای شروع بزنید.</string>
     <string name="onboarding_guides_returning_user">نصب مجدد %s؟</string>
     <string name="pref_relative_format">زمان بندی های نسبی</string>
     <string name="pref_library_update_smart_update">به روز رسانی هوشمند</string>
@@ -595,7 +587,6 @@
     <string name="ext_permission_install_apps_warning">مجوز برای نصب افزونه ها لازم است. به اینجا ضربه بزنید تا اعطا کنید.</string>
     <string name="pref_flash_page_summ">مقدار رد باقی مانده در نمایش گر های E-ink کاهش میابد</string>
     <string name="onboarding_storage_action_select">انتخاب یک پوشه</string>
-    <string name="onboarding_storage_help_action">راهنمای زخیره سازی</string>
     <string name="onboarding_permission_install_apps">مجوز نصب برنامه ها</string>
     <string name="action_create">ایجاد کردن</string>
     <string name="invalid_backup_file_error">خطای کامل:</string>
@@ -614,12 +605,9 @@
     <string name="transition_animation_flip_right">ورق زدن (راست)</string>
     <string name="webgpu_viewer">پردازش گرافیکی وب</string>
     <string name="extensionStoresScreen.deleteStore.body">آیا می‌خواهید فروشگاه افزونه \"%1$s\" (%2$s) را حذف کنید؟</string>
-    <string name="upcoming_guide">راهنمای پیش‌رو</string>
     <string name="crash_screen_title">اوه!</string>
-    <string name="information_cloudflare_help">برای دریافت کمک در مورد کلادفلر اینجا ضربه بزنید</string>
     <string name="library_exported">کتابخانه صادر شد</string>
     <string name="information_no_entries_found">هیچ موردی در این دسته‌بندی یافت نشد</string>
-    <string name="supportUsScreen.currentlySupportedBy">میهون در حال حاضر از حمایت %d+ حامی برخوردار است. می‌خواهیم از تک‌تک شما تشکر کنیم. بیایید با هم میهون را حتی بهتر کنیم.</string>
     <string name="trackers_updated_summary">ردیاب‌ها به چپتر %d به‌روزرسانی شدند</string>
     <string name="tracked_privately">درحال ردیابی خصوصی</string>
     <string name="track_remove_start_date_conf_text">این کار تاریخ شروعی را که قبلاً انتخاب کرده‌اید، از %s حذف خواهد کرد</string>
@@ -633,7 +621,6 @@
     <string name="migrationListScreen.unknownLatestChapter">ناشناخته</string>
     <string name="extensionStoresScreen.addStore.processing">در حال پردازش…</string>
     <string name="migrationConfigScreen.deepSearchModeSubtitle">عنوان را برای جستجوی گسترده‌تر به کلمات کلیدی تجزیه می‌کند</string>
-    <string name="donationCampaign.paragraph2">می‌توانید از طریق Patreon (که روش پیشنهادی است) یا اوپن‌کالکتیو کمک مالی کنید. اگر سؤالی دارید یا مایلید از روش‌های دیگری حمایت کنید، می‌توانید به‌راحتی از طریق سرور دیسکورد Mihon با من در تماس باشید.</string>
     <string name="are_you_sure">مطمئن هستید؟</string>
     <string name="pref_firebase">تحلیل‌ها و گزارش‌های خرابی</string>
     <string name="action_toggle_private_on">ردیابی خصوصی</string>
@@ -655,18 +642,14 @@
     <string name="theme_monochrome">تک‌رنگ</string>
     <string name="migrationConfigScreen.prioritizeByChaptersTitle">تطبیق بر اساس شماره چپتر</string>
     <string name="transition_animation_stack_down">پشته (پایین)</string>
-    <string name="donationCampaign.dismiss">نادیده‌‎گرفتن</string>
     <string name="migrationConfigScreen.prioritizeByChaptersSubtitle">در صورت فعال بودن، عنوانی را انتخاب می‌کند که در دورترین فاصله در پیش‌رو قرار دارد. در غیر این صورت، بر اساس اولویت منبع، اولین مورد منطبق را انتخاب می‌کند.</string>
     <string name="label_mean_score">میانگین نمره</string>
     <string name="file_picker_uri_permission_unsupported">دسترسی پایدار به پوشه برقرار نشد. ممکن است برنامه رفتار غیرمنتظره‌ای داشته باشد.</string>
     <string name="extensionStores">فروشگاه‌های افزونه</string>
-    <string name="supportUsScreen.contactPlatform">دیسکورد</string>
     <string name="pref_debug_info">اطلاعات عیب‌یابی</string>
     <string name="pref_continuous_gap">شکاف</string>
     <string name="pref_reset_viewer_flags">بازنشانی تنظیمات خواندن برای هر سری</string>
     <string name="pref_dump_crash_logs_summary">گزارش‌های خطا را برای اشتراک‌گذاری با توسعه‌دهندگان در یک فایل ذخیره می‌کند</string>
-    <string name="onboarding_storage_help_info">قصد به‌روزرسانی از نسخه‌ای قدیمی‌تر را دارید و نمی‌دانید چه گزینه‌ای را انتخاب کنید؟ برای کسب اطلاعات بیشتر، به راهنمای فضای ذخیره‌سازی مراجعه کنید.</string>
-    <string name="donationCampaign.paragraph3">به هر حال، پشتیبانی از می‌هون توسط من و داوطلبان ادامه خواهد یافت و این پروژه همچنان متن‌باز باقی خواهد ماند.</string>
     <string name="manga_interval_expected_update">پیش‌بینی می‌شود فصل‌های جدید حدود %1$s منتشر شوند؛ بررسی‌ها تقریباً هر %2$s یک‌بار انجام می‌شود.</string>
     <string name="action_add_anyway">به هر حال اضافه کن</string>
     <string name="upcoming_calendar_next">ماه آینده</string>
@@ -700,7 +683,6 @@
     <string name="migrationListScreen.searchManuallyActionLabel">جستجوی دستی</string>
     <string name="export">صادرات</string>
     <string name="cutout_mode_ignore">نادیده‌گرفتن</string>
-    <string name="label_support_us">از ما حمایت کنید</string>
     <string name="notification_incognito_text">غیرفعال کردن حالت ناشناس</string>
     <string name="clear_db_exclude_read">عناوین دارای چپترهای خوانده‌شده را نگه دارید</string>
     <string name="track_error">%1$s خطا: %2$s</string>
@@ -741,7 +723,6 @@
     <string name="source_empty_screen">هیچ منبعی یافت نشد</string>
     <string name="action_webview_close_tab">بستن زبانه</string>
     <string name="pref_user_agent_string">رشته عامل کاربر پیش‌فرض</string>
-    <string name="supportUsScreen.perks">حامیان به کانال‌های اختصاصی دسترسی پیدا می‌کنند و مزایای بیشتری نیز در راه است.</string>
     <string name="no_scanlators_found">ترجمه غیر رسمی یافت نشد</string>
     <string name="pref_filter_upcoming_categories_details">عنوان‌های موجود در دسته‌بندی‌های مستثنی‌شده نمایش داده نمی‌شوند، حتی اگر در هر یک از دسته‌بندی‌های مشمول نیز قرار داشته باشند.</string>
     <string name="scanlator">گروه ترجمه غیررسمی</string>
@@ -775,24 +756,19 @@
     <string name="migrationConfigScreen.dataToMigrateHeader">داده‌های قابل انتقال</string>
     <string name="possible_duplicates_summary">موارد مشابهی با این نام در کتابخانه شما وجود دارد.\n\nیک مورد را برای انتقال انتخاب کنید یا آن را به هر حال اضافه نمایید.</string>
     <string name="custom_cover">جلد سفارشی</string>
-    <string name="supportUsScreen.donationPlatform.opencollective">اوپن کالکتیو</string>
     <string name="unfinished_list">فهرست ناتمام</string>
-    <string name="supportUsScreen.donationPlatform.patreon">پتریون (ترجیحی)</string>
     <string name="label_read_duration">مدت زمان مطالعه</string>
     <string name="pref_invalidate_download_cache_summary">اجبار برنامه به بررسی مجدد چپترهای دانلودشده</string>
     <string name="pref_mark_duplicate_read_chapter_read_existing">پس از خواندن یک چپتر</string>
     <string name="remove_manga">شما در حال حذف «%s» از کتابخانه خود هستید</string>
     <string name="pref_verbose_logging_summary">چاپ گزارش‌های مشروح در گزارش سیستم (عملکرد برنامه را کاهش می‌دهد)</string>
     <string name="artist">هنرمند</string>
-    <string name="notification_size_warning">به‌روزرسانی‌های حجیم به منابع سیستم آسیب می‌رسانند و ممکن است منجر به کندی روند به‌روزرسانی و افزایش مصرف باتری شوند. برای کسب اطلاعات بیشتر، ضربه بزنید.</string>
     <string name="pref_webtoon_vertical_navigator_on_left">ناوبر عمودی را در سمت چپ قرار دهید</string>
-    <string name="library_errors_help">برای راهنمایی در مورد نحوه رفع خطاهای به‌روزرسانی کتابخانه، به %1$s مراجعه کنید</string>
     <string name="extensionStoresScreen.deleteStore.title">حذف فروشگاه افزونه‌ها</string>
     <string name="skipped_reason_not_in_release_period">به دلیل عدم انتظار انتشار در امروز، نادیده گرفته شد</string>
     <string name="file_null_uri_error">هیچ فایلی انتخاب نشده</string>
     <string name="pref_download_new_unread_chapters_only">صرف‌نظر از بارگیری چپترهای خوانده‌شده‌ تکراری</string>
     <string name="description_placeholder">بدون توضیحات</string>
-    <string name="privacy_policy">سیاست حفظ حریم خصوصی</string>
     <string name="onboarding_permission_crashlytics">ارسال گزارش‌های خرابی</string>
     <string name="track_started_reading_date">تاریخ شروع</string>
     <string name="error_user_agent_string_invalid">رشتهٔ عامل کاربر نامعتبر است</string>
@@ -850,7 +826,6 @@
     <string name="onboarding_permission_analytics_description">برای بهبود قابلیت‌های برنامه، داده‌های استفاده را به‌صورت ناشناس ارسال کنید.</string>
     <string name="pref_flash_duration">مدت‌زمان فلاش</string>
     <string name="author">نویسنده</string>
-    <string name="donationCampaign.title">از برنامه لذت می‌برید؟</string>
     <string name="action_notes">یادداشت‌ها</string>
     <string name="wish_list">فهرست علاقه‌مندی‌</string>
     <string name="pref_cutout_mode">حالت بریدگی نمایشگر</string>
@@ -860,7 +835,6 @@
     <string name="crash_screen_description">%s با خطای غیرمنتظره‌ای مواجه شد. پیشنهاد می‌کنیم گزارش‌های خرابی را در کانال پشتیبانی ما در دیسکورد به اشتراک بگذارید.</string>
     <string name="label_tracker_section">ردیاب‌ها</string>
     <string name="non_library_settings">همهٔ موارد خوانده‌شده</string>
-    <string name="donationCampaign.paragraph1">سلام! من توسعه‌دهنده اصلی «می‌هون» هستم و می‌خواهم از شما درخواست کنم که حمایت مالی از توسعه آن را مد نظر قرار دهید. با حمایت کافی، می‌توانم به‌صورت تمام‌وقت روی «می‌هون» کار کنم و بر رفع مشکلات قدیمی و همچنین پیاده‌سازی قابلیت‌هایی که بسیار مورد تقاضا بوده‌اند، تمرکز کنم.</string>
     <string name="confirm_tracker_update">به‌روزرسانی ردیاب‌ها به چپتر %d؟</string>
     <string name="pref_mark_duplicate_read_chapter_read">علامت‌گذاری چپتر تکراری خوانده شده به عنوان خوانده شده</string>
     <string name="migrationConfigScreen.selectedHeader">انتخاب‌شده</string>
@@ -871,7 +845,6 @@
     <string name="label_tracked_titles">عناوین ردیابی‌شده</string>
     <string name="migrationListScreen.copyActionLabel">کپی‌کردن</string>
     <string name="cutout_mode_shift">تغییر</string>
-    <string name="donationCampaign.contactPlatform">دیسکورد</string>
     <string name="exclude_scanlators">استثنا کردن ترجمه غیر رسمی</string>
     <string name="migrationConfigScreen.continueButtonText">ادامه</string>
     <string name="error_saving_picture">خطا در ذخیره تصویر</string>
@@ -883,6 +856,5 @@
     <string name="manga_interval_expected_update_null">این مانگا یا به پایان رسیده است و یا تاریخ انتشار مشخصی برای آن پیش‌بینی نشده است.</string>
     <string name="migrationConfigScreen.enhancedOptionsWarning">این گزینه‌ها کند و خطرناک هستند و ممکن است منجر به اعمال محدودیت‌هایی از سوی منابع شوند</string>
     <string name="migrationListScreen.progressDialog.cancelLabel">لغو</string>
-    <string name="supportUsScreen.contactForDetailsMessage">برای گزینه‌های جایگزین یا هرگونه سؤال مرتبط، به سرور دیسکورد ما بپیوندید.</string>
     <string name="theme_nord">نورد</string>
 </resources>

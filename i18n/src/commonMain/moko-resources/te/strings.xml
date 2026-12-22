@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="information_no_downloads">దిగుమతులు ఏమి లేవు</string>
-    <string name="label_help">సహాయము</string>
     <string name="label_extension_info">పొడిగింపు యొక్క సమాచారము</string>
     <string name="label_extensions">పొడిగింపులు</string>
     <string name="label_migration">వలస</string>
@@ -162,7 +161,6 @@
     <string name="internal_error">అంతర్గత లోపం: మరింత సమాచారం కోసం క్రాష్ లాగ్‌లను తనిఖీ చేయండి</string>
     <string name="pref_appearance_summary">థీమ్, తేదీ మరియు సమయ ఆకృతి</string>
     <string name="channel_errors">లోపాలూ</string>
-    <string name="website">జాలగూడు</string>
     <string name="username">వాడుకరి పేరు</string>
     <string name="completed">పూర్తయింది</string>
     <string name="disabled">అశక్తమైనది</string>

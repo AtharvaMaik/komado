@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.util.fastAll
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.result.LocalResultEventBus
@@ -29,7 +28,6 @@ import eu.kanade.presentation.library.components.LibraryContent
 import eu.kanade.presentation.library.components.LibraryFolderContent
 import eu.kanade.presentation.library.components.LibraryToolbar
 import eu.kanade.presentation.manga.components.LibraryBottomActionMenu
-import eu.kanade.presentation.more.onboarding.GETTING_STARTED_URL
 import eu.kanade.tachiyomi.data.library.LibraryUpdateWorker
 import eu.kanade.tachiyomi.ui.home.ShowBottomNavEvent
 import eu.kanade.tachiyomi.ui.home.TopLevelRoute
@@ -44,7 +42,6 @@ import mihon.core.navigation.MangaRoute
 import mihon.core.navigation.MigrationConfigRoute
 import mihon.feature.books.importing.rememberEpubPickers
 import mihon.icons.materialsymbols.MaterialSymbols
-import mihon.icons.materialsymbols.automirroredrounded.Help
 import mihon.icons.materialsymbols.rounded.Add
 import mihon.icons.materialsymbols.rounded.Folder
 import tachiyomi.core.common.i18n.stringResource
@@ -175,16 +172,10 @@ fun LibraryTab() {
                 LoadingScreen(Modifier.padding(contentPadding))
             }
             state.searchQuery.isNullOrEmpty() && !state.hasActiveFilters && state.isLibraryEmpty -> {
-                val handler = LocalUriHandler.current
                 EmptyScreen(
                     stringRes = MR.strings.information_empty_library,
                     modifier = Modifier.padding(contentPadding),
                     actions = listOf(
-                        EmptyScreenAction(
-                            stringRes = MR.strings.getting_started_guide,
-                            icon = MaterialSymbols.AutoMirroredRounded.Help,
-                            onClick = { handler.openUri(GETTING_STARTED_URL) },
-                        ),
                         EmptyScreenAction(
                             stringRes = MR.strings.action_import_epub,
                             icon = MaterialSymbols.Rounded.Add,

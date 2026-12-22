@@ -41,7 +41,6 @@
     <string name="label_migration">മൈഗ്രേറ്റ് ചെയ്യുക</string>
     <string name="label_extensions">വിപുലീകരണങ്ങൾ</string>
     <string name="label_extension_info">വിപുലീകരണ വിവരം</string>
-    <string name="label_help">സഹായം</string>
     <string name="label_default">സ്ഥിരസ്ഥിതി</string>
     <string name="label_warning">മുന്നറിയിപ്പ്</string>
     <string name="label_started">ആരംഭിച്ചു</string>
@@ -131,7 +130,6 @@
     <string name="onboarding_permission_install_apps">ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യാനുള്ള അനുവാദം</string>
     <string name="action_start_downloading_now">ഡൌൺലോഡ് ചെയ്യാൻ തുടങ്ങുക</string>
     <string name="onboarding_storage_action_select">ഒരു ഫോൾഡർ സെലക്ട് ചെയുക</string>
-    <string name="onboarding_storage_help_action">സ്റ്റോറേജ് ഗൈഡ്</string>
     <string name="onboarding_permission_notifications">നോട്ടിഫിക്കേഷൻ കാണിക്കാനുള്ള അനുവാദം</string>
     <string name="loading">ലോഡിങ്ങ്…</string>
     <string name="action_show_errors">വിശദാംശങ്ങൾ കാണാൻ തട്ടുക</string>
@@ -167,7 +165,6 @@
     <string name="onboarding_permission_analytics">വിശകലനത്തിനുവഴി അനുവദിക്കുക</string>
     <string name="onboarding_permission_crashlytics">ക്രാഷ് ലോഗുകൾ അയയ്ക്കുക</string>
     <string name="pref_category_library">ലൈബ്രറി</string>
-    <string name="onboarding_guides_new_user">%s-ൽ പുതിയവനാവോ? ആരംഭിക്കാൻ മാർഗരേഖ കാണാൻ ഞങ്ങൾ ശുപാർശ ചെയ്യുന്നു.</string>
     <string name="onboarding_permission_action_grant">അനുവദിക്കുക</string>
     <string name="onboarding_guides_returning_user">%s-നെ പുനഃസ്ഥാപിക്കുകയാണോ?</string>
     <string name="action_copy_link">ലിങ്ക് പകര്‍ത്തുക</string>
@@ -191,7 +188,6 @@
     <string name="onboarding_action_next">അടുത്തത്</string>
     <string name="onboarding_action_finish">ആരംഭിക്കുക</string>
     <string name="onboarding_storage_info">%1$s ചാപ്റ്റർ ഡൗൺലോഡുകൾ, ബാക്കപ്പുകൾ എന്നിവയും മറ്റും സംഭരിക്കുന്ന ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക.\n\nഒരു പ്രത്യേക ഫോൾഡർ ശുപാർശ ചെയ്യുന്നു.\n\nതിരഞ്ഞെടുത്ത ഫോൾഡർ: %2$s</string>
-    <string name="onboarding_storage_help_info">പഴയ പതിപ്പിൽ നിന്ന് അപ്ഡേറ്റ് ചെയ്യുകയാണ്, എന്ത് തിരഞ്ഞെടുക്കണമെന്ന് ഉറപ്പില്ലേ? കൂടുതൽ വിവരങ്ങൾക്ക് സ്റ്റോറേജ് ഗൈഡ് കാണുക.</string>
     <string name="onboarding_permission_install_apps_description">ഉത്ഭവ വിപുലീകരണങ്ങൾ ഇൻസ്റ്റോൾ ചെയ്യാൻ</string>
     <string name="onboarding_permission_notifications_description">ലൈബ്രറി അപ്‌ഡേറ്റുകൾക്കും മറ്റും അറിയിപ്പ് നേടുക.</string>
     <string name="onboarding_permission_ignore_battery_opts">പശ്ചാത്തല ബാറ്ററി ഉപയോഗം</string>
@@ -209,7 +205,6 @@
     <string name="migrationListScreenTitle">സ്ഥലാന്തരീകരണം</string>
     <string name="migrationConfigScreen.continueButtonText">തുടരുക</string>
     <string name="migrationConfigScreen.availableHeader">ലഭ്യം</string>
-    <string name="label_support_us">ഞങ്ങളെ സഹായിക്കു</string>
     <string name="label_auto">യാന്ത്രികമായ</string>
     <string name="action_display_unread_badge">വായിച്ചിട്ടിലാത്ത അദ്ധ്യായം</string>
     <string name="action_move_to_bottom_all_for_series">പരമ്പര അടിത്തട്ടിലേക്ക് നീക്കുക</string>

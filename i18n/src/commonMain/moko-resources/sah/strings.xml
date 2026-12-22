@@ -36,7 +36,6 @@
     <string name="information_no_recent_manga">Бүтэһик кэмҥэ тугу да аахпатын</string>
     <string name="information_no_recent">Саҥардыылар суохтар</string>
     <string name="information_no_downloads">Хачаайдааһын суох</string>
-    <string name="label_help">Көмө</string>
     <string name="label_extension_info">Кэҥэтии туһунан</string>
     <string name="label_extensions">Кэҥэтии</string>
     <string name="label_migration">Көһүү</string>
@@ -254,7 +253,6 @@
     <string name="battery_optimization_disabled">Батарея тупсуруута араарыллынна</string>
     <string name="whats_new">Туох саҥа баарый</string>
     <string name="version">Биэрсия</string>
-    <string name="website">Үөп сир</string>
     <string name="licenses">Аһаҕас төрүттээх лицензиялар</string>
     <string name="check_for_updates">Саҥардыы баар буолуутун бэрэбиэркэлээһин</string>
     <string name="action_global_search_hint">Толору көрдөөһүн…</string>
@@ -286,7 +284,6 @@
     <string name="unknown">Биллибэт</string>
     <string name="ongoing">Салҕанар</string>
     <string name="unknown_author">Биллибэт суруйааччы</string>
-    <string name="local_source_help_guide">Төрүт локальнай салалтата</string>
     <string name="browse">Көрдөөһүн</string>
     <string name="latest">Тиһэх</string>
     <string name="action_global_search_query">\"%1$s\" толору көрдөө</string>
@@ -364,7 +361,6 @@
     <string name="spen_next_page">Аныгыскы сирэй</string>
     <string name="spen_previous_page">Иннинээҕи сирэй</string>
     <string name="file_picker_error">Билэни талар эбилик булуллубата</string>
-    <string name="migration_help_guide">Төрүттэр көһөрүүтүн туһунан салалта</string>
     <string name="pref_viewer_nav">Нэбигээссийэ бэлиэтэ</string>
     <string name="edge_nav">Кытыы</string>
     <string name="kindlish_nav">Kindle курдук</string>

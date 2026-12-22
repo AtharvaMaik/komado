@@ -13,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.navigation3.runtime.result.LocalResultEventBus
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import eu.kanade.presentation.browse.BrowseSourceContent
@@ -31,20 +30,17 @@ import mihon.feature.migration.list.MatchOverrideEvent
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.FilterList
 import mihon.presentation.core.util.collectAsLazyPagingItems
-import tachiyomi.core.common.Constants
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.LoadingScreen
-import tachiyomi.source.local.LocalSource
 @Composable
 fun MigrateSourceSearchScreen(
     currentMangaId: Long,
     sourceId: Long,
     query: String?,
 ) {
-    val uriHandler = LocalUriHandler.current
     val navigator = LocalNavigator.current
     val resultEventBus = LocalResultEventBus.current
 
@@ -116,8 +112,6 @@ fun MigrateSourceSearchScreen(
                     ),
                 )
             },
-            onHelpClick = { uriHandler.openUri(Constants.URL_HELP) },
-            onLocalSourceHelpClick = { uriHandler.openUri(LocalSource.HELP_URL) },
             onMangaClick = openMigrateDialog,
             onMangaLongClick = { navigator.push(MangaRoute(it.id, true)) },
         )

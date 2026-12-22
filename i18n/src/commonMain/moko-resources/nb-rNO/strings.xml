@@ -230,7 +230,6 @@
     <string name="update_check_confirm">Last ned</string>
     <string name="channel_common">Vanlig</string>
     <string name="filter_mode_screen">Skjerm</string>
-    <string name="label_help">Hjelp</string>
     <string name="action_display_download_badge">Last ned kapitler</string>
     <string name="pref_library_columns">Rutenettstørrelse</string>
     <string name="untrusted_extension_message">Skadelige utvidelser kan lese alle lagrede innloggingsdetaljer eller kjøre vilkårlig kode. \n \nVed å godta denne utvidelsen, aksepterer du disse risikoene.</string>
@@ -303,7 +302,6 @@
     <string name="manga_info_collapse">Mindre</string>
     <string name="manga_info_expand">Mer</string>
     <string name="pinned_sources">Festet</string>
-    <string name="website">Nettside</string>
     <string name="creating_backup_error">Sikkerhetskopiering mislyktes</string>
     <string name="pref_category_reading">Leser</string>
     <string name="pref_always_show_chapter_transition">Alltid vis kapittelovergang</string>
@@ -333,7 +331,6 @@
     <string name="loader_not_implemented_error">Kilden ikke funnet</string>
     <string name="pref_category_for_this_series">For denne serien</string>
     <string name="unknown_author">Ukjent forfatter</string>
-    <string name="local_source_help_guide">Lokal kildeguide</string>
     <string name="downloaded_only_summary">Filtrerer alle oppføringer i biblioteket ditt</string>
     <string name="check_for_updates">Se etter oppdateringer</string>
     <string name="battery_optimization_setting_activity_not_found">Kunne ikke åpne enhetens innstillinger</string>
@@ -391,7 +388,6 @@
     <string name="spen_next_page">Neste side</string>
     <string name="spen_previous_page">Forrige side</string>
     <string name="file_picker_error">Ingen app for filvelging funnet</string>
-    <string name="migration_help_guide">Veiledning for kilde-flytting</string>
     <string name="clear_history_confirmation">Er du sikker? All historikk vil gå tapt.</string>
     <string name="clear_history_completed">Historikken er slettet</string>
     <string name="pref_clear_history">Slett historikk</string>
@@ -442,7 +438,6 @@
     <string name="pref_create_folder_per_manga">Lagre sider i egne mapper</string>
     <string name="pref_reader_actions">Handlinger</string>
     <string name="pref_dark_theme_pure_black">Helt svart</string>
-    <string name="getting_started_guide">Oppstartsveiledning</string>
     <string name="information_empty_category_dialog">Du har ingen kategorier enda.</string>
     <string name="unread">Ulest</string>
     <string name="error_sharing_cover">Klarte ikke å dele omslag</string>
@@ -456,7 +451,6 @@
     <string name="label_background_activity">Bakgrunnsaktivitet</string>
     <string name="action_track">Spor</string>
     <string name="enhanced_services">Forbedret sporere</string>
-    <string name="tracking_guide">Sporingsveiledning</string>
     <string name="pref_remove_exclude_categories">Utelukkede kategorier</string>
     <string name="pref_lowest">Laveste</string>
     <string name="pref_low">Lav</string>
@@ -503,12 +497,10 @@
     <string name="pref_verbose_logging">Sirlig loggføring</string>
     <string name="pref_verbose_logging_summary">Skriv utfyllende logg til systemloggen (reduserer programytelse)</string>
     <string name="label_warning">Advarsel</string>
-    <string name="notification_size_warning">Store oppdateringer skader kilder og kan føre til tregere oppdateringer samt økt batteribruk. Trykk for å lære mer.</string>
     <string name="backup_info">Du bør oppbevare ekstra kopier av sikkershetskopier andre steder også. Sikkerhetskopier kan inneholde sensitiv data, inkludert eventuelle lagrede passord. Vær forsiktig ved deling.</string>
     <string name="update_72hour">Hver 3. dag</string>
     <string name="connected_to_wifi">Bare på Wi-Fi</string>
     <string name="action_show_manga">Vis oppføring</string>
-    <string name="privacy_policy">Personvernerklæring</string>
     <string name="publishing_finished">Ferdig publisert</string>
     <string name="pref_update_only_completely_read">Hopp over oppføringer med uleste kapitler</string>
     <string name="cancelled">Kansellert</string>
@@ -518,8 +510,6 @@
     <string name="database_clean">Ingenting å fjerne</string>
     <string name="skipped_reason_not_caught_up">Hoppet over fordi det er uleste kapitler</string>
     <string name="skipped_reason_completed">Hoppet over fordi serien er fullført</string>
-    <string name="download_queue_size_warning">Advarsel: store bulknedlastinger kan føre til at kilder blir tregere og/eller blokkerer %s. Trykk for å lære mer.</string>
-    <string name="library_errors_help">For hjelp til å fikse bibliotekoppdateringsfeil, se %1$s</string>
     <string name="action_display_cover_only_grid">Kun omslags-rutenett</string>
     <string name="pref_update_only_started">Hopp over oppføringer som ikke er påbegynt</string>
     <string name="pref_landscape_zoom">Zoom automatisk inn for brede bilder</string>
@@ -652,7 +642,6 @@
     <string name="has_results">Har resultater</string>
     <string name="syncing_library">Synkroniserer biblioteket</string>
     <string name="library_sync_complete">Biblioteksynkronisering fullført</string>
-    <string name="information_cloudflare_help">Trykk her for å få hjelp med Cloudflare</string>
     <string name="download_cache_invalidated">Nedlastingsindeksen er ugyldiggjort</string>
     <string name="create_backup_file_error">Kunne ikke opprette en backup-fil</string>
     <string name="track_activity_name">Sporerinnlogging</string>
@@ -688,7 +677,6 @@
     <string name="exclude_scanlators">Ekskluder skanningsoversettere</string>
     <string name="onboarding_storage_action_select">Velg en mappe</string>
     <string name="pref_onboarding_guide">Introduksjonsguide</string>
-    <string name="onboarding_guides_new_user">Ny til %s? Vi anbefaler å sjekke ut startveiledningen.</string>
     <string name="onboarding_action_finish">Kom i gang</string>
     <string name="onboarding_heading">Velkommen!</string>
     <string name="onboarding_guides_returning_user">Reinstallerer du %s?</string>
@@ -710,8 +698,6 @@
     <string name="ext_permission_install_apps_warning">Tillatelse er nødvendig for å installere utvidelser. Trykk her for å tillate.</string>
     <string name="private_settings">Inkluder sensitive innstillinger (f.eks., innloggingstoken for sporer)</string>
     <string name="onboarding_permission_action_grant">Tillat</string>
-    <string name="onboarding_storage_help_info">Oppdaterer du fra en eldre versjon og er usikker på hva du skal velge? Sjekk lagringsguiden for mer informasjon.</string>
-    <string name="onboarding_storage_help_action">Lagringsguiden</string>
     <string name="theme_nord">Nord</string>
     <string name="manga_interval_expected_update_soon">Snart</string>
     <string name="ext_revoke_trust">Fjern tilliten til ukjente utvidelser</string>

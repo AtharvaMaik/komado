@@ -27,8 +27,6 @@
     <string name="label_migration">Veguhezîne</string>
     <string name="label_extensions">Pêvek</string>
     <string name="label_extension_info">Agahiyên pêvekê</string>
-    <string name="label_help">Alîkarî</string>
-    <string name="label_support_us">Piştgirîya Me Bike</string>
     <string name="label_default">Herdemî</string>
     <string name="label_warning">Hişyarî</string>
     <string name="label_auto">Xwekar</string>
@@ -143,7 +141,6 @@
     <string name="onboarding_action_finish">Dest pê bike</string>
     <string name="onboarding_storage_info">Peldankekê hilbijêre ku %1$s daxistinên beşan, yedekan û her weha li wir bihewîne.\n\nPeldankeke taybet tê pêşniyarkirin.\n\nPeldanka hilbijartî: %2$s</string>
     <string name="onboarding_storage_action_select">Peldankekê hilbijêre</string>
-    <string name="onboarding_storage_help_action">Rêbera hilanînê</string>
     <string name="onboarding_permission_install_apps">Destûra sazkirina sepanan</string>
     <string name="onboarding_permission_install_apps_description">Ji bo sazkirina pêveka.</string>
     <string name="onboarding_permission_notifications">Destûra agahdarîyan</string>
@@ -156,7 +153,6 @@
     <string name="onboarding_permission_analytics">Destûrê bide amaran</string>
     <string name="onboarding_permission_analytics_description">Ji bo pêşxistina taybetmendiyên sepanê, daneyên xebatên anonîm bişîne.</string>
     <string name="onboarding_permission_action_grant">Destûrê bide</string>
-    <string name="onboarding_guides_new_user">Di %s de nû yî? Em pêşniyar dikin ku tu li rêbera destpêkê binerî.</string>
     <string name="onboarding_guides_returning_user">Tu dîsa %s\'ê dadixînî?</string>
     <string name="pref_category_general">Giştî</string>
     <string name="pref_category_appearance">Rûkar</string>
@@ -204,7 +200,6 @@
     <string name="snack_add_to_library">Têxa pirtûkxaneyê?</string>
     <string name="action_sort_tracker_score">Puana şopger</string>
     <string name="services">Şopger</string>
-    <string name="tracking_guide">Rêbera şopandinê</string>
     <string name="tracking_info">Hevdemkirina yekalî ji bo nûkirina pêşveçûna beşan a di xizmetên şopger ên derve de. Ji bişkoka şopandinê ya her babetî, şopsndinê saz bikê.</string>
     <string name="pref_date_format">Formata dirokê</string>
     <string name="pref_display_images_description">Wêneyên di danasîna mangayan de nîşan bide</string>

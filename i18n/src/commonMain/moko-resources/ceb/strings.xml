@@ -41,7 +41,6 @@
     <string name="label_recent_manga">Kasaysayan</string>
     <string name="label_backup">Tabang ug sa Pagpasig-uli</string>
     <string name="action_filter">Pagsala</string>
-    <string name="label_help">Tabang</string>
     <string name="label_warning">Pasidaan</string>
     <string name="action_sort_latest_chapter">Pinakabag-o nga kapitulo</string>
     <string name="action_sort_last_manga_update">Katapusan nga update sa manga</string>
@@ -237,7 +236,7 @@
     <string name="none">Wala</string>
     <string name="ext_pending">Naghulat</string>
     <string name="ext_app_info">Impormasyon sa app</string>
-    <string name="untrusted_extension_message">Kini nga extension gipirmahan gamit ang dili kasaligan nga sertipiko ug wala gi-aktibo. \n \nAng usa ka malisyoso nga extension mahimong makabasa sa bisan unsang mga kredensyal sa pag-login nga gitipigan sa Mihon o ipatuman ang arbitraryong code. \n \nPinaagi sa pagsalig niini nga sertipiko gidawat nimo kini nga mga risgo.</string>
+    <string name="untrusted_extension_message">Kini nga extension gipirmahan gamit ang dili kasaligan nga sertipiko ug wala gi-aktibo. \n \nAng usa ka malisyoso nga extension mahimong makabasa sa bisan unsang mga kredensyal sa pag-login nga gitipigan sa Komado o ipatuman ang arbitraryong code. \n \nPinaagi sa pagsalig niini nga sertipiko gidawat nimo kini nga mga risgo.</string>
     <string name="pref_cutout_short">Ipakita ang sulod sa ginunting nga lugar</string>
     <string name="pref_page_transitions">I-animate ang mga transisyon sa panid</string>
     <string name="pref_custom_brightness">Custom nga kahayag</string>
@@ -287,7 +286,6 @@
     <string name="pref_category_auto_download">Awtomatikong pag-download</string>
     <string name="pref_download_new_categories_details">Ang manga sa wala iapil nga mga kategorya dili ma-download bisan kung naa usab sila sa mga gilakip nga kategorya.</string>
     <string name="save_chapter_as_cbz">I-save ingon CBZ archive</string>
-    <string name="tracking_guide">Giya sa pagsubay</string>
     <string name="network_not_metered">Lamang sa ummetered network</string>
     <string name="ext_info_language">Pinulongan sa Extension</string>
     <string name="ext_info_version">Extension nga Bersyon</string>
@@ -387,7 +385,6 @@
     <string name="pref_disable_battery_optimization_summary">Nagtabang sa mga update sa librarya sa background ug pag-backup</string>
     <string name="pref_verbose_logging">Verbose logging</string>
     <string name="whats_new">Unsay bag-o</string>
-    <string name="privacy_policy">Polisiya sa pagkapribado</string>
     <string name="downloaded_only_summary">Pagsala sa tanang manga sa imong library</string>
     <string name="licenses">Mga lisensya sa open source</string>
     <string name="label_downloaded_only">Na-download lang</string>
@@ -415,7 +412,7 @@
     <string name="label_local">Lokal</string>
     <string name="pref_appearance_summary">Tema, format sa petsa ug panahon</string>
     <string name="action_not_now">Dili karon</string>
-    <string name="information_webview_required">Gikinahanlan ang WebView alang sa Mihon</string>
+    <string name="information_webview_required">Gikinahanlan ang WebView alang sa Komado</string>
     <string name="information_required_plain">*gikinahanlan</string>
     <string name="selected">Napili</string>
 </resources>

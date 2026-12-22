@@ -53,7 +53,6 @@
     <string name="label_sources">سەرچاوەکان</string>
     <string name="information_no_recent_manga">هیچ مانگایەکت لەم دواییانە نەخوێندووەتەوە</string>
     <string name="label_extension_info">زانیاری زیادکراو</string>
-    <string name="label_help">یارمەتی</string>
     <string name="information_empty_library">تۆماری ڕابردووەکەت بەتاڵە</string>
     <string name="action_search_settings">گەڕان لە ناو سازکارییەکان</string>
     <string name="action_mark_as_unread">وەک نەخوێندراوێک ئاماژەی پێبکە</string>

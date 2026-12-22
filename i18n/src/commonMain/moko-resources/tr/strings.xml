@@ -255,7 +255,6 @@
     <string name="filter_mode_screen">Ekran</string>
     <string name="filter_mode_lighten">Soldurma / Açıklaştırma</string>
     <string name="filter_mode_darken">Yanma / Koyulaştırma</string>
-    <string name="label_help">Yardım</string>
     <string name="no_results_found">Sonuç bulunmadı</string>
     <string name="migration_selection_prompt">Taşımak için bir kaynak seçin</string>
     <string name="action_webview_back">Geri</string>
@@ -321,7 +320,6 @@
     <string name="add_to_library">Kitaplığa ekle</string>
     <string name="manga_info_collapse">Daha az</string>
     <string name="manga_info_expand">Daha fazla</string>
-    <string name="website">Web sitesi</string>
     <string name="information_webview_required">Uygulamanın çalışabilmesi için WebView gereklidir</string>
     <string name="licenses">Açık kaynak lisansları</string>
     <string name="label_downloaded_only">Yalnızca indirilen</string>
@@ -333,7 +331,6 @@
     <string name="backup_in_progress">Yedekleme zaten devam ediyor</string>
     <string name="check_for_updates">Güncellemeleri kontrol et</string>
     <string name="last_used_source">Son kullanılan</string>
-    <string name="local_source_help_guide">Yerel kaynak kılavuzu</string>
     <string name="restore_duration">%1$02d dk, %2$02d sn</string>
     <string name="downloaded_only_summary">Kitaplığınızdaki tüm girdileri filtreler</string>
     <string name="gray_background">Gri</string>
@@ -397,7 +394,6 @@
     <string name="clear_history_completed">Geçmiş temizlendi</string>
     <string name="spen_next_page">Sonraki sayfa</string>
     <string name="spen_previous_page">Önceki sayfa</string>
-    <string name="migration_help_guide">Kaynak taşıma kılavuzu</string>
     <string name="file_picker_error">Dosya seçme uygulaması bulunamadı</string>
     <string name="pref_viewer_nav">Dokunma bölgeleri</string>
     <string name="edge_nav">Kenar</string>
@@ -460,7 +456,6 @@
     <string name="cover_saved">Kapak kaydedildi</string>
     <string name="manga_cover">Kapak</string>
     <string name="categorized_display_settings">Her kategori için ayrı sıralama ayarları</string>
-    <string name="tracking_guide">İzleyici kılavuzu</string>
     <string name="information_empty_category_dialog">Henüz bir kategoriniz yok.</string>
     <string name="action_start_downloading_now">Şimdi indirmeye başla</string>
     <string name="about_dont_kill_my_app">Bazı üreticilerin arka plan hizmetlerini durduran ek uygulama kısıtlamaları vardır. Bu web sitesi bu durumun nasıl düzeltileceği hakkında daha fazla bilgi verir.</string>
@@ -489,7 +484,6 @@
     <string name="label_default">Varsayılan</string>
     <string name="pref_category_appearance">Görünüm</string>
     <string name="action_track">İzle</string>
-    <string name="getting_started_guide">Başlangıç kılavuzu</string>
     <string name="pref_tablet_ui_mode">Tablet arayüzü</string>
     <string name="pref_remove_exclude_categories">Hariç tutulan kategoriler</string>
     <string name="ext_app_info">Uygulama bilgisi</string>
@@ -502,11 +496,9 @@
     <string name="label_warning">Uyarı</string>
     <string name="action_display_language_badge">Dil</string>
     <string name="backup_info">Yedeklerin kopyalarını başka yerlerde de tutmalısınız. Yedekler, şifreler dahil olmak üzere hassas verileri içerebilirler; paylaşıyorsanız dikkat edin.</string>
-    <string name="notification_size_warning">Büyük güncellemeler kaynaklara zarar verir ve daha yavaş güncellemelere ve ayrıca pil kullanımının artmasına neden olabilir. Daha fazla bilgi için dokunun.</string>
     <string name="pref_verbose_logging">Ayrıntılı günlük kaydı</string>
     <string name="pref_verbose_logging_summary">Ayrıntılı günlükleri sistem günlüğüne yaz (uygulama performansını düşürür)</string>
     <string name="connected_to_wifi">Yalnızca kablosuz ağda</string>
-    <string name="download_queue_size_warning">Uyarı: Büyük toplu indirmeler kaynakların yavaşlamasına ve/veya %s\'u engellemesine neden olabilir. Daha fazla bilgi için dokunun.</string>
     <string name="update_72hour">3 günde bir</string>
     <string name="ext_update_all">Tümünü güncelle</string>
     <string name="pref_auto_clear_chapter_cache">Uygulama başlatıldığında bölüm önbelleğini temizle</string>
@@ -515,11 +507,9 @@
     <string name="extension_api_error">Kullanılabilir uzantılar alınamadı</string>
     <string name="save_chapter_as_cbz">CBZ arşivi olarak kaydet</string>
     <string name="publishing_finished">Yayımı tamamlandı</string>
-    <string name="privacy_policy">Gizlilik politikası</string>
     <string name="cancelled">İptal edildi</string>
     <string name="on_hiatus">Molada</string>
     <string name="action_show_manga">Girdiyi göster</string>
-    <string name="library_errors_help">Kitaplık güncelleme hatalarının nasıl düzeltileceği konusunda yardım için bkz. %1$s</string>
     <string name="action_display_cover_only_grid">Izgara (Yalnızca kapak)</string>
     <string name="pref_update_only_completely_read">Okunmamış bölümü olan girdileri atla</string>
     <string name="pref_update_only_started">Başlanmamış girdileri atla</string>
@@ -652,7 +642,6 @@
     <string name="delete_downloaded">İndirilenleri sil</string>
     <string name="create_backup_file_error">Yedekleme dosyası oluşturulamadı</string>
     <string name="download_cache_invalidated">İndirme dizini tekrar oluşturuluyor</string>
-    <string name="information_cloudflare_help">Cloudflare ile ilgili yardım için buraya dokunun</string>
     <string name="exception_unknown_host">%s verisine erişilemedi</string>
     <string name="track_activity_name">İzleyici girişi</string>
     <string name="library_sync_complete">Kitaplık eşitlemesi tamamlandı</string>
@@ -688,7 +677,6 @@
     <string name="action_bar_up_description">Yukarı git</string>
     <string name="onboarding_storage_action_select">Klasör seç</string>
     <string name="pref_onboarding_guide">Başlangıç rehberi</string>
-    <string name="onboarding_guides_new_user">%s\'da yeni misiniz? Başlangıç rehberine göz atmanızı tavsiye ederiz.</string>
     <string name="onboarding_action_finish">Başlayın</string>
     <string name="onboarding_heading">Hoş geldiniz!</string>
     <string name="onboarding_guides_returning_user">%s\'u yeniden mi yüklüyorsunuz?</string>
@@ -708,9 +696,7 @@
     <string name="private_settings">Hassas ayarları dahil et (örn. izleyici oturum açma bilgileri)</string>
     <string name="manga_interval_expected_update">Sonraki bölümlerin %1$s içinde yayınlanacağı tahmin ediliyor, her %2$s içinde bir kontrol ediliyor.</string>
     <string name="invalid_backup_file_error">Tüm hata:</string>
-    <string name="onboarding_storage_help_action">Depolama kılavuzu</string>
     <string name="manga_interval_custom_amount">Özel güncelleme sıklığı:</string>
-    <string name="onboarding_storage_help_info">Eski bir sürümden güncelleme yapıyorsunuz ve neyi seçeceğinizden emin değil misiniz? Daha fazla bilgi için depolama kılavuzuna bakın.</string>
     <string name="pref_library_update_smart_update">Akıllı güncelleme</string>
     <string name="theme_nord">Nord</string>
     <string name="ext_revoke_trust">Güvenilmiş bilinmeyen uzantıları geri al</string>
@@ -731,7 +717,6 @@
     <string name="file_picker_uri_permission_unsupported">Stabil klasör erişimi sağlanamadı. Uygulama belirsiz çalışabilir.</string>
     <string name="label_upcoming">Takvim</string>
     <string name="action_view_upcoming">Gelecek Güncellemeleri Görüntüle</string>
-    <string name="upcoming_guide">Yakında Gelecek Rehberi</string>
     <string name="upcoming_calendar_next">Gelecek Ay</string>
     <string name="upcoming_calendar_prev">Önceki Ay</string>
     <string name="pref_download_new_unread_chapters_only">Yinelenen okunmuş bölümlerin indirilmesini atla</string>
@@ -825,19 +810,6 @@
     <string name="action_webview_close_tab">Sekmeyi kapat</string>
     <string name="action_filter_excluded_scanlators">Hariç tutulan Çevirenleri filtrele</string>
     <string name="download_bookmarked">Yer imli</string>
-    <string name="label_support_us">Bizi Destekleyin</string>
-    <string name="supportUsScreen.perks">Patronlar, özel kanallara ve gelecekte daha fazlasına erişim elde eder.</string>
-    <string name="supportUsScreen.donationPlatform.patreon">Patreon (tercih edilen)</string>
-    <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>
-    <string name="supportUsScreen.currentlySupportedBy">Mihon, şu anda %d+ patron tarafından desteklenmektedir. Her birinize ayrı olarak teşekkür etmek istiyoruz. Hadi Mihon\'u birlikte daha iyi yapalım.</string>
-    <string name="supportUsScreen.contactForDetailsMessage">Başka seçenekler ve sorularınız için Discord sunucumuza katılın.</string>
-    <string name="supportUsScreen.contactPlatform">Discord</string>
-    <string name="donationCampaign.title">Uygulamayı beğendiniz mi?</string>
-    <string name="donationCampaign.paragraph1">Merhaba! Ben, Mihon\'un ana geliştiricisiyim ve geliştirme sürecine maddi olarak destek olmayı düşünmenizi isterim. Yeterli destek olursa Mihon üzerinde tam zamanlı olarak çalışabilirim ve uzun zamandır olan sorunlara ve çok istenen özelliklere odaklanabilirim.</string>
-    <string name="donationCampaign.paragraph2">Patreon (tercih edilen) veya OpenCollective üzerinden bağışta bulunabilirsiniz. Sorularınız varsa veya başka bir yolla destek olmak isterseniz Mihon\'un Discord sunucusu üzerinden bana ulaşmaktan çekinmeyin.</string>
-    <string name="donationCampaign.paragraph3">Ancak ne olursa olsun Mihon, ben ve gönüllü insanlar tarafından geliştirilmeye devam edecek ve açık kaynak kodlu olarak kalacaktır.</string>
-    <string name="donationCampaign.contactPlatform">Discord</string>
-    <string name="donationCampaign.dismiss">Kapat</string>
     <string name="extensionStores">Uzantı mağazaları</string>
     <string name="action.addExtensionStore">Uzantı mağazası ekle</string>
     <string name="extensionStoresScreen.emptyLabel">Henüz uzantı mağazası eklemediniz</string>

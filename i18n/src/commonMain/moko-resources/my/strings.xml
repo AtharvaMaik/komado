@@ -22,7 +22,6 @@
     <string name="label_stats">စာရင်းအင်းများ</string>
     <string name="label_migration">ပေါင်းစပ်မှု</string>
     <string name="label_extension_info">ချိတ်ဆက်မှု အချက်အလက်</string>
-    <string name="label_help">အကူအညီ</string>
     <string name="label_default">ပုံသေ</string>
     <string name="label_warning">သတိပေးချက်</string>
     <string name="label_started">စတင်သည်။</string>
@@ -49,9 +48,7 @@
     <string name="action_pin">ပင်ထောက်မည်။</string>
     <string name="action_unpin">ပင်မထောက်တော့ပါ။</string>
     <string name="onboarding_action_finish">စတင်မည်။</string>
-    <string name="onboarding_storage_help_action">သိုလှောင်မှုလမ်းညွှန်</string>
     <string name="onboarding_permission_action_grant">ခွင့်ပြုခြင်း</string>
-    <string name="onboarding_guides_new_user">%s ကို ခုမှ စသုံးသူးလား? စတင်အသုံးပြုနည်းလမ်းညွှန်ကို ကြည့်ရှုရန် အကြံပြုပါတယ်။</string>
     <string name="onboarding_guides_returning_user">ပြန်လည်အသုံးပြုသူများအတွက်လမ်းညွှန်</string>
     <string name="pref_category_general">ယေဘူယျ</string>
     <string name="pref_category_appearance">ပုံစံ</string>
@@ -170,7 +167,6 @@
     <string name="onboarding_permission_install_apps">အက်ပလီကေးရှင်းများတပ်ဆင်ခွင့်</string>
     <string name="onboarding_permission_install_apps_description">အက်ပလီကေးရှင်းတပ်ဆင်ရန်ခွင့်ပြုပါ</string>
     <string name="onboarding_permission_notifications">သတိပေးချက်များခွင့်ပြုမည်</string>
-    <string name="onboarding_storage_help_info">ဗားရှင်းဟောင်းမှ တင်မြှင့်မှု ပြုလုပ်နေပြီး ရွေးချယ်ရန် သေချာမသိပါက သိုလှောင်မှုလမ်းညွှန်ကို ဖတ်ပါ။</string>
     <string name="onboarding_permission_notifications_description">စာအုပ်စင် အပ်ဒေ့များနှင့် အခြားသော အကြောင်းအရာများအတွက် အကြောင်းကြားမှုများ ရယူပါ။</string>
     <string name="onboarding_permission_ignore_battery_opts">ဘက်ထရီအနေအထားများကိုသွင်းခြင်း</string>
     <string name="onboarding_permission_ignore_battery_opts_description">ဘက်ထရီစွမ်းအင်ကြီးလွန်ခြင်းများအားလုံးဖော်ပြပါ</string>

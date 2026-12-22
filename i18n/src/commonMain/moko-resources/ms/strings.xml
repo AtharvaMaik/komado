@@ -250,7 +250,6 @@
     <string name="copy">Salin</string>
     <string name="information_empty_category">Anda tidak mempunyai kategori. Ketik butang tambah untuk membuat satu untuk mengatur pustaka anda.</string>
     <string name="pref_color_filter_mode">Mod turas warna campuran</string>
-    <string name="label_help">Bantuan</string>
     <string name="filter_mode_overlay">Lapisan atas</string>
     <string name="filter_mode_multiply">Berganda</string>
     <string name="filter_mode_screen">Skrin</string>
@@ -322,7 +321,6 @@
     <string name="add_to_library">Tambah ke Pustaka</string>
     <string name="pinned_sources">Disematkan</string>
     <string name="licenses">Lesen perisian sumber terbuka</string>
-    <string name="website">Laman web</string>
     <string name="restoring_backup_canceled">Pemulihan dibatalkan</string>
     <string name="restoring_backup_error">Pemulihan sandaran gagal</string>
     <string name="restore_in_progress">Pemulihan sudah pun berjalan</string>
@@ -333,7 +331,6 @@
     <string name="label_downloaded_only">Dimuat turun sahaja</string>
     <string name="last_used_source">Terakhir digunakan</string>
     <string name="check_for_updates">Semak untuk kemas kini</string>
-    <string name="local_source_help_guide">Panduan penggunaan sumber lokal</string>
     <string name="restore_duration">%1$02d minit, %2$02d saat</string>
     <string name="downloaded_only_summary">Tapis semua entri di dalam pustaka anda</string>
     <string name="gray_background">Kelabu</string>
@@ -397,7 +394,6 @@
     <string name="clear_history_completed">Sejarah dipadamkan</string>
     <string name="spen_next_page">Muka surat seterusnya</string>
     <string name="spen_previous_page">Muka surat terdahulu</string>
-    <string name="migration_help_guide">Panduan memindahkan sumber</string>
     <string name="file_picker_error">Tiada aplikasi memilih fail</string>
     <string name="pref_viewer_nav">Zon ketik</string>
     <string name="edge_nav">Sisi</string>
@@ -460,7 +456,6 @@
     <string name="cover_saved">Muka hadapan disimpan</string>
     <string name="manga_cover">Muka hadapan</string>
     <string name="categorized_display_settings">Tetapan setiap kategori untuk susunan</string>
-    <string name="tracking_guide">Panduan penjejakan</string>
     <string name="information_empty_category_dialog">Anda belum mempunyai kategori.</string>
     <string name="action_start_downloading_now">Mula memuat turun sekarang</string>
     <string name="pref_dark_theme_pure_black">Mod gelap hitam asli</string>
@@ -489,7 +484,6 @@
     <string name="label_default">Lalai</string>
     <string name="pref_category_appearance">Penampilan</string>
     <string name="action_track">Jejak</string>
-    <string name="getting_started_guide">Panduan penggunaan</string>
     <string name="pref_tablet_ui_mode">UI tablet</string>
     <string name="pref_remove_exclude_categories">Kategori dikecualikan</string>
     <string name="ext_app_info">Maklumat aplikasi</string>
@@ -504,18 +498,14 @@
     <string name="label_warning">Amaran</string>
     <string name="action_display_language_badge">Bahasa</string>
     <string name="backup_info">Anda patut simpan salinan sandaran di tempat lain juga. Sandaran mungkin mengandungi data sulit termasuk kata laluan tersimpan; hati-hati jika berkongsi.</string>
-    <string name="notification_size_warning">Kemas kini besar membahayakan sumber dan boleh menjadikan kemas kini lebih perlahan serta meningkatkan penggunaan bateri. Ketik untuk maklumat lanjut.</string>
     <string name="connected_to_wifi">Hanya menggunakan Wi-Fi</string>
     <string name="update_72hour">Setiap 3 hari</string>
-    <string name="download_queue_size_warning">Amaran: muat turun pukal secara besar-besaran boleh menyebabkan sumber menjadi lebih perlahan dan/atau menyekat %s. Ketik untuk maklumat lanjut.</string>
     <string name="ext_update_all">Kemas kini semua</string>
     <string name="pref_auto_clear_chapter_cache">Hapus cache bab ketika membuka apl</string>
     <string name="database_clean">Tiada apa untuk dibersihkan</string>
     <string name="clear_database_source_item_count">%1$d entri bukan pustaka dalam pangkalan data</string>
     <string name="extension_api_error">Gagal mendapatkan sambungan yang ada</string>
-    <string name="privacy_policy">Dasar privasi</string>
     <string name="pref_update_only_completely_read">Langkau entri dengan bab yang belum dibaca</string>
-    <string name="library_errors_help">Untuk bantuan cara menyelesaikan ralat kemas kini pustaka, lihat %1$s</string>
     <string name="save_chapter_as_cbz">Simpan sebagai arkib CBZ</string>
     <string name="cancelled">Dibatalkan</string>
     <string name="publishing_finished">Penerbitan selesai</string>
@@ -657,7 +647,6 @@
     <string name="exception_offline">Tiada sambungan Internet</string>
     <string name="track_activity_name">Log masuk penjejak</string>
     <string name="download_cache_invalidated">Membuat semula indeks muat turun</string>
-    <string name="information_cloudflare_help">Ketik di sini untuk bantuan berkenaan Cloudflare</string>
     <string name="exception_http">HTTP %d, semak laman web dalam WebView</string>
     <string name="unlock_app_title">Buka kunci %s</string>
     <string name="pref_library_update_smart_update">Kemaskini pintar</string>
@@ -677,7 +666,6 @@
     <string name="onboarding_storage_info">Pilih folder dimana %1$s akan menyimpan bab yang dimuat turun, sandaran, dan banyak lagi. \n \nFolder khas amat digalakkan. \n \nFolder yang dipilih: %2$s</string>
     <string name="pref_relative_format">Cap masa relatif</string>
     <string name="pref_relative_format_summary">\"%1$s bukannya %2$s\"</string>
-    <string name="onboarding_guides_new_user">Baru menggunakan %s? Kami mengesyorkan anda membaca panduan permulaan.</string>
     <string name="invalid_backup_file_error">Ralat penuh:</string>
     <string name="private_settings">Masukkan tetapan sulit (cth., token log masuk penjejak)</string>
     <string name="available_disk_space_info">Tersedia:%1$s/Jumlah:%2$s</string>
@@ -689,12 +677,10 @@
     <string name="pref_storage_usage">Penggunaan storan</string>
     <string name="manga_interval_custom_amount">Kekerapan kemas kini tersuai:</string>
     <string name="no_scanlators_found">Tiada scanlator dijumpai</string>
-    <string name="onboarding_storage_help_info">Mengemaskini daripada versi lama dan tidak pasti pilihan yang patut diambil? Rujuk pada panduan storan untuk maklumat lanjut.</string>
     <string name="onboarding_permission_notifications">Kebenaran pemberitahuan</string>
     <string name="onboarding_guides_returning_user">Memasang semula %s?</string>
     <string name="no_location_set">Tiada lokasi storan ditetapkan</string>
     <string name="relative_time_span_never">Tidak pernah</string>
-    <string name="onboarding_storage_help_action">Panduan storan</string>
     <string name="onboarding_permission_install_apps_description">Untuk pasang sumber sambungan.</string>
     <string name="onboarding_permission_ignore_battery_opts_description">Elak gangguan pada kemas kini yang panjang, muat turun, dan pemulihan sandaran.</string>
     <string name="onboarding_permission_action_grant">Benarkan</string>
@@ -718,7 +704,6 @@
     <string name="label_upcoming">Akan datang</string>
     <string name="pref_webtoon_disable_zoom_out">Lumpuhkan zum keluar</string>
     <string name="action_view_upcoming">Lihat kemas kini yang akan datang</string>
-    <string name="upcoming_guide">Panduan yang akan datang</string>
     <string name="upcoming_calendar_next">Bulan seterusnya</string>
     <string name="upcoming_calendar_prev">Bulan sebelumnya</string>
     <string name="label_auto">Automatik</string>
@@ -823,7 +808,6 @@
     <string name="pref_download_concurrent_pages">Muat turun halaman serentak</string>
     <string name="pref_download_concurrent_pages_summary">Halaman dimuat turun serentak per sumber</string>
     <string name="action_webview_close_tab">Tab Tutup</string>
-    <string name="label_support_us">Bantu Kami</string>
     <string name="downloading_with_progress">Memuat turun... (%d%%)</string>
     <string name="extensionStores">Gudang sambungan</string>
     <string name="action.addExtensionStore">Tambah gudang sambungan</string>
@@ -844,16 +828,4 @@
     <string name="action_filter_excluded_scanlators">Tapis scanlator dikecualikan</string>
     <string name="pref_filter_update_categories_details">Kemas kini dalam kategori yang dikecualikan tidak akan ditunjuk walaupun ia ada dalam kategori yang disertakan.</string>
     <string name="pref_filter_upcoming_categories_details">Tajuk dalam kategori yang dikecualikan tidak akan ditunjuk, walaupun ia juga terdapat dalam kategori yang disertakan.</string>
-    <string name="supportUsScreen.perks">Patron mendapat akses ke saluran eksklusif, dengan lebih faedah akan datang.</string>
-    <string name="supportUsScreen.donationPlatform.patreon">Patreon (diutamakan)</string>
-    <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>
-    <string name="supportUsScreen.currentlySupportedBy">Mihon sedang disokong oleh %d+ penaung. Kami mahu berterima kasih kepada setiap anda semua. Marilah kita membuat Mihon lebih bagus bersama-sama.</string>
-    <string name="supportUsScreen.contactForDetailsMessage">Untuk pilihan alternatif ataupun soalan berkaitan, sertai pelayan Discord kami.</string>
-    <string name="donationCampaign.title">Suka app ini?</string>
-    <string name="donationCampaign.paragraph1">Hai! Saya ialah pembangun utama di sebalik Mihon, dan saya ingin meminta anda untuk membuat pertimbangan dalam menyokong pembangunan Mihon dari segi kewangan. Dengan sumbangan yang cukup, saya boleh bekerja membangunkan Mihon secara sepenuh masa dan fokus sepenuhnya kepada isu-isu yang sudah lama berlarutan serta ciri-ciri yang amat diminta.</string>
-    <string name="donationCampaign.paragraph2">Anda boleh menyumbang sama ada melalui Patreon (diutamakan) atau OpenCollective. Sekiranya anda mempunyai pertanyaan atau ingin menyokong menggunakan kaedah alternatif, anda amat dialu-alukan untuk menghubungi saya melalui pelayan Discord Mihon.</string>
-    <string name="donationCampaign.paragraph3">Walau bagaimana sekalipun, Mihon akan tetap diselenggara oleh saya dan sukarelawan lain, dan ia akan kekal sebagai sumber terbuka.</string>
-    <string name="donationCampaign.dismiss">Tutup</string>
-    <string name="donationCampaign.contactPlatform">Discord</string>
-    <string name="supportUsScreen.contactPlatform">Discord</string>
 </resources>

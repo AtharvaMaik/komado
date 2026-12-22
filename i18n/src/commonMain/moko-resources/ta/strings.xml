@@ -40,7 +40,6 @@
     <string name="label_migration">குடியேறவும்</string>
     <string name="label_extensions">நீட்டிப்புகள்</string>
     <string name="label_extension_info">நீட்டிப்பு செய்தி</string>
-    <string name="label_help">உதவி</string>
     <string name="label_local">உள்ளக</string>
     <string name="action_sort_alpha">அகரவரிசை</string>
     <string name="action_sort_count">மொத்த உள்ளீடுகள்</string>
@@ -82,7 +81,6 @@
     <string name="pref_storage_usage">சேமிப்பக பயன்பாடு</string>
     <string name="pref_clear_chapter_cache">தெளிவான அத்தியாயம் கேச்</string>
     <string name="pref_debug_info">பிழைத்திருத்த செய்தி</string>
-    <string name="website">வலைத்தளம்</string>
     <string name="version">பதிப்பு</string>
     <string name="whats_new">புதியது என்ன</string>
     <string name="licenses">திறந்த மூல உரிமங்கள்</string>
@@ -98,7 +96,6 @@
     <string name="updates_last_update_info_just_now">இப்போது</string>
     <string name="relative_time_span_never">ஒருபோதும்</string>
     <string name="action_view_upcoming">வரவிருக்கும் புதுப்பிப்புகளைக் காண்க</string>
-    <string name="upcoming_guide">வரவிருக்கும் வழிகாட்டி</string>
     <string name="upcoming_calendar_next">அடுத்த மாதம்</string>
     <string name="upcoming_calendar_prev">முந்தைய மாதம்</string>
     <string name="recent_manga_time">Ch. %1$s - %2$s</string>
@@ -197,7 +194,6 @@
     <string name="onboarding_action_finish">தொடங்கவும்</string>
     <string name="onboarding_storage_info">%1$s அத்தியாய பதிவிறக்கங்கள், காப்புப்பிரதிகள் மற்றும் பலவற்றை சேமிக்கும் ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்.\n\n ஒரு பிரத்யேக கோப்புறை பரிந்துரைக்கப்படுகிறது.\n\n தேர்ந்தெடுக்கப்பட்ட கோப்புறை: %2$s</string>
     <string name="onboarding_storage_action_select">ஒரு கோப்புறையைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="onboarding_storage_help_info">பழைய பதிப்பிலிருந்து புதுப்பித்தல் மற்றும் எதைத் தேர்ந்தெடுப்பது என்று தெரியவில்லையா? மேலும் தகவலுக்கு சேமிப்பக வழிகாட்டியைப் பார்க்கவும்.</string>
     <string name="onboarding_permission_notifications">அறிவிப்பு இசைவு</string>
     <string name="onboarding_permission_notifications_description">நூலக புதுப்பிப்புகள் மற்றும் பலவற்றிற்கு அறிவிக்கப்படுங்கள்.</string>
     <string name="onboarding_permission_ignore_battery_opts">பின்னணி பேட்டரி பயன்பாடு</string>
@@ -206,7 +202,6 @@
     <string name="onboarding_permission_crashlytics_description">டெவலப்பர்களுக்கு அநாமதேய செயலிழப்பு பதிவுகளை அனுப்பவும்.</string>
     <string name="onboarding_permission_analytics">பகுப்பாய்வுகளை அனுமதிக்கவும்</string>
     <string name="onboarding_permission_analytics_description">பயன்பாட்டு அம்சங்களை மேம்படுத்த அநாமதேய பயன்பாட்டு தரவை அனுப்பவும்.</string>
-    <string name="onboarding_storage_help_action">சேமிப்பக வழிகாட்டி</string>
     <string name="onboarding_permission_install_apps">பயன்பாடுகளின் அனுமதியை நிறுவவும்</string>
     <string name="onboarding_permission_install_apps_description">மூல நீட்டிப்புகளை நிறுவ.</string>
     <string name="onboarding_permission_action_grant">மானியம்</string>
@@ -224,7 +219,6 @@
     <string name="theme_system">மண்டலம்</string>
     <string name="theme_light">ஒளி</string>
     <string name="theme_dark">இருண்ட</string>
-    <string name="onboarding_guides_new_user">%s க்கு புதியதா? தொடங்கும் வழிகாட்டியைப் பார்க்க பரிந்துரைக்கிறோம்.</string>
     <string name="onboarding_guides_returning_user">%s ஐ மீண்டும் நிறுவுகிறீர்களா?</string>
     <string name="pref_category_general">பொது</string>
     <string name="pref_category_appearance">தோற்றம்</string>
@@ -444,7 +438,6 @@
     <string name="pref_webtoon_disable_zoom_out">சூம் அவுட் முடக்கு</string>
     <string name="pref_category_delete_chapters">அத்தியாயங்களை நீக்கு</string>
     <string name="save_chapter_as_cbz">சிபிஇசட் காப்பகமாக சேமிக்கவும்</string>
-    <string name="tracking_guide">கண்காணிப்பு வழிகாட்டி</string>
     <string name="pref_auto_update_manga_sync">படித்த பிறகு முன்னேற்றத்தைப் புதுப்பிக்கவும்</string>
     <string name="pref_auto_update_manga_on_mark_read">படிக்கும்போது முன்னேற்றத்தைப் புதுப்பிக்கவும்</string>
     <string name="services">டிராக்கர்கள்</string>
@@ -526,7 +519,6 @@
     <string name="pref_tablet_ui_mode">டேப்லெட் இடைமுகம்</string>
     <string name="pref_verbose_logging">சொற்களஞ்சியம் பதிவு</string>
     <string name="pref_verbose_logging_summary">கணினி பதிவுக்கு வாய்மொழி பதிவுகளை அச்சிடுக (பயன்பாட்டு செயல்திறனைக் குறைக்கிறது)</string>
-    <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="check_for_updates">புதுப்பிப்புகளை சரிபார்க்கவும்</string>
     <string name="label_downloaded_only">பதிவிறக்கம் மட்டுமே</string>
     <string name="pref_incognito_mode">மறைநிலை பயன்முறை</string>
@@ -555,7 +547,6 @@
     <string name="last_used_source">கடைசியாக பயன்படுத்தப்பட்டது</string>
     <string name="pinned_sources">பின்</string>
     <string name="has_results">முடிவுகள் உள்ளன</string>
-    <string name="local_source_help_guide">உள்ளக மூல வழிகாட்டி</string>
     <string name="chapter_not_found">அத்தியாயம் காணப்படவில்லை</string>
     <string name="local_invalid_format">தவறான அத்தியாயம் வடிவம்</string>
     <string name="local_filter_order_by">வழங்கியவர்</string>
@@ -671,7 +662,6 @@
     <string name="crash_screen_restart_application">விண்ணப்பத்தை மறுதொடக்கம் செய்யுங்கள்</string>
     <string name="label_overview_section">கண்ணோட்டம்</string>
     <string name="source_filter_empty_screen">நிறுவப்பட்ட மூலமும் கிடைக்கவில்லை</string>
-    <string name="migration_help_guide">மூல இடம்பெயர்வு வழிகாட்டி</string>
     <string name="migration_dialog_what_to_include">சேர்க்க தரவைத் தேர்ந்தெடுக்கவும்</string>
     <string name="migration_selection_prompt">இடம்பெயர ஒரு மூலத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="label_completed_titles">நிறைவு செய்யப்பட்ட உள்ளீடுகள்</string>
@@ -689,21 +679,18 @@
     <string name="label_mean_score">சராசரி மதிப்பெண்</string>
     <string name="label_used">பயன்படுத்தப்பட்டது</string>
     <string name="download_insufficient_space">குறைந்த சேமிப்பு இடம் காரணமாக அத்தியாயங்களை பதிவிறக்கம் செய்ய முடியவில்லை</string>
-    <string name="download_queue_size_warning">எச்சரிக்கை: பெரிய மொத்தப் பதிவிறக்கங்கள் மூலங்கள் மெதுவாக மாறுவதற்கும்/அல்லது %sஐத் தடுப்பதற்கும் வழிவகுக்கும். மேலும் அறிய தட்டவும்.</string>
     <string name="not_applicable">இதற்கில்லை</string>
     <string name="day_short">%d.டி.</string>
     <string name="notification_updating_progress">நூலகத்தைப் புதுப்பித்தல்… (%s)</string>
     <string name="hour_short">%d.எச்</string>
     <string name="minute_short">%d.எம்</string>
     <string name="seconds_short">%d.எச்</string>
-    <string name="notification_size_warning">பெரிய புதுப்பிப்புகள் ஆதாரங்களுக்கு தீங்கு விளைவிக்கும் மற்றும் மெதுவான புதுப்பிப்புகளுக்கு வழிவகுக்கும் மற்றும் பேட்டரி பயன்பாட்டையும் அதிகரிக்கும். மேலும் அறிய தட்டவும்.</string>
     <string name="notification_new_chapters">புதிய அத்தியாயங்கள் காணப்பட்டன</string>
     <string name="notification_chapters_single">அத்தியாயம் %1$s</string>
     <string name="notification_chapters_single_and_more">அத்தியாயம் %1$s மற்றும் %2$d மேலும்</string>
     <string name="notification_chapters_multiple">அத்தியாயங்கள் %1$s</string>
     <string name="notification_cover_update_failed">அட்டையைப் புதுப்பிக்கத் தவறிவிட்டது</string>
     <string name="notification_first_add_to_library">இதைச் செய்வதற்கு முன் உங்கள் நூலகத்தில் உள்ளீட்டைச் சேர்க்கவும்</string>
-    <string name="library_errors_help">நூலக புதுப்பிப்பு பிழைகளை எவ்வாறு சரிசெய்வது என்பதற்கான உதவிக்கு, %1$s ஐப் பார்க்கவும்</string>
     <string name="skipped_reason_completed">தொடர் முடிந்ததால் தவிர்க்கப்பட்டது</string>
     <string name="skipped_reason_not_caught_up">படிக்காத அத்தியாயங்கள் இருப்பதால் தவிர்க்கப்பட்டது</string>
     <string name="skipped_reason_not_started">அத்தியாயங்கள் எதுவும் படிக்காததால் தவிர்க்கப்பட்டது</string>
@@ -723,11 +710,9 @@
     <string name="information_empty_library">உங்கள் நூலகம் காலியாக உள்ளது</string>
     <string name="information_no_manga_category">வகை காலியாக உள்ளது</string>
     <string name="information_no_entries_found">இந்த பிரிவில் உள்ளீடுகள் எதுவும் காணப்படவில்லை</string>
-    <string name="getting_started_guide">தொடங்குதல் வழிகாட்டி</string>
     <string name="information_empty_category">உங்களிடம் வகைகள் இல்லை. உங்கள் நூலகத்தை ஒழுங்கமைக்க ஒன்றை உருவாக்க பிளச் பொத்தானைத் தட்டவும்.</string>
     <string name="information_empty_category_dialog">உங்களிடம் இதுவரை எந்த வகைகளும் இல்லை.</string>
     <string name="information_cloudflare_bypass_failure">கிளவுட்ஃப்ளேரைத் தவிர்ப்பதில் தோல்வி</string>
-    <string name="information_cloudflare_help">கிளவுட்ஃப்ளேர் உதவிக்கு இங்கே தட்டவும்</string>
     <string name="information_required_plain">*தேவை</string>
     <string name="information_webview_required">பயன்பாடு செயல்பட வெப்வியூ தேவை</string>
     <string name="information_webview_outdated">சிறந்த இணக்கத்தன்மைக்கு வெப்வியூ பயன்பாட்டைப் புதுப்பிக்கவும்</string>

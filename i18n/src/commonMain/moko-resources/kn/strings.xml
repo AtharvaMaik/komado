@@ -94,7 +94,6 @@
     <string name="information_no_recent_manga">ಇತ್ತೀಚೆಗೆ ಏನೂ ಓದಿಲ್ಲ</string>
     <string name="information_no_recent">ಹೊಸ ನವೀಕರಣಗಳಿಲ್ಲ</string>
     <string name="information_no_downloads">ಡೌನ್‌ಲೋಡ್‌ಗಳಿಲ್ಲ</string>
-    <string name="label_help">ಸಹಾಯ</string>
     <string name="label_extension_info">ವಿಸ್ತರಣೆ ಮಾಹಿತಿ</string>
     <string name="label_extensions">ವಿಸ್ತರಣೆಗಳು</string>
     <string name="label_migration">ಮೂಲ ಸ್ಥಳಾಂತರ</string>
@@ -295,7 +294,6 @@
     <string name="licensed">ಪರವಾನಗಿ ಪಡೆದ</string>
     <string name="unknown">ಗೊತ್ತಿರದ</string>
     <string name="ongoing">ಪ್ರಗತಿಯಲ್ಲಿರುವ</string>
-    <string name="local_source_help_guide">ಲೋಕಲ್ ಮೂಲದ ಮಾರ್ಗದರ್ಶಿ</string>
     <string name="browse">ಬ್ರೌಸ್</string>
     <string name="latest">ಹೊಸದಾದ</string>
     <string name="action_global_search_hint">ಎಲ್ಲೆಡೆ ಹುಡುಕಿ…</string>
@@ -320,7 +318,6 @@
     <string name="check_for_updates">ನವೀಕರಣಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಿ</string>
     <string name="licenses">ಓಪನ್ ಸೋರ್ಸ್ ಪರವಾನಗಿಗಳು</string>
     <string name="version">ಆವೃತ್ತಿ</string>
-    <string name="website">ವೆಬ್ಸೈಟ್</string>
     <string name="battery_optimization_setting_activity_not_found">ಡಿವೈಸ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ</string>
     <string name="battery_optimization_disabled">ಬ್ಯಾಟರಿ ಆಪ್ಟಿಮೈಸೇಶನ್ ಅನ್ನು ಈಗಾಗಲೇ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ</string>
     <string name="pref_disable_battery_optimization_summary">ಹಿನ್ನೆಲೆ ಗ್ರಂಥಾಲಯದ ನವೀಕರಣಗಳು ಮತ್ತು ಬ್ಯಾಕಪ್‌ಗಳೊಂದಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ</string>
@@ -393,7 +390,6 @@
     <string name="spen_next_page">ಮುಂದಿನ ಪುಟ</string>
     <string name="spen_previous_page">ಹಿಂದಿನ ಪುಟ</string>
     <string name="file_picker_error">ಯಾವುದೇ ಫೈಲ್ ಪಿಕ್ಕರ್ ಅಪ್ಲಿಕೇಶನ್ ಕಂಡುಬಂದಿಲ್ಲ</string>
-    <string name="migration_help_guide">ಮೂಲ ವಲಸೆ ಮಾರ್ಗದರ್ಶಿ</string>
     <string name="pref_incognito_mode_summary">ಓದುವ ಇತಿಹಾಸವನ್ನು ವಿರಾಮಗೊಳಿಸುತ್ತದೆ</string>
     <string name="pref_incognito_mode">ಅಜ್ಞಾತ ಮೋಡ್</string>
     <string name="pref_clear_history">ಇತಿಹಾಸವನ್ನು ತೆರವುಗೊಳಿಸಿ</string>
@@ -449,7 +445,6 @@
     <string name="local_invalid_format">ಅಮಾನ್ಯ ಅಧ್ಯಾಯ ಸ್ವರೂಪ</string>
     <string name="chapter_not_found">ಅಧ್ಯಾಯ ಸಿಗಲಿಲ್ಲ</string>
     <string name="notification_incognito_text">ಅಜ್ಞಾತ ಮೋಡ್ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ</string>
-    <string name="tracking_guide">ಟ್ರ್ಯಾಕಿಂಗ್ ಮಾರ್ಗದರ್ಶಿ</string>
     <string name="rotation_landscape">ಅಡ್ಡವಾದ ಪುಟ</string>
     <string name="rotation_portrait">ಉದ್ದವಾದ ಪುಟ</string>
     <string name="rotation_type">ತಿರುಗುವಿಕೆಯ ಪ್ರಕಾರ</string>

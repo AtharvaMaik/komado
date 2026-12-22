@@ -76,7 +76,7 @@
     <string name="pref_cutout_short">Mostrar contido na área recortada</string>
     <string name="pref_fullscreen">Pantalla completa</string>
     <string name="obsolete_extension_message">Esta extensión xa non está dispoñible. Pode que non funcione ben e cause problemas na aplicación. Recoméndase desinstalala.</string>
-    <string name="untrusted_extension_message">Unha extensión maliciosa podería ler calquera credencial de inicio de sesión gardada en Mihon ou executar calquera tipo de código. \n \nSe confías nesta extensión, aceptas estes riscos.</string>
+    <string name="untrusted_extension_message">Unha extensión maliciosa podería ler calquera credencial de inicio de sesión gardada en Komado ou executar calquera tipo de código. \n \nSe confías nesta extensión, aceptas estes riscos.</string>
     <string name="untrusted_extension">Extensión non confiable</string>
     <string name="ext_untrusted">Non confiable</string>
     <string name="ext_uninstall">Desinstalar</string>
@@ -211,7 +211,6 @@
     <string name="information_no_recent_manga">Non se leu nada recentemente</string>
     <string name="information_no_recent">Sen actualizacións recentes</string>
     <string name="information_no_downloads">Sen descargas</string>
-    <string name="label_help">Axuda</string>
     <string name="label_extension_info">Información da extensión</string>
     <string name="label_extensions">Extensións</string>
     <string name="label_migration">Migrar</string>
@@ -247,7 +246,6 @@
     <string name="pref_create_folder_per_manga_summary">Crea cartafoles segundo o título dos elementos</string>
     <string name="rotation_portrait">Vertical</string>
     <string name="rotation_landscape">Horizontal</string>
-    <string name="website">Páxina web</string>
     <string name="confirm_set_chapter_settings">Estás seguro de querer gardar estes axustes como por defecto?</string>
     <string name="picture_saved">Imaxe gardada</string>
     <string name="pref_restore_backup">Restaurar a copia de seguridade</string>
@@ -258,7 +256,6 @@
     <string name="pref_disable_battery_optimization_summary">Fai que funcionen mellor as actualizacións e as copias de seguridade que se fagan en segundo plano</string>
     <string name="check_for_updates">Procurar actualizacións</string>
     <string name="licenses">Licenzas de código aberto</string>
-    <string name="privacy_policy">Política de privacidade</string>
     <string name="notification_incognito_text">Desactivar o modo incógnito</string>
     <string name="login">Iniciar sesión</string>
     <string name="downloaded_chapters">Capítulos descargados</string>
@@ -383,7 +380,6 @@
     <string name="theme_lavender">Lavanda</string>
     <string name="pref_read_with_tapping_inverted">Inverter as zonas de toque</string>
     <string name="nav_zone_right">Dereita</string>
-    <string name="tracking_guide">Guía de seguimento</string>
     <string name="on_hiatus">En pausa</string>
     <string name="action_order_by_chapter_number">Por número de capítulo</string>
     <string name="theme_tako">Tako</string>
@@ -496,7 +492,6 @@
     <string name="skipped_reason_completed">Omitiuse porque a serie está rematada</string>
     <string name="information_webview_outdated">Actualiza a aplicación de WebView para mellorar a compatibilidade</string>
     <string name="information_no_manga_category">A categoría está baleira</string>
-    <string name="getting_started_guide">Guía de introdución</string>
     <string name="information_cloudflare_bypass_failure">Non se puido evitar Cloudflare</string>
     <string name="appwidget_unavailable_locked">O widget non está dispoñible cando está activo o bloqueo da aplicación</string>
     <string name="update_already_running">Xa se está a actualizar</string>
@@ -514,7 +509,6 @@
     <string name="pref_category_for_this_series">Para esta serie</string>
     <string name="label_completed_titles">Elementos rematados</string>
     <string name="not_applicable">Non dispoñible</string>
-    <string name="notification_size_warning">As actualizacións grandes perxudican ás fontes e poden supoñer actualizacións máis lentas e un maior uso da batería. Preme para saber máis.</string>
     <string name="notification_new_chapters">Encontráronse capítulos novos</string>
     <string name="notification_first_add_to_library">Engade o elemento a túa biblioteca antes de facer isto</string>
     <string name="download_notifier_unknown_error">Non se puido descargar o capítulo por un erro inesperado</string>
@@ -543,7 +537,6 @@
     <string name="crash_screen_description">%s pechouse por un problema inesperado. Aconsellámoste que compartas os rexistros de erros na canle de soporte no Discord (en inglés).</string>
     <string name="crash_screen_restart_application">Reinicia a aplicación</string>
     <string name="source_filter_empty_screen">Non se atopou ninguna fonte instalada</string>
-    <string name="download_queue_size_warning">Advertencia: As descargas pesadas poden facer que as fontes se volvan máis lentas e/ou bloqueen %s. Preme para saber máis.</string>
     <string name="update_check_open">Abrir no GitHub</string>
     <string name="download_notifier_downloader_title">Xestor de descargas</string>
     <string name="download_notifier_title_error">Erro</string>
@@ -558,7 +551,6 @@
     <string name="loader_not_implemented_error">Non se atopou a fonte</string>
     <string name="label_used">En uso</string>
     <string name="day_short">%dd</string>
-    <string name="library_errors_help">Se necesitas axuda para arranxar os erros de actualización da biblioteca, consulta %1$s</string>
     <string name="skipped_reason_not_caught_up">Oimitiuse porque hai capítulos sin ler</string>
     <string name="update_check_eol">Esta versión de Android xa non ten soporte</string>
     <string name="download_notifier_no_network">Non hai ningunha conexión de rede dispoñible</string>
@@ -575,12 +567,11 @@
     <string name="show_chapter_number">Número do capítulo</string>
     <string name="channel_complete">Rematada</string>
     <string name="channel_new_chapters">Actualizacións de capítulos</string>
-    <string name="information_webview_required">Mihon necesita WebView</string>
+    <string name="information_webview_required">Komado necesita WebView</string>
     <string name="channel_common">Xeral</string>
     <string name="crash_screen_title">Vaia!</string>
     <string name="download_notifier_cache_renewal">Comprobando as descargas</string>
     <string name="repeating">Relendo</string>
-    <string name="local_source_help_guide">Guía de fonte local</string>
     <string name="local_invalid_format">Formato de capítulo non válido</string>
     <string name="set_as_cover">Usar como portada</string>
     <string name="cover_updated">Portada actualizada</string>
@@ -591,7 +582,6 @@
     <string name="pref_clear_history">Eliminar o historial</string>
     <string name="clear_history_completed">Eliminouse o historial</string>
     <string name="source_empty_screen">Non se atopou ningunha fonte</string>
-    <string name="migration_help_guide">Guía de migración de fontes</string>
     <string name="migration_dialog_what_to_include">Escoller os datos a incluír</string>
     <string name="migration_selection_prompt">Escoller unha fonte da que migrar</string>
     <string name="copy">Copiar</string>
@@ -647,8 +637,6 @@
     <string name="exception_offline">Sen conexión a Internet</string>
     <string name="onboarding_description">Primeiro hai que configurar algunhas cousas. Sempre podes modificalas nos axustes.</string>
     <string name="onboarding_action_next">Seguinte</string>
-    <string name="onboarding_storage_help_action">Guía de almacenamento</string>
-    <string name="onboarding_storage_help_info">Actualizaches dende unha versión máis antiga e non sabes que elixir? Bótalle unha ollada á guía de almacenamento.</string>
     <string name="theme_nord">Nórdico</string>
     <string name="pref_relative_format">Marcas de tempo relativas</string>
     <string name="pref_library_update_smart_update">Actualizacións intelixentes</string>
@@ -677,7 +665,6 @@
     <string name="onboarding_permission_ignore_battery_opts">Uso de batería en segundo plano</string>
     <string name="onboarding_permission_ignore_battery_opts_description">Evita as interrupcións nas actualizacións da biblioteca, nas descargas e na restauración de copias de seguridade que tarden un anaco.</string>
     <string name="onboarding_permission_action_grant">Permitir</string>
-    <string name="onboarding_guides_new_user">Primeira vez usando %s? Recomendámosche ler a guía de introdución.</string>
     <string name="onboarding_guides_returning_user">Volvendo instalar %s?</string>
     <string name="pref_relative_format_summary">«%1$s» en lugar de «%2$s»</string>
     <string name="pref_update_only_in_release_period">Predicir cando sae o seguinte capítulo</string>
@@ -718,10 +705,8 @@
     <string name="no_scanlators_found">Non se atopou ningún equipo de tradución</string>
     <string name="track_delete_text">Esto eliminará o seguimento local.</string>
     <string name="action_view_upcoming">Ver as próximas actualizacións</string>
-    <string name="upcoming_guide">Guía dos próximos lanzamenos</string>
     <string name="upcoming_calendar_next">Mes seguinte</string>
     <string name="upcoming_calendar_prev">Mes anterior</string>
-    <string name="information_cloudflare_help">Preme aquí para obter axuda con Cloudflare</string>
     <string name="pref_auto_update_manga_on_mark_read">Actualizar o progreso ao marcalo como lido</string>
     <string name="action_copy_link">Copiar ligazón</string>
     <string name="pref_flash_style_white">Branco</string>

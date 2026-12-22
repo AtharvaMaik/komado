@@ -43,7 +43,6 @@
     <string name="information_no_recent_manga">Yaqin vaqtda hech narsa o\'qilmagan</string>
     <string name="information_no_recent">Yangilanishlar yo\'q</string>
     <string name="information_no_downloads">Yuklamalar yo\'q</string>
-    <string name="label_help">Yordam</string>
     <string name="label_extension_info">Qo\'shimchalar haqida ma\'lumot</string>
     <string name="label_extensions">Qo\'shimchalar</string>
     <string name="label_migration">Kõchish</string>
@@ -184,7 +183,7 @@
     <string name="ext_updates_pending">Yangilanishlar mavjud</string>
     <string name="untrusted_extension">Ishonchsiz kengaytma</string>
     <string name="ext_untrusted">Ishonchsiz</string>
-    <string name="untrusted_extension_message">Bu kengaytma ishonchsiz sertifikat tomonidan imzolangan va faollashtirilmagan. \n \nZararli kengaytma Mihonda saqlanadigan barcha hisobga kirish ma\'lumotlarini o\'qishi, yoki ixtiyoriy kodni bajarishi mumkin. \n \nBu sertifikatga ishonish orqali, ushbu xavflarni qabul qilasiz.</string>
+    <string name="untrusted_extension_message">Bu kengaytma ishonchsiz sertifikat tomonidan imzolangan va faollashtirilmagan. \n \nZararli kengaytma Komadoda saqlanadigan barcha hisobga kirish ma\'lumotlarini o\'qishi, yoki ixtiyoriy kodni bajarishi mumkin. \n \nBu sertifikatga ishonish orqali, ushbu xavflarni qabul qilasiz.</string>
     <string name="pref_dual_page_invert_summary">Agar keng sahifalarning bo\'linishi o\'qish yo\'nalishiga mos kelmasa</string>
     <string name="pref_fullscreen">To\'liq ekran rejimi</string>
     <string name="pref_dual_page_split">Keng sahifalarni bo\'lish</string>

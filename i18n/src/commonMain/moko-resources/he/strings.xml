@@ -267,7 +267,6 @@
     <string name="action_filter">סינון</string>
     <string name="action_menu">תפריט</string>
     <string name="action_settings">הגדרות</string>
-    <string name="label_help">עזרה</string>
     <string name="label_extension_info">פרטי התוסף</string>
     <string name="label_extensions">תוספים</string>
     <string name="label_migration">העברה</string>
@@ -419,7 +418,6 @@
     <string name="manga_info_expand">יותר</string>
     <string name="manga_info_collapse">פחות</string>
     <string name="backup_in_progress">כבר מתרחש גיבוי</string>
-    <string name="local_source_help_guide">מדריך למנגה מקומית</string>
     <string name="chapter_not_found">פרק לא נמצא</string>
     <string name="pref_category_for_this_series">לסדרה הזאת</string>
     <string name="backup_restore_content_full">מידע מקובץ הגיבוי ישוחזר. \n \nלאחר מכן צריך להתקין הרחבות חסרות ולהתחבר לשירותי המעקב כדי להשתמש בהם.</string>
@@ -427,7 +425,6 @@
     <string name="creating_backup_error">הגיבוי נכשל</string>
     <string name="restoring_backup_error">שחזור הגיבוי נכשל</string>
     <string name="requires_app_restart">צריך לאתחל את האפליקציה כדי שהשינויים ייכנסו לתוקף</string>
-    <string name="privacy_policy">מדיניות פרטיות</string>
     <string name="add_to_library">הוסף לספרייה</string>
     <string name="copied_to_clipboard">הועתק ללוח: \n%1$s</string>
     <string name="no_chapters_error">לא נמצאו פרקים</string>
@@ -450,7 +447,6 @@
     <string name="unknown_author">מחבר לא ידוע</string>
     <string name="pref_incognito_mode">מצב פרטי</string>
     <string name="downloaded_only_summary">סינון כל הפריטים בספרייה שלך</string>
-    <string name="website">אתר</string>
     <string name="label_data">מידע</string>
     <string name="error_saving_picture">שגיאה בשמירת התמונה</string>
     <string name="share_page_info">%1$s: %2$s עמוד %3$d</string>
@@ -475,7 +471,6 @@
     <string name="pref_reset_viewer_flags_success">כל הגדרות מצב הקריאה אופסו</string>
     <string name="exclude">החרגה: %s</string>
     <string name="source_filter_empty_screen">לא נמצאו מקורות מותקנים</string>
-    <string name="notification_size_warning">הורדות גדולות פוגעות במקורות ויכולות לגרום לעדכונים איטיים יותר וגם לשימוש מוגבר בסוללה. לחץ כדי ללמוד עוד.</string>
     <string name="information_empty_category_dialog">עדיין אין קטגוריות.</string>
     <string name="pref_clear_history">נקה היסטוריה</string>
     <string name="pref_reset_viewer_flags_error">נכשל איפוס הגדרות מצב הקריאה</string>
@@ -484,7 +479,7 @@
     <string name="categorized_display_settings">הגדרות מיון לכל קטגוריה בנפרד</string>
     <string name="source_empty_screen">מקור לא נמצא</string>
     <string name="update_check_eol">גרסת האנדרואיד הזאת כבר לא נתמכת</string>
-    <string name="information_webview_required">WebView נצרך ל-Mihon</string>
+    <string name="information_webview_required">WebView נצרך ל-Komado</string>
     <string name="action_display_cover_only_grid">רשת כריכות בלבד</string>
     <string name="pref_landscape_zoom">בצע קירוב לתמונות אופקיות באופן אוטומטי</string>
     <string name="skipped_reason_completed">דולג בגלל שהסדרה נגמרה</string>
@@ -497,9 +492,7 @@
     <string name="ext_installer_shizuku_unavailable_dialog">התקן והפעל את Shizuku כדי להשתמש בShizuku כמתקין ההרחבות.</string>
     <string name="pref_show_navigation_mode">הראה את פרישת מיקומי הלחיצה</string>
     <string name="clear_history_confirmation">אתה בטוח? כל ההיסטוריה תמחק.</string>
-    <string name="migration_help_guide">מדריך נדידת מקורות</string>
     <string name="download_insufficient_space">לא ניתן להוריד פרקים כי אין מספיק מקום אחסון</string>
-    <string name="download_queue_size_warning">אזהרה: הורדות גדולות עלולות לגרום להאטה במקורות ו/או לחסימת %s. לחץ כדי ללמוד עוד.</string>
     <string name="local_invalid_format">פורמט פרק לא תקין</string>
     <string name="on_hiatus">בהפסקה</string>
     <string name="delete_category_confirmation">האם למחוק את הקטגוריה \"%s\"?</string>
@@ -515,14 +508,12 @@
     <string name="ext_installer_legacy">מורשת</string>
     <string name="pref_app_language">שפת אפליקציה</string>
     <string name="pref_dual_page_invert">הפוך מיקום של עמודים מפוצלים</string>
-    <string name="tracking_guide">מדריך מעקב</string>
     <string name="action_remove_everything">מחיקת הכול</string>
     <string name="pref_dual_page_invert_summary">אם המקום של העמוד המפוצל לא תואם לכיוון הקריאה</string>
     <string name="tapping_inverted_none">כלום</string>
     <string name="pref_viewer_nav">איזורי נגיעה</string>
     <string name="action_search_hint">חיפוש…</string>
     <string name="action_open_random_manga">פתיחת פריט אקראי</string>
-    <string name="getting_started_guide">מדריך למתחיל</string>
     <string name="label_stats">סטטיסטיקות</string>
     <string name="label_local">מקומי</string>
     <string name="information_required_plain">*דרוש</string>
@@ -549,7 +540,6 @@
     <string name="delete_downloaded">מחיקת פרקים שהורדו</string>
     <string name="pref_advanced_summary">הורד קבצי קריסה, אופטימיזציה לסוללה</string>
     <string name="theme_lavender">לבנדר</string>
-    <string name="information_cloudflare_help">לחץ כאן לעזרה עם Cloudflare</string>
     <string name="appwidget_updates_description">צפה בפריטי הספריה העדכניים ביותר</string>
     <string name="pref_downloads_summary">הורדה אוטומטית, הורד את הבאים</string>
     <string name="pref_appearance_summary">ערכת נושא, תצורת תאריך ושעה</string>
@@ -589,7 +579,6 @@
     <string name="label_read_duration">משך קריאה</string>
     <string name="label_titles_in_global_update">בעדכון כללי</string>
     <string name="not_applicable">N/A</string>
-    <string name="library_errors_help">לזערה לגבי איך לתקן בעיות בעדכוני ספריה, ראה %1$s</string>
     <string name="exception_unknown_host">לא יכל להשיג את %s</string>
     <string name="pref_update_only_in_release_period">מחוץ לתקופת הפרסום הצפויה</string>
     <string name="pref_page_rotate">סובב עמודים רחבים להתאמה</string>
@@ -666,7 +655,6 @@
     <string name="action_sort_tracker_score">ציון אישי במעקב</string>
     <string name="action_add_anyway">הוסף בכל זאת</string>
     <string name="onboarding_description">נגדיר כמה דברים תחילה. ניתן לשנות אותם בכל עת בהגדרות מאוחר יותר.</string>
-    <string name="onboarding_storage_help_action">מדריך אחסון</string>
     <string name="onboarding_permission_install_apps">הרשאה להתקנת אפליקציות</string>
     <string name="theme_monochrome">מונוכרום</string>
     <string name="pref_security">אבטחה</string>
@@ -700,11 +688,9 @@
     <string name="migrationConfigScreen.selectedHeader">נבחרים</string>
     <string name="label_upcoming">עדכונים צפויים</string>
     <string name="action_view_upcoming">הצגת עדכונים צפויים</string>
-    <string name="upcoming_guide">מדריך עדכונים צפויים</string>
     <string name="upcoming_calendar_next">החודש הבא</string>
     <string name="upcoming_calendar_prev">החודש שעבר</string>
     <string name="pref_filter_upcoming_categories_details">פריטים בקטגוריות מוחרגות לא יוצגו, גם אם הם מופיעים בקטגוריות נבחרות.</string>
-    <string name="label_support_us">תמיכה בפרויקט</string>
     <string name="unlock_app_title">פתיחת %s</string>
     <string name="clear_database_text">פעולה זו תסיר פריטים ממסד הנתונים</string>
     <string name="pref_mark_duplicate_read_chapter_read">סימון פרקים כפולים כ\'נקרא\'</string>

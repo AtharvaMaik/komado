@@ -91,7 +91,6 @@
     <string name="information_no_recent">हालैका कुनै अपडेट छैन</string>
     <string name="label_download_queue">डाउनलोड सूची</string>
     <string name="information_no_downloads">कुनै डाउनलोड्स छैन</string>
-    <string name="label_help">मद्दत</string>
     <string name="label_extension_info">एक्सटेन्शनको जानकारी</string>
     <string name="label_extensions">एक्सटेन्शन</string>
     <string name="label_migration">स्थानान्तरण</string>
@@ -275,7 +274,6 @@
     <string name="pref_hide_threshold">स्क्रोलमा मेनु लुकाउनका लागि संवेदनशीलता</string>
     <string name="second_to_last">अन्तिम पढिएको अध्याय भन्दा पहिले १ अध्याय</string>
     <string name="pref_category_auto_download">स्वत: डाउनलोड गर्नुहोस्</string>
-    <string name="tracking_guide">ट्र्याकिङ गाइड</string>
     <string name="pref_auto_update_manga_sync">पढिसकेपछि प्रगति अपडेट गर्नुहोस्</string>
     <string name="pref_remove_bookmarked_chapters">पुस्तकचिनो लगाइएका अध्यायहरू हटाउन अनुमति दिनुहोस्</string>
     <string name="last_read_chapter">अन्तिम पढिएको अध्याय</string>
@@ -374,7 +372,6 @@
     <string name="clear_database_completed">इन्ट्रीहरू हटाइयो</string>
     <string name="pref_disable_battery_optimization_summary">ब्याकग्राउण्ड पुस्तकालय अपडेट्स र ब्याकअप संग मद्दत गर्छ</string>
     <string name="pref_verbose_logging_summary">सिस्टम log मा verbose logs प्रिन्ट गर्नुहोस् (एपको कार्यसम्पादन घटाउँछ)</string>
-    <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="email">इमेल ठेगाना</string>
     <string name="local_source">लोकल स्रोत</string>
     <string name="other_source">अन्य</string>
@@ -409,14 +406,12 @@
     <string name="updating_category">वर्ग अपडेट गर्दै</string>
     <string name="last_used_source">पछिल्लो पटक प्रयोग गरिएको</string>
     <string name="action_global_search_hint">ग्लोबल खोज…</string>
-    <string name="local_source_help_guide">लोकल स्रोत गाइड</string>
     <string name="ongoing">जारी छ</string>
     <string name="licensed">लाइसेन्स प्राप्त</string>
     <string name="password">पासवर्ड</string>
     <string name="pref_clear_database_summary">पुस्तकालयमा नभएका इन्ट्रीको इतिहास हटाउनुहोस्</string>
     <string name="database_clean">सफा गर्न केही छैन</string>
     <string name="version">संस्करण</string>
-    <string name="website">वेबसाइट</string>
     <string name="licenses">खुला स्रोत लाइसेन्सहरू</string>
     <string name="publishing_finished">प्रकाशन सम्पन्न</string>
     <string name="cancelled">रद्द गरेको</string>
@@ -442,7 +437,6 @@
     <string name="chapter_downloading_progress">डाउनलोड गर्दै (%1$d/%2$d)</string>
     <string name="sort_by_number">अध्याय संख्या द्वारा</string>
     <string name="sort_by_upload_date">अपलोड मिति द्वारा</string>
-    <string name="migration_help_guide">स्रोत स्थानान्तरण गाइड</string>
     <string name="migration_selection_prompt">स्थानान्तरण गर्नको लागि स्रोत चयन गर्नुहोस्</string>
     <string name="error_saving_cover">आवरण सेभ गर्दा त्रुटि भयो</string>
     <string name="action_display_cover_only_grid">आवरण मात्र ग्रिड</string>
@@ -502,7 +496,6 @@
     <string name="manga_download">डाउनलोड</string>
     <string name="transition_no_previous">अघिल्लो अध्याय छैन</string>
     <string name="download_insufficient_space">थोरै जम्मा गर्ने ठाउँ भएको कारणले अध्याय डाउनलोड हुन सकिँदएन</string>
-    <string name="download_queue_size_warning">सावधान: ठूलो हिस्सामा डाउनलोड गर्नाले स्रोत ढिलो चल्न अनि/वा %s लाई अवरुद्घ गर्न सक्नेछ। थप जान्नको लागि यहाँ थिच्नुहोस्।।</string>
     <string name="manga_tracking_tab">ट्र्याकिङ</string>
     <string name="add_tracking">ट्र्याक गर्नुहोस्</string>
     <string name="reading">पढ्दै</string>
@@ -518,7 +511,6 @@
     <string name="channel_complete">पूरा</string>
     <string name="channel_errors">त्रुटिहरू</string>
     <string name="skipped_reason_not_started">कुनै अध्याय नपढेकाले छोडियो</string>
-    <string name="notification_size_warning">ठूला अपडेटले स्रोतहरूलाई हानि पुर्‍याउँछ र यसले ढिलो अपडेट्स निम्त्याउन सक्छ र ब्याट्रीको प्रयोग पनि बढाउँछ। थप जान्न ट्याप गर्नुहोस्।</string>
     <string name="information_webview_required">एप काम गर्नका लागि WebView आवश्यक छ</string>
     <string name="action_move_to_top_all_for_series">श्रृङ्खलालाई शीर्षमा सर्नुहोस्</string>
     <string name="rotation_reverse_portrait">पोर्ट्रेट उल्ट्याउनु</string>
@@ -526,11 +518,9 @@
     <string name="channel_common">साधारण</string>
     <string name="spen_previous_page">अघिल्लो पृष्ठ</string>
     <string name="update_check_eol">यो एन्ड्रोइड संस्करण अब समर्थित छैन</string>
-    <string name="getting_started_guide">सुरु गर्ने गाइड</string>
     <string name="pref_navigate_pan">चौडा छविहरू प्यान गर्नुहोस्</string>
     <string name="pref_landscape_zoom">फराकिलो छविहरूमा स्वचालित रूपमा जूम गर्नुहोस्</string>
     <string name="disabled_nav">असक्षम</string>
-    <string name="library_errors_help">पुस्तकालय अपडेट त्रुटिहरू कसरी समाधान गर्ने भन्ने बारे मद्दतको लागि, %1$s हेर्नुहोस्</string>
     <string name="action_sort_unread_count">नपढिएको संख्या</string>
     <string name="action_close">बन्द गर्नुहोस्</string>
     <string name="pref_library_summary">वर्गहरू, ग्लोबल अपडेट, अध्याय स्वाइप</string>
@@ -653,7 +643,6 @@
     <string name="library_sync_complete">पुस्तकालय सिंक सम्पन्न भयो</string>
     <string name="syncing_library">पुस्तकालय सिंक गर्दै</string>
     <string name="download_cache_invalidated">डाउनलोड इन्डेक्स अवैध भयो</string>
-    <string name="information_cloudflare_help">Cloudflare सम्बन्धित मद्दतको लागि यहाँ ट्याप गर्नुहोस्</string>
     <string name="track_activity_name">ट्र्याकर लगइन</string>
     <string name="create_backup_file_error">ब्याकअप फाइल सिर्जना गर्न असफल भयो</string>
     <string name="exception_offline">इन्टरनेट जडान छैन</string>
@@ -680,10 +669,8 @@
     <string name="onboarding_heading">स्वागत छ!</string>
     <string name="onboarding_action_next">अर्को</string>
     <string name="onboarding_action_finish">सुरु</string>
-    <string name="onboarding_storage_help_action">भण्डारण गाइड</string>
     <string name="onboarding_permission_notifications">सूचना अनुमति</string>
     <string name="onboarding_permission_action_grant">प्रदान गर्नुहोस्</string>
-    <string name="onboarding_guides_new_user">%s मा नयाँ हुनुहुन्छ? हामी स्टार्टिङ गाइड जाँच गर्न सिफारिस गर्छौं।</string>
     <string name="theme_nord">नोर्ड</string>
     <string name="pref_library_update_smart_update">स्मार्ट अपडेट</string>
     <string name="action_bar_up_description">माथि नेभिगेट गर्नुहोस्</string>
@@ -696,7 +683,6 @@
     <string name="onboarding_permission_install_apps_description">स्रोत एक्सटेन्शन स्थापना गर्न को लागि।</string>
     <string name="onboarding_permission_notifications_description">पुस्तकालय अपडेट्स र थपका लागि सूचना प्राप्त गर्नुहोस्।</string>
     <string name="onboarding_permission_ignore_battery_opts_description">लामो समयदेखि चलिरहेको पुस्तकालय अपडेट्स, डाउनलोड्स, र ब्याकअप रिस्टोरमा अवरोधहरू बेवास्ता गर्नुहोस्।</string>
-    <string name="onboarding_storage_help_info">पुरानो संस्करणबाट अपडेट गर्दै र के चयन गर्ने निश्चित छैन? थप जानकारीको लागि भण्डारण गाइड हेर्नुहोस्।</string>
     <string name="onboarding_permission_ignore_battery_opts">ब्याकग्राउण्ड ब्याट्री प्रयोग</string>
     <string name="onboarding_guides_returning_user">%s पुन: स्थापना गर्दै हुनुहुन्छ?</string>
     <string name="ext_permission_install_apps_warning">एक्सटेन्शनहरू स्थापना गर्न अनुमति आवश्यक छ। प्रदान गर्न यहाँ ट्याप गर्नुहोस्।</string>
@@ -719,7 +705,6 @@
     <string name="action_add_anyway">जे भए पनि थप्नुहोस्</string>
     <string name="label_upcoming">आगामी</string>
     <string name="action_view_upcoming">आगामी अपडेट्स हेर्नुहोस्</string>
-    <string name="upcoming_guide">आगामी गाइड</string>
     <string name="upcoming_calendar_next">अर्को महिना</string>
     <string name="upcoming_calendar_prev">अघिल्लो महिना</string>
     <string name="file_picker_uri_permission_unsupported">लगातार फोल्डर पहुँच प्राप्त गर्न असफल। एपले अप्रत्याशित रूपमा व्यवहार गर्न सक्छ।</string>

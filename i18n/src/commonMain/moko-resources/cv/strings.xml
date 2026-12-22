@@ -128,7 +128,6 @@
     <string name="information_no_recent_manga">Йулашки вӑхӑтра нимӗн те вуламан</string>
     <string name="information_no_recent">Пӗр ҫӗнетӳ те ҫук</string>
     <string name="information_no_downloads">Пӗр тийев те ҫук</string>
-    <string name="label_help">Пулӑшу</string>
     <string name="label_extension_info">Хушма ҫинчен</string>
     <string name="label_extensions">Хушмасем</string>
     <string name="label_sources">Ҫӑл куҫсем</string>
@@ -247,7 +246,7 @@
     <string name="download_notifier_download_paused">Тийеве вӑхӑтлӑха чарнӑ</string>
     <string name="download_notifier_unknown_error">Кӗтмен йӑнӑша пула сыпӑксене тийесе илеймест</string>
     <string name="download_notifier_downloader_title">Тийевҫӗ</string>
-    <string name="information_webview_required">Mihon валли WebView кирлӗ</string>
+    <string name="information_webview_required">Komado валли WebView кирлӗ</string>
     <string name="update_check_no_new_updates">Ҫӗнетӳ тупӑнман</string>
     <string name="update_check_confirm">Тиесе ил</string>
     <string name="notification_first_add_to_library">Ҫакна тӑвас умӗн манкка санӑн вулавӑша хуш-ха</string>
@@ -316,7 +315,6 @@
     <string name="unknown_author">Паллӑ мар хайлавҫӑ</string>
     <string name="unknown">Паллă мар</string>
     <string name="ongoing">Тухакан</string>
-    <string name="local_source_help_guide">Вырӑнти ҫӑл куҫ ертӳлӗхӗ</string>
     <string name="browse">Шырав</string>
     <string name="latest">Юлашки</string>
     <string name="action_global_search_hint">Пур ҫӗрте шыра…</string>
@@ -342,7 +340,6 @@
     <string name="check_for_updates">Ҫӗнетӳ пуррине тӗрӗсле</string>
     <string name="licenses">Уҫӑ юмлӑ лиссенсисем</string>
     <string name="version">Версси</string>
-    <string name="website">Сайт</string>
     <string name="battery_optimization_setting_activity_not_found">Хатӗрӗн ӗнерлӗве уҫаймарӗ</string>
     <string name="battery_optimization_disabled">Петтерей лайӑхлатнине сӳнтернӗ ӗнтӗ</string>
     <string name="pref_disable_battery_optimization_summary">Хыҫ планлӑ ҫӗнетӳпе тата янтавланипе пулӑшать</string>
@@ -397,7 +394,6 @@
     <string name="clear_history_confirmation">Чӑнах катертесшӗн-и? Веҫ кун-ҫулӗ ҫухалӗ.</string>
     <string name="spen_next_page">Маллали сыпӑк</string>
     <string name="spen_previous_page">Умӗнхи эл</string>
-    <string name="migration_help_guide">Ҫӑл куҫ куҫарассипе пулӑшу</string>
     <string name="file_picker_error">Файлсене суйламалли хушӑм тупӑнман</string>
     <string name="track_finished_reading_date">Вулама вӗҫленӗ вӑхӑчӗ</string>
     <string name="track_started_reading_date">Вулама пуҫланӑ вӑхӑчӗ</string>
@@ -537,7 +533,6 @@
     <string name="onboarding_action_next">Малалла</string>
     <string name="onboarding_action_finish">Пуҫла</string>
     <string name="onboarding_storage_action_select">Папкӑ суйла</string>
-    <string name="onboarding_storage_help_action">Усрав пӗлкӗчӗ</string>
     <string name="onboarding_permission_install_apps">Апсене лартма ирӗк</string>
     <string name="onboarding_permission_install_apps_description">Ҫӑл куҫсен хушмисене лартма ирӗк парӗ.</string>
     <string name="onboarding_permission_notifications">Систерӳсем килме ирӗк</string>
@@ -545,9 +540,7 @@
     <string name="onboarding_permission_ignore_battery_opts">Петтерейе хыҫра усӑ курма ирӗк</string>
     <string name="onboarding_permission_ignore_battery_opts_description">Тӑсӑлакан вулавӑш ҫӗнелни, тийени тата йантӑ ӑтава тавӑрни чарӑнасран хӑтӑлтарӗ.</string>
     <string name="onboarding_permission_action_grant">Ирӗк пар</string>
-    <string name="onboarding_guides_new_user">%s апра ҫӗнни? Епӗр пуҫлав пӗлкӗчӗпе паллашма сӗнетпӗр.</string>
     <string name="theme_nord">Ҫур ҫӗр</string>
-    <string name="onboarding_storage_help_info">Кивӗ верҫҫирен ҫӗнӗлетӗн те мӗн суламаллине пӗлместӗн? Нумайрах пӗлме усрав пӗлкӗчне кӗрсе пӑх.</string>
     <string name="onboarding_guides_returning_user">%s ҫӗнӗрен лартатӑн?</string>
     <string name="pref_relative_format_summary">«%2$s» вырӑнне «%1$s»</string>
     <string name="label_upcoming">Пулас</string>

@@ -1,6 +1,5 @@
 package eu.kanade.tachiyomi.data.download
 
-import android.app.PendingIntent
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.os.SystemClock
@@ -182,7 +181,7 @@ class DownloadNotifier(
      * @param mangaId the id of the entry being warned about
      * Only works on Android 8+.
      */
-    fun onWarning(reason: String, timeout: Long? = null, contentIntent: PendingIntent? = null, mangaId: Long? = null) {
+    fun onWarning(reason: String, timeout: Long? = null, mangaId: Long? = null) {
         context.notify(
             Notifications.ID_DOWNLOAD_CHAPTER_ERROR,
             Notifications.CHANNEL_DOWNLOADER_ERROR,
@@ -200,7 +199,6 @@ class DownloadNotifier(
                 )
             }
             timeout?.let { setTimeoutAfter(it) }
-            contentIntent?.let { setContentIntent(it) }
         }
 
         // Reset download information

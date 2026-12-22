@@ -13,7 +13,6 @@
     <string name="information_no_recent_manga">Nėra neseniai skaitytų</string>
     <string name="information_no_recent">Naujinių nėra</string>
     <string name="information_no_downloads">Atsiuntimų nėra</string>
-    <string name="label_help">Pagalba</string>
     <string name="label_extension_info">Papildinių info</string>
     <string name="label_extensions">Papildiniai</string>
     <string name="label_migration">Migruoti</string>
@@ -175,7 +174,7 @@
     <string name="pref_show_navigation_mode_summary">Trumpai parodyti skaitytuvą, kai atidarytas</string>
     <string name="pref_fullscreen">Pilno ekrano rėžimas</string>
     <string name="obsolete_extension_message">Šis plėtinys nebėra prieinamas. Plėtinys gali veikti netinkamai arba sukelti problemas programėlėje. Rekomenduojama išdiegti plėtinį.</string>
-    <string name="untrusted_extension_message">Šis plėtinys buvo pasirašytas nepatikimu sertifikatu ir nebuvo aktyvuotas. \n \nPlėtinys, su negeranoriškais ketinimais, gali perskaityti prisijungimo duomenys patalpintus Mihon arba gali paleisti kenkėjišką kodą. \n \nJūs priimate šias rizikas pasitikėdami sertifikatu.</string>
+    <string name="untrusted_extension_message">Šis plėtinys buvo pasirašytas nepatikimu sertifikatu ir nebuvo aktyvuotas. \n \nPlėtinys, su negeranoriškais ketinimais, gali perskaityti prisijungimo duomenys patalpintus Komado arba gali paleisti kenkėjišką kodą. \n \nJūs priimate šias rizikas pasitikėdami sertifikatu.</string>
     <string name="untrusted_extension">Nepatikimas plėtinys</string>
     <string name="ext_app_info">Aplikacijos informacija</string>
     <string name="ext_uninstall">Šalinti</string>
@@ -315,7 +314,6 @@
     <string name="pref_download_new_categories_details">Įrašai neįtrauktose kategorijose nebus atsisiųsti, net jei jie taip pat yra įtraukti į kategorijas.</string>
     <string name="transition_pages_loading">Įkeliami puslapiai…</string>
     <string name="transition_no_next">Kito skyriaus nėra</string>
-    <string name="notification_size_warning">Dideli atnaujinimai kenkia šaltiniams ir gali lemti lėtesnius atnaujinimus bei didesnį akumuliatoriaus naudojimą. Bakstelėkite , jei norite sužinoti daugiau.</string>
     <string name="viewer">Skaitymo rėžimas</string>
     <string name="recent_manga_time">Sk. %1$s - %2$s</string>
     <string name="updating_library">Atnaujinama biblioteka</string>
@@ -332,12 +330,11 @@
     <string name="notification_first_add_to_library">Prieš atlikdami šį veiksmą, pridėkite įrašą į savo biblioteką</string>
     <string name="skipped_reason_not_started">Praleista, nes nėra perskaitytų skyrių</string>
     <string name="information_cloudflare_bypass_failure">Nepavyko apeiti \"Cloudflare\"</string>
-    <string name="information_webview_required">\"WebView\" reikalingas \"Mihon\"</string>
+    <string name="information_webview_required">\"WebView\" reikalingas \"Komado\"</string>
     <string name="loader_not_implemented_error">Šaltinis nerastas</string>
     <string name="migration_selection_prompt">Pasirinkite šaltinį, iš kurio norite perkelti</string>
     <string name="migrate">Perkelti</string>
     <string name="download_insufficient_space">Nepavyko atsisiųsti skyrių dėl mažos vietos saugykloje</string>
-    <string name="library_errors_help">Jei reikia pagalbos, kaip ištaisyti bibliotekos naujinimo klaidas, žr. %1$s</string>
     <string name="transition_pages_error">Nepavyko įkelti puslapių: %1$s</string>
     <string name="transition_previous">Ankstesnis:</string>
     <string name="update_check_confirm">Parsisiųsti</string>
@@ -431,7 +428,6 @@
     <string name="empty_screen">Na, tai nepatogu</string>
     <string name="cache_delete_error">Valymo metu įvyko klaida</string>
     <string name="action_display_cover_only_grid">Tik viršelių tinklelis</string>
-    <string name="tracking_guide">Stebėjimo vadovas</string>
     <string name="creating_backup_error">Nepavyko sukurti atsarginės kopijos</string>
     <string name="restore_in_progress">Atkūrimas jau vyksta</string>
     <string name="restoring_backup">Atkuriama atsarginė kopija</string>
@@ -446,13 +442,11 @@
     <string name="download_notifier_text_only_wifi">Nėra „Wi-Fi“ ryšio</string>
     <string name="channel_progress">Progresas</string>
     <string name="backup_in_progress">Atsarginė kopija jau kuriama</string>
-    <string name="download_queue_size_warning">Įspėjimas: dėl didelių masinių atsisiuntimų šaltiniai gali tapti lėtesni ir (arba) jie blokuoti \"%s\". Bakstelėkite , jei norite sužinoti daugiau.</string>
     <string name="pref_disable_battery_optimization">Išjungti akumuliatoriaus optimizavimą</string>
     <string name="restore_completed">Atkūrimas baigtas</string>
     <string name="restore_duration">%1$02d min, %2$02d sek</string>
     <string name="database_clean">Nėra ką išvalyti</string>
     <string name="webview_data_deleted">„WebView“ duomenys išvalyti</string>
-    <string name="getting_started_guide">Darbo pradžios vadovas</string>
     <string name="channel_common">Bendras</string>
     <string name="channel_complete">Baigtas</string>
     <string name="download_notifier_download_paused">Atsisiuntimas pristabdytas</string>
@@ -476,7 +470,6 @@
     <string name="pref_verbose_logging">Daugiažodis registravimas</string>
     <string name="pref_tablet_ui_mode">Planšetinio kompiuterio UI</string>
     <string name="about_dont_kill_my_app">Kai kurie gamintojai taiko papildomus programėlių apribojimus, kurie išjungia fono paslaugas. Šioje svetainėje rasite daugiau informacijos, kaip tai ištaisyti.</string>
-    <string name="website">Internetinis puslapis</string>
     <string name="version">Versija</string>
     <string name="whats_new">Kas naujo</string>
     <string name="last_used_source">Paskutinį kartą naudotas</string>
@@ -487,7 +480,6 @@
     <string name="confirm_delete_chapters">Ar tikrai norite ištrinti pasirinktus skyrius?</string>
     <string name="completed">Užbaigta</string>
     <string name="check_for_updates">Ieškoti programos atnaujinimų</string>
-    <string name="privacy_policy">Privatumo politika</string>
     <string name="in_library">Bibliotekoje</string>
     <string name="reading">Skaitoma</string>
     <string name="error_saving_cover">Išsaugant viršelį įvyko klaida</string>
@@ -506,7 +498,6 @@
     <string name="email">El. pašto adresas</string>
     <string name="action_global_search_hint">Pasaulinė paieška…</string>
     <string name="latest">Naujausia</string>
-    <string name="local_source_help_guide">Vietos šaltinių vadovas</string>
     <string name="cover_saved">Viršelis išsaugotas</string>
     <string name="no_chapters_error">Skyrių nerasta</string>
     <string name="dropped">Atmestas</string>
@@ -563,7 +554,6 @@
     <string name="share_page_info">%1$s: %2$s, puslapis %3$d</string>
     <string name="no_next_chapter">Kitas skyrius nerastas</string>
     <string name="source_empty_screen">Šaltinis nerastas</string>
-    <string name="migration_help_guide">Šaltinio perkėlimo vadovas</string>
     <string name="chapter_progress">Puslapis: %1$d</string>
     <string name="transition_next">Kitas:</string>
     <string name="source_filter_empty_screen">Įdiegtų šaltinių nerasta</string>

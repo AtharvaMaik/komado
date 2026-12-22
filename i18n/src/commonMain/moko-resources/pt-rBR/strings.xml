@@ -250,7 +250,6 @@
     <string name="action_open_in_web_view">Abrir na WebView</string>
     <string name="pref_skip_read_chapters">Pular os capítulos marcados como lidos</string>
     <string name="filter_mode_screen">Divisão</string>
-    <string name="label_help">Ajuda</string>
     <string name="pref_color_filter_mode">Modo de aplicação do filtro de cor</string>
     <string name="filter_mode_overlay">Sobreposição</string>
     <string name="filter_mode_multiply">Multiplicação</string>
@@ -323,7 +322,6 @@
     <string name="manga_info_expand">Mais</string>
     <string name="information_webview_required">A WebView é necessária para o funcionamento do app</string>
     <string name="licenses">Licenças de código aberto</string>
-    <string name="website">Site</string>
     <string name="label_downloaded_only">Somente disponíveis offline</string>
     <string name="creating_backup_error">Falha no backup</string>
     <string name="backup_in_progress">O backup já está em andamento</string>
@@ -333,7 +331,6 @@
     <string name="restoring_backup_error">Falha ao restaurar o backup</string>
     <string name="last_used_source">Última utilizada</string>
     <string name="check_for_updates">Procurar por atualizações</string>
-    <string name="local_source_help_guide">Guia sobre a fonte local</string>
     <string name="restore_duration">%1$02d min e %2$02d seg</string>
     <string name="downloaded_only_summary">Filtra todos os itens em sua biblioteca</string>
     <string name="gray_background">Cinza</string>
@@ -397,7 +394,6 @@
     <string name="clear_history_completed">Histórico excluído</string>
     <string name="spen_next_page">Próxima página</string>
     <string name="spen_previous_page">Página anterior</string>
-    <string name="migration_help_guide">Guia sobre a migração de fonte</string>
     <string name="file_picker_error">Nenhum aplicativo de seleção de arquivos encontrado</string>
     <string name="edge_nav">Borda</string>
     <string name="kindlish_nav">Kindle</string>
@@ -460,7 +456,6 @@
     <string name="cover_saved">Capa salva</string>
     <string name="manga_cover">Capa</string>
     <string name="categorized_display_settings">Configurações por categoria para ordenação</string>
-    <string name="tracking_guide">Guia sobre o monitoramento</string>
     <string name="information_empty_category_dialog">Você não tem categorias ainda.</string>
     <string name="action_start_downloading_now">Começar o download agora</string>
     <string name="about_dont_kill_my_app">Algumas fabricantes possuem restrições adicionais de aplicativos que encerram os serviços em segundo plano. Este site possui mais informações sobre como corrigir este problema.</string>
@@ -489,7 +484,6 @@
     <string name="label_default">Padrão</string>
     <string name="pref_category_appearance">Aparência</string>
     <string name="action_track">Monitorar</string>
-    <string name="getting_started_guide">Guia de introdução</string>
     <string name="pref_tablet_ui_mode">Interface de tablet</string>
     <string name="pref_remove_exclude_categories">Categorias ignoradas</string>
     <string name="ext_app_info">Informações</string>
@@ -502,20 +496,16 @@
     <string name="pref_verbose_logging_summary">Imprime registros detalhados no registro de eventos do sistema (reduz o desempenho do aplicativo)</string>
     <string name="pref_verbose_logging">Registro de eventos detalhado</string>
     <string name="action_display_language_badge">Idioma</string>
-    <string name="notification_size_warning">Atualizações com muitos itens prejudicam as fontes e podem deixar as atualizações lentas e aumentar o uso da bateria. Toque para saber mais.</string>
     <string name="label_warning">Aviso</string>
     <string name="backup_info">Você deve manter cópias em outros locais também. Backups podem ter informações sensíveis incluindo senhas salvas; tenha cuidado se compartilhar.</string>
     <string name="connected_to_wifi">Somente no Wi-Fi</string>
     <string name="update_72hour">A cada 3 dias</string>
-    <string name="download_queue_size_warning">Aviso: grandes downloads em massa podem levar as fontes a ficarem lentas e/ou começarem a bloquear o %s. Toque para saber mais.</string>
     <string name="ext_update_all">Atualizar tudo</string>
     <string name="pref_auto_clear_chapter_cache">Limpar o cache de capítulos ao abrir o aplicativo</string>
     <string name="clear_database_source_item_count">%1$d itens que não estão na biblioteca no banco de dados</string>
     <string name="database_clean">Nada a ser limpo</string>
     <string name="extension_api_error">Erro ao obter as extensões disponíveis</string>
-    <string name="privacy_policy">Política de privacidade</string>
     <string name="pref_update_only_completely_read">Pular itens com capítulos não lidos</string>
-    <string name="library_errors_help">Para obter ajuda sobre como corrigir erros de atualização da biblioteca, veja %1$s</string>
     <string name="save_chapter_as_cbz">Salvar como arquivo CBZ</string>
     <string name="publishing_finished">Publicação finalizada</string>
     <string name="cancelled">Cancelado</string>
@@ -652,7 +642,6 @@
     <string name="has_results">Há resultados</string>
     <string name="syncing_library">Sincronizando a biblioteca</string>
     <string name="library_sync_complete">Sincronização da biblioteca finalizada</string>
-    <string name="information_cloudflare_help">Toque aqui para obter ajuda com o Cloudflare</string>
     <string name="download_cache_invalidated">Recriando índice de downloads</string>
     <string name="track_activity_name">Login do monitorador</string>
     <string name="create_backup_file_error">Não foi possível criar o arquivo do backup</string>
@@ -688,7 +677,6 @@
     <string name="action_bar_up_description">Navegar para cima</string>
     <string name="onboarding_storage_action_select">Selecionar uma pasta</string>
     <string name="pref_onboarding_guide">Guia de introdução</string>
-    <string name="onboarding_guides_new_user">Novo no %s? Recomendamos dar uma olhada no guia de introdução.</string>
     <string name="onboarding_action_finish">Começar</string>
     <string name="onboarding_heading">Bem-vindo(a)!</string>
     <string name="onboarding_guides_returning_user">Reinstalando o %s?</string>
@@ -710,8 +698,6 @@
     <string name="manga_interval_custom_amount">Frequência de atualização personalizada:</string>
     <string name="invalid_backup_file_error">Erro completo:</string>
     <string name="pref_library_update_smart_update">Atualização inteligente</string>
-    <string name="onboarding_storage_help_action">Guia de armazenamento</string>
-    <string name="onboarding_storage_help_info">Atualizando de uma versão anterior e não tem certeza do que selecionar? Consulte o guia de armazenamento para mais informações.</string>
     <string name="manga_interval_expected_update_soon">Em breve</string>
     <string name="theme_nord">Nord</string>
     <string name="ext_revoke_trust">Revogar a confiabilidade de extensões desconhecidas</string>
@@ -719,7 +705,6 @@
     <string name="action_add_anyway">Adicionar de qualquer maneira</string>
     <string name="label_upcoming">Próximo</string>
     <string name="action_view_upcoming">Exibir as próximas atualizações</string>
-    <string name="upcoming_guide">Guia de próximos lançamentos</string>
     <string name="upcoming_calendar_next">Próximo mês</string>
     <string name="upcoming_calendar_prev">Mês anterior</string>
     <string name="pref_flash_style_black">Preto</string>
@@ -824,20 +809,7 @@
     <string name="pref_download_concurrent_pages">Download simultâneo de páginas</string>
     <string name="pref_download_concurrent_pages_summary">Páginas baixadas simultâneamente por fonte</string>
     <string name="action_filter_excluded_scanlators">Filtrar scanlators excluídos</string>
-    <string name="label_support_us">Apoie-nos</string>
     <string name="pref_download_concurrent_sources">Download simultâneo de fontes</string>
-    <string name="supportUsScreen.perks">Patrons tem acesso a canais exclusivos, com mais recursos por vir.</string>
-    <string name="supportUsScreen.donationPlatform.patreon">Patreon (preferido)</string>
-    <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>
-    <string name="supportUsScreen.currentlySupportedBy">Mihon atualmente conta com o apoio de %d+ patrons. Nós queremos agradecer cada um de vocês. Vamos fazer Mihon ainda melhor juntos.</string>
-    <string name="supportUsScreen.contactForDetailsMessage">Para opções alternativas ou qualquer perguntas relacionadas, se junte ao nosso servidor no Discord.</string>
-    <string name="supportUsScreen.contactPlatform">Discord</string>
-    <string name="donationCampaign.title">Gostando do aplicativo?</string>
-    <string name="donationCampaign.paragraph1">Olá! Eu sou o principal desenvolvedor por trás do Mihon, e eu gostaria de perguntar se você consideraria apoiar o desenvolvimento financeiramente. Com apoio suficiente, eu poderei trabalhar integralmente no Mihon e focar em problemas pendentes tanto quanto em funcionalidades muito solicitadas.</string>
-    <string name="donationCampaign.paragraph2">Você pode doar através do Patreon (preferencialmente) ou OpenCollective. Se você tiver perguntas ou gostaria de apoiar utilizando métodos alternativos, sinta-se livre para se aproximar através do servidor no Discord do Mihon.</string>
-    <string name="donationCampaign.paragraph3">Apesar disso, Mihon continuará a se mantido por mim e pelos voluntários, e se manterá de código aberto.</string>
-    <string name="donationCampaign.contactPlatform">Discord</string>
-    <string name="donationCampaign.dismiss">Descartar</string>
     <string name="extensionStores">Loja de extensões</string>
     <string name="action.addExtensionStore">Adicionar loja de extensões</string>
     <string name="extensionStoresScreen.emptyLabel">Você não adicionou uma loja de extensões ainda</string>

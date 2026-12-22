@@ -252,7 +252,6 @@
     <string name="filter_mode_overlay">Overlay</string>
     <string name="filter_mode_multiply">Vermenigvuldigen</string>
     <string name="filter_mode_screen">Bleken</string>
-    <string name="label_help">Help</string>
     <string name="pref_color_filter_mode">Mengmodus kleurfilter</string>
     <string name="filter_mode_lighten">Tegenhouden / Lichter</string>
     <string name="filter_mode_darken">Doordrukken / Donkerder</string>
@@ -301,7 +300,7 @@
     <string name="restoring_backup_error">Herstellen mislukt</string>
     <string name="restore_in_progress">Er wordt al een back-up hersteld</string>
     <string name="channel_ext_updates">Extensie-updates</string>
-    <string name="information_webview_required">WebView is vereist voor Mihon</string>
+    <string name="information_webview_required">WebView is vereist voor Komado</string>
     <string name="notification_chapters_multiple">Hoofdstukken %1$s</string>
     <string name="notification_chapters_single_and_more">Hoofdstuk %1$s en %2$d meer</string>
     <string name="notification_chapters_single">Hoofdstuk %1$s</string>
@@ -312,7 +311,6 @@
     <string name="manga_info_expand">Meer</string>
     <string name="in_library">In bibliotheek</string>
     <string name="add_to_library">Toevoegen aan bibliotheek</string>
-    <string name="local_source_help_guide">Hulp bij lokale bronnen</string>
     <string name="pinned_sources">Vastgepind</string>
     <string name="last_used_source">Laatst gebruikt</string>
     <string name="email">E-mailadres</string>
@@ -320,7 +318,6 @@
     <string name="label_downloaded_only">Alleen gedownloade</string>
     <string name="check_for_updates">Controleer op updates</string>
     <string name="licenses">Open-sourcelicenties</string>
-    <string name="website">Website</string>
     <string name="battery_optimization_disabled">Batterijoptimalisatie is al uitgeschakeld</string>
     <string name="pref_disable_battery_optimization_summary">Helpt bij het bijwerken van bibliotheek en back-ups op de achtergrond</string>
     <string name="pref_disable_battery_optimization">Batterijoptimalisatie uitzetten</string>
@@ -397,7 +394,6 @@
     <string name="clear_history_completed">Geschiedenis verwijderd</string>
     <string name="spen_next_page">Volgende pagina</string>
     <string name="spen_previous_page">Vorige pagina</string>
-    <string name="migration_help_guide">Bronmigratiegids</string>
     <string name="file_picker_error">Geen bestandskiezer-app gevonden</string>
     <string name="pref_viewer_nav">Tikzones</string>
     <string name="edge_nav">Rand</string>
@@ -456,7 +452,6 @@
     <string name="cover_saved">Omslag opgeslagen</string>
     <string name="manga_cover">Omslag</string>
     <string name="local_invalid_format">Ongeldig hoofstukkenformaat</string>
-    <string name="tracking_guide">Trackinghandleiding</string>
     <string name="off">Uit</string>
     <string name="on">Aan</string>
     <string name="categorized_display_settings">Instellingen per categorie voor sorteren en weergeven</string>
@@ -476,7 +471,6 @@
     <string name="enhanced_tracking_info">Bieden uitgebreidere functionaliteit voor bepaalde bronnen. Het tracken van items gebeurt automatisch wanneer je deze toevoegt aan je bibliotheek.</string>
     <string name="enhanced_services">Verbeterde trackers</string>
     <string name="theme_monet">Dynamisch</string>
-    <string name="getting_started_guide">Gids voor beginners</string>
     <string name="pref_tablet_ui_mode">Tablet UI</string>
     <string name="label_background_activity">Achtergrond activiteit</string>
     <string name="action_track">Volg</string>
@@ -502,16 +496,12 @@
     <string name="backup_info">Je zou kopies van back-ups ook in andere plaatsen moeten hebben. Back-ups kunnen gevoelige data zoals opgeslagen wachtwoorden bevatten; let op met delen.</string>
     <string name="connected_to_wifi">Alleen via Wi-Fi</string>
     <string name="pref_verbose_logging">Uitgebreide logging</string>
-    <string name="notification_size_warning">Waarschuwing: grote updates beschadigen bronnen en kunnen leiden tot tragere updates en verhoogd batterijgebruik. Tik om meer te leren.</string>
     <string name="ext_installer_shizuku_unavailable_dialog">Installeer en start Shizuku om deze als extensie-installatieprogramma te gebruiken.</string>
     <string name="action_sort_count">Totaal aantal items</string>
     <string name="pref_verbose_logging_summary">Houd uitgebreide logs bij in de systeemlogs (verslechterd de werking van de app)</string>
-    <string name="download_queue_size_warning">Waarschuwing: grote bulk downloads kunnen leiden tot bronnen die trager werken en/of %s blokkeren. Tik om meer te leren.</string>
     <string name="ext_update_all">Alles updaten</string>
     <string name="update_72hour">Iedere 3 dagen</string>
-    <string name="library_errors_help">Voor hulp bij het oplossen van fouten bij het bijwerken van de bibliotheek, zie %1$s</string>
     <string name="database_clean">Niks om te wissen</string>
-    <string name="privacy_policy">Privacybeleid</string>
     <string name="clear_database_source_item_count">%1$d items niet in de bibliotheek in database</string>
     <string name="save_chapter_as_cbz">Opslaan als CBZ archief</string>
     <string name="pref_auto_clear_chapter_cache">Hoofdstuk cache leegmaken na het sluiten van de app</string>
@@ -654,7 +644,6 @@
     <string name="exception_unknown_host">Kon niet %s bereiken</string>
     <string name="label_used">Gebruikt</string>
     <string name="not_applicable">N.v.t</string>
-    <string name="information_cloudflare_help">Tik hier voor hulp met Cloudflare</string>
     <string name="day_short">%dd</string>
     <string name="information_no_manga_category">Category is leeg</string>
     <string name="minute_short">%dm</string>
@@ -692,16 +681,13 @@
     <string name="pref_security">Beveiliging</string>
     <string name="pref_firebase">Analytics en crashlogs</string>
     <string name="action_sort_tracker_score">Tracker score</string>
-    <string name="onboarding_storage_help_action">Opslaggids</string>
     <string name="onboarding_permission_analytics_description">Stuur geanonimiseerde gebruiksgegevens om functies van de app te verbeteren.</string>
     <string name="onboarding_permission_crashlytics">Crashlogs verzenden</string>
     <string name="onboarding_permission_analytics">Analytics toestaan</string>
     <string name="onboarding_guides_returning_user">%s aan het herinstalleren?</string>
     <string name="onboarding_permission_action_grant">Toestaan</string>
-    <string name="onboarding_guides_new_user">Nieuw bij %s? Wij raden je aan om de opstartgids te lezen.</string>
     <string name="pref_flash_duration">Flitsduur</string>
     <string name="pref_download_new_unread_chapters_only">Downloaden van dubbele gelezen hoofdstukken overslaan</string>
-    <string name="onboarding_storage_help_info">Aan het updaten van een oudere versie en niet zeker wat te selecteren? Raadpleeg de opslaggids voor meer informatie.</string>
     <string name="onboarding_permission_ignore_battery_opts_description">Vermijd onderbrekingen van langlopende bibliotheekupdates, downloads en back-upherstellen.</string>
     <string name="onboarding_permission_install_apps_description">Om bronextensies te installeren.</string>
     <string name="onboarding_permission_notifications_description">Ontvang meldingen over bibliotheekupdates en meer.</string>
@@ -822,10 +808,8 @@
     <string name="onboarding_permission_notifications">Meldingsrecht</string>
     <string name="onboarding_permission_ignore_battery_opts">Achtergrondbatterijgebruik</string>
     <string name="firebase_summary">Het verzenden van crashlogs en analytics zal ons toestaan om problemen te identificeren en op te lossen, performance te verbeteren en om toekomstige updates relevanter te maken voor jouw noden</string>
-    <string name="upcoming_guide">Toekomstige Updatesgids</string>
     <string name="file_picker_uri_permission_unsupported">Kon geen permanente toegang tot map vergijken. De app kan zich onverwacht gedragen.</string>
     <string name="onboarding_action_finish">Beginnen</string>
-    <string name="label_support_us">Steun Ons</string>
     <string name="extensionStores">Extensiewinkels</string>
     <string name="action.addExtensionStore">Extensiewinkel toevoegen</string>
     <string name="extensionStoresScreen.emptyLabel">Je hebt nog geen extensiewinkel toegevoegd</string>
@@ -837,17 +821,5 @@
     <string name="extensionStoresScreen.deleteStore.title">Extensiewinkel verwijderen</string>
     <string name="extensionStoresScreen.deleteStore.body">Wil je de extensiewinkel \"%1$s\" (%2$s) verwijderen?</string>
     <string name="pref_webtoon_vertical_navigator_on_left">Plaats verticale navigator aan de linkerkant</string>
-    <string name="supportUsScreen.perks">Donateurs krijgen toegang tot exclusieve kanalen, met meer voordelen in de toekomst.</string>
-    <string name="supportUsScreen.donationPlatform.patreon">Patreon (bij voorkeur)</string>
-    <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>
-    <string name="supportUsScreen.currentlySupportedBy">Mihon wordt op dit moment gesteund door %d+ donateurs. Wij willen ieder van jullie bedanken. Laten we Mihon samen nog beter maken.</string>
-    <string name="supportUsScreen.contactForDetailsMessage">Voor alternatieve opties of gerelateerde vragen, wordt lid van onze Discord server.</string>
-    <string name="supportUsScreen.contactPlatform">Discord</string>
-    <string name="donationCampaign.title">Bevalt de app je?</string>
-    <string name="donationCampaign.paragraph1">Hoi! Ik ben de hoofddeveloper van Mihon en ik wil je vragen om te overwegen de ontwikkeling financieel te ondersteunen. Met genoeg steun zal ik voltijds aan Mihon kunnen werken en mij kunnen focussen op lang bestaande problemen alsook veelgevraagde functies.</string>
-    <string name="donationCampaign.paragraph2">Je kan doneren via Patreon (bij voorkeur) of OpenCollective. Als je vragen hebt of op een andere manier wil steunen, kan je altijd naar mij uitreiken via Mihon\'s Discord server.</string>
-    <string name="donationCampaign.paragraph3">Hoe dan ook, Mihon zal blijven onderhouden worden door mij en de vrijwilligers, en het zal open source blijven.</string>
-    <string name="donationCampaign.contactPlatform">Discord</string>
-    <string name="donationCampaign.dismiss">Afwijzen</string>
     <string name="considering">Aan het overwegen</string>
 </resources>

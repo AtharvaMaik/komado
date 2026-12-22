@@ -250,7 +250,6 @@
     <string name="action_open_in_web_view">在 WebView 中打开</string>
     <string name="pref_skip_read_chapters">跳过已读章节</string>
     <string name="pref_color_filter_mode">滤镜混合模式</string>
-    <string name="label_help">帮助</string>
     <string name="filter_mode_overlay">叠加</string>
     <string name="filter_mode_multiply">正片叠底</string>
     <string name="filter_mode_screen">滤色</string>
@@ -321,7 +320,6 @@
     <string name="manga_info_collapse">收起</string>
     <string name="manga_info_expand">展开</string>
     <string name="licenses">开源许可证</string>
-    <string name="website">官网</string>
     <string name="add_to_library">添加到书架</string>
     <string name="in_library">在书架中</string>
     <string name="label_downloaded_only">仅限已下载内容</string>
@@ -331,7 +329,6 @@
     <string name="restore_in_progress">还原已在进行</string>
     <string name="backup_in_progress">备份已在进行</string>
     <string name="recent_manga_time">第 %1$s 章 - %2$s</string>
-    <string name="local_source_help_guide">本地图源指南</string>
     <string name="last_used_source">最近使用</string>
     <string name="downloaded_only_summary">筛选书架里的全部作品</string>
     <string name="check_for_updates">检查更新</string>
@@ -397,7 +394,6 @@
     <string name="clear_history_completed">历史记录已删除</string>
     <string name="spen_next_page">下一页</string>
     <string name="spen_previous_page">上一页</string>
-    <string name="migration_help_guide">图源迁移指南</string>
     <string name="file_picker_error">没有文件管理器</string>
     <string name="pref_viewer_nav">点按区域</string>
     <string name="edge_nav">两侧</string>
@@ -460,7 +456,6 @@
     <string name="cover_saved">封面已保存</string>
     <string name="manga_cover">封面</string>
     <string name="categorized_display_settings">单独设置各个分类的排序</string>
-    <string name="tracking_guide">进度记录指南</string>
     <string name="information_empty_category_dialog">还没有创建分类。</string>
     <string name="action_start_downloading_now">立即开始下载</string>
     <string name="about_dont_kill_my_app">部分厂商杀掉后台服务的现象比较严重，此网站提供了一些解决方法。</string>
@@ -489,7 +484,6 @@
     <string name="label_default">默认</string>
     <string name="pref_category_appearance">外观</string>
     <string name="action_track">记录进度</string>
-    <string name="getting_started_guide">入门指南</string>
     <string name="pref_tablet_ui_mode">平板界面</string>
     <string name="pref_remove_exclude_categories">排除的分类</string>
     <string name="ext_app_info">应用信息</string>
@@ -504,18 +498,14 @@
     <string name="label_warning">警告</string>
     <string name="action_display_language_badge">语言</string>
     <string name="backup_info">你应该将备份数据保存到多个地方。备份可能含有敏感数据（例如储存的密码），分享时请留意。</string>
-    <string name="notification_size_warning">大量更新会损害图源，并可能导致更新变慢、耗电增加。点击了解详情。</string>
     <string name="connected_to_wifi">仅连接 Wi-Fi 时</string>
     <string name="update_72hour">每 3 天</string>
-    <string name="download_queue_size_warning">警告：批量下载可能导致图源变慢，甚至会使得它们屏蔽 %s 。点击了解详情。</string>
     <string name="ext_update_all">全部更新</string>
     <string name="pref_auto_clear_chapter_cache">启动时清除章节缓存</string>
     <string name="database_clean">无需清理</string>
     <string name="clear_database_source_item_count">数据库中有 %1$d 部作品未添加到书架</string>
     <string name="extension_api_error">获取插件列表失败</string>
-    <string name="privacy_policy">隐私声明</string>
     <string name="pref_update_only_completely_read">跳过有未读章节的作品</string>
-    <string name="library_errors_help">关于书架更新出错的解决方法，请参阅 %1$s</string>
     <string name="save_chapter_as_cbz">保存为 CBZ 压缩包</string>
     <string name="publishing_finished">出版完毕</string>
     <string name="cancelled">已中止</string>
@@ -652,7 +642,6 @@
     <string name="has_results">有结果</string>
     <string name="syncing_library">正在同步书架</string>
     <string name="library_sync_complete">书架同步完成</string>
-    <string name="information_cloudflare_help">点击这里查看 Cloudflare 帮助</string>
     <string name="download_cache_invalidated">重建下载索引</string>
     <string name="track_activity_name">登录进度记录平台</string>
     <string name="create_backup_file_error">创建备份文件失败</string>
@@ -702,12 +691,9 @@
     <string name="onboarding_permission_install_apps">应用安装权限</string>
     <string name="onboarding_permission_install_apps_description">用来安装图源插件。</string>
     <string name="onboarding_permission_notifications">通知权限</string>
-    <string name="onboarding_guides_new_user">如果你是第一次使用 %s，推荐查看入门指南。</string>
     <string name="onboarding_guides_returning_user">如果你是重新安装了 %s，可以使用以下功能。</string>
     <string name="pref_library_update_smart_update">智能更新</string>
     <string name="onboarding_permission_notifications_description">用来发送书架更新等通知。</string>
-    <string name="onboarding_storage_help_info">如果你是从旧版更新而来，可以查看存储指南了解详情。</string>
-    <string name="onboarding_storage_help_action">存储指南</string>
     <string name="pref_storage_location">存储位置</string>
     <string name="onboarding_storage_action_select">选择文件夹</string>
     <string name="onboarding_storage_info">选择一个文件夹供 %1$s 存放下载章节、备份文件等。 \n \n推荐使用一个专门的文件夹。 \n \n已选文件夹：%2$s</string>
@@ -718,7 +704,6 @@
     <string name="pref_webtoon_disable_zoom_out">禁用缩小</string>
     <string name="action_add_anyway">依然添加</string>
     <string name="action_view_upcoming">显示即将推出的更新</string>
-    <string name="upcoming_guide">即将推出的指南</string>
     <string name="label_upcoming">即将推出</string>
     <string name="upcoming_calendar_next">下个月</string>
     <string name="upcoming_calendar_prev">上个月</string>
@@ -825,19 +810,6 @@
     <string name="action_webview_close_tab">关闭标签</string>
     <string name="action_filter_excluded_scanlators">筛选排除翻译组</string>
     <string name="download_bookmarked">已添加书签</string>
-    <string name="label_support_us">支持我们</string>
-    <string name="supportUsScreen.perks">赞助者可访问专属频道，更多福利即将推出。</string>
-    <string name="supportUsScreen.donationPlatform.patreon">Patreon（首选）</string>
-    <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>
-    <string name="supportUsScreen.currentlySupportedBy">目前 Mihon 已获得 %d+ 位赞助者的支持。我们衷心感谢大家。让我们携手把 Mihon 办得更出色。</string>
-    <string name="supportUsScreen.contactForDetailsMessage">如需替代方案或有任何相关问题，请加入我们的 Discord 服务器。</string>
-    <string name="supportUsScreen.contactPlatform">Discord</string>
-    <string name="donationCampaign.title">喜欢本应用吗？</string>
-    <string name="donationCampaign.paragraph1">你好！我是 Mihon 的首席开发者，恳请你考虑为 Mihon 的开发工作给予资金方面的支持。有了足够的资金支持，我就能全职投入 Mihon 的开发，专注于解决长期存在的问题以及用户呼声很高的功能。</string>
-    <string name="donationCampaign.paragraph2">您可以通过 Patreon（首选）或 OpenCollective 进行捐赠。如果您有任何疑问，或者希望使用其他方式提供支持，欢迎通过 Mihon 的 Discord 服务器联系我。</string>
-    <string name="donationCampaign.paragraph3">无论如何，Mihon 仍将由我和志愿者们继续维护，并且会保持开源。</string>
-    <string name="donationCampaign.contactPlatform">Discord</string>
-    <string name="donationCampaign.dismiss">放弃</string>
     <string name="extensionStores">插件商店</string>
     <string name="action.addExtensionStore">添加插件商店</string>
     <string name="extensionStoresScreen.emptyLabel">尚未添加插件商店</string>

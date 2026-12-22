@@ -120,7 +120,6 @@
     <string name="ext_installing">Telepítés</string>
     <string name="ext_installed">Telepítve</string>
     <string name="action_open_in_web_view">Megnyitás WebView-ben</string>
-    <string name="label_help">Segítség</string>
     <string name="label_downloaded_only">Csak letöltött</string>
     <string name="label_more">Több</string>
     <string name="label_sources">Források</string>
@@ -199,7 +198,6 @@
     <string name="delete_downloads_for_manga">Törli a kijelölt fejezeteket?</string>
     <string name="spen_previous_page">Előző oldal</string>
     <string name="chapter_error">Hiba</string>
-    <string name="website">Weboldal</string>
     <string name="check_for_updates">Frissítések keresése</string>
     <string name="licenses">Nyílt forráskódú licenc</string>
     <string name="tabs_header">Lapok</string>
@@ -227,7 +225,7 @@
     <string name="copy">Másolás</string>
     <string name="migrate">Áttelepítés</string>
     <string name="display_mode_chapter">%1$s. fejezet</string>
-    <string name="information_webview_required">A Mihon működéséhez WebView szükséges</string>
+    <string name="information_webview_required">A Komado működéséhez WebView szükséges</string>
     <string name="notification_chapters_multiple">%1$s fejezet</string>
     <string name="notification_chapters_single_and_more">%1$s. fejezet és további %2$d</string>
     <string name="share_page_info">%1$s:%2$s, %3$d. oldal</string>
@@ -306,7 +304,6 @@
     <string name="confirm_lock_change">Hitelesítsd magad a változtatás elfogadásához</string>
     <string name="label_default">Alapértelmezett</string>
     <string name="services">Szolgáltatások</string>
-    <string name="tracking_guide">Nyilvántartási útmutató</string>
     <string name="pref_download_new">Új fejezetek letöltése</string>
     <string name="pref_category_auto_download">Automatikus letöltés</string>
     <string name="fifth_to_last">Ötödik utoljára olvasott fejezet</string>
@@ -453,7 +450,6 @@
     <string name="pref_dns_over_https">DNS a HTTPS mellett (DoH)</string>
     <string name="label_background_activity">Háttér aktivitás</string>
     <string name="battery_optimization_setting_activity_not_found">Nem lehetett megnyitni a beállításokat</string>
-    <string name="local_source_help_guide">Útmutató helyi forráshoz</string>
     <string name="chapter_not_found">A fejezet nem található</string>
     <string name="local_filter_order_by">Szűrés</string>
     <string name="clipboard_copy_error">Nem sikerült másolni</string>
@@ -467,13 +463,11 @@
     <string name="source_empty_screen">Nincs forrás</string>
     <string name="page_list_empty_error">Nem található oldal</string>
     <string name="recent_manga_time">Fej. %1$s - %2$s</string>
-    <string name="getting_started_guide">Kezdési útmutató</string>
     <string name="database_clean">Adatbázis törlése</string>
     <string name="pref_update_only_started">El nem kezdett elemek kihagyása</string>
     <string name="notification_new_chapters">Új fejezet</string>
     <string name="backup_in_progress">Biztonsági mentés már folyamatban van</string>
     <string name="not_installed">Nincs telepítve</string>
-    <string name="download_queue_size_warning">Figyelmeztetés: a tömeges letöltések a források lelassulásához és/vagy a %s leállásához vezethetnek. Koppintson további információért.</string>
     <string name="notification_cover_update_failed">Nem sikerült a fedlap frissítése</string>
     <string name="notification_first_add_to_library">Először adja az elemet a könyvtárhoz</string>
     <string name="skipped_reason_not_caught_up">Átugorva, mivel tartalmaz olvasatlan fejezeteket</string>
@@ -497,7 +491,6 @@
     <string name="chapter_settings_updated">Fejezet beállításai frissültek</string>
     <string name="download_notifier_downloader_title">Letöltő</string>
     <string name="source_filter_empty_screen">Nincs telepített forrás</string>
-    <string name="migration_help_guide">Forrás imortálási útmutató</string>
     <string name="picture_saved">Kép elmentve</string>
     <string name="decode_image_error">A képet nem lehetett betölteni</string>
     <string name="pref_category_for_this_series">Ennek a sorozatnak</string>
@@ -505,7 +498,6 @@
     <string name="transition_finished">Befejezve:</string>
     <string name="transition_current">Jelenlegi:</string>
     <string name="empty_screen">Hát, ez kínos</string>
-    <string name="notification_size_warning">A nagy frissítések kárt okoznak a forrásoknak, és lassabb frissítésekhez, valamint megnövekedett akkumulátorhasználathoz vezethetnek. Koppintson további információért.</string>
     <string name="backup_restore_missing_trackers">Nem bejelentkezett nyilvántartó:</string>
     <string name="pref_incognito_mode">Inkognitó mód</string>
     <string name="notification_incognito_text">Inkognitó mód kikapcsolása</string>
@@ -553,13 +545,11 @@
     <string name="pref_verbose_logging">Bő feljegyzés</string>
     <string name="pref_verbose_logging_summary">Részletes naplók irása a rendszernaplóba (csökkenti az alkalmazás teljesítményét)</string>
     <string name="whats_new">Újdonságok</string>
-    <string name="privacy_policy">Adatvédelmi irányelvek</string>
     <string name="cancelled">Félbeszakított</string>
     <string name="on_hiatus">Szünetelő</string>
     <string name="show_title">Forrás címe</string>
     <string name="sort_by_source">Forrás szerint</string>
     <string name="sort_by_number">Fejezetek száma szerint</string>
-    <string name="library_errors_help">Könyvtárfrissítési hibák kijavításához sgítségért, tekintese meg %1$s</string>
     <string name="skipped_reason_completed">Átugorva, mivel a sorozat befejeződött</string>
     <string name="confirm_set_image_as_cover">Ez a kép legyen a fedlap?</string>
     <string name="pref_user_agent_string">Alap hálózati kliens szöveg</string>
@@ -636,7 +626,6 @@
     <string name="pref_page_rotate_invert">Forgatott széles oldalak megfordítása</string>
     <string name="action_ok">Ok</string>
     <string name="pref_storage_location">Tárolási hely</string>
-    <string name="information_cloudflare_help">Érints ide, ha Cloudflare segítségre van szükséged</string>
     <string name="relative_time_span_never">Soha</string>
     <string name="skipped_reason_not_always_update">Átlépve, mert a sorozatot nem kell frissíteni</string>
     <string name="pref_flash_page_summ">E-ink képernyőkön csökkenti a visszamaradó képet</string>
@@ -678,8 +667,6 @@
     <string name="onboarding_action_finish">Kezdjünk hozzá</string>
     <string name="onboarding_storage_info">Válasszon ki egy mappát, ahol a(z) %1$s a fejezetek letöltéseit, biztonsági mentéseket és egyebeket tárolja. \n \nAjánlott egy külön mappa használata. \n \nKiválasztott mappa: %2$s</string>
     <string name="onboarding_storage_action_select">Válasszon ki egy mappát</string>
-    <string name="onboarding_storage_help_info">Régebbi verzióról frissít, és nem tudja, mit válasszon? További információkért olvassa el a tárolási útmutatót.</string>
-    <string name="onboarding_storage_help_action">Tárolási útmutató</string>
     <string name="onboarding_permission_install_apps">Alkalmazások telepítésének engedélyezése</string>
     <string name="onboarding_permission_install_apps_description">A forrásbővítmények telepítéséhez.</string>
     <string name="onboarding_permission_notifications">Értesítési engedély</string>
@@ -687,7 +674,6 @@
     <string name="onboarding_permission_ignore_battery_opts">Háttérben lévő akkumulátor-használat</string>
     <string name="onboarding_permission_ignore_battery_opts_description">Kerülje el a hosszan tartó könyvtárfrissítések, letöltések és biztonsági mentések helyreállításának megszakítását.</string>
     <string name="onboarding_permission_action_grant">Engedélyezés</string>
-    <string name="onboarding_guides_new_user">Új a(z) %s az ön számára? Javasoljuk, hogy olvassa el a Kezdő útmutatót.</string>
     <string name="onboarding_guides_returning_user">Újratelepíti a(z) %s?</string>
     <string name="pref_library_update_smart_update">Intelligens frissítés</string>
     <string name="ext_permission_install_apps_warning">A bővítmények telepítéséhez engedélyek szükségesek. Az engedélyezéshez koppintson ide.</string>
@@ -720,7 +706,6 @@
     <string name="label_upcoming">Közelgő</string>
     <string name="upcoming_calendar_next">Következő hónap</string>
     <string name="action_view_upcoming">Közelgő frissítések megtekintése</string>
-    <string name="upcoming_guide">Közelgő útmutató</string>
     <string name="upcoming_calendar_prev">Előző hónap</string>
     <string name="action_copy_link">Hivatkozás másolása</string>
     <string name="onboarding_permission_crashlytics">Összeomlási jelentés küldése</string>

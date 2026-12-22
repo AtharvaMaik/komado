@@ -7,7 +7,6 @@
     <string name="ongoing">Argitaratzen</string>
     <string name="unknown">Ezezaguna</string>
     <string name="updating_library">Liburutegia eguneratzen</string>
-    <string name="getting_started_guide">Hasiberrientzako gida</string>
     <string name="manga">Manga</string>
     <string name="chapters">Kapituluak</string>
     <string name="categories">Kategoriak</string>
@@ -28,11 +27,9 @@
     <string name="right_and_left_nav">Ezkerra eta eskuma</string>
     <string name="none">Ezer ez</string>
     <string name="browse">Arakatu</string>
-    <string name="local_source_help_guide">Iturri lokalen gida</string>
     <string name="no_results_found">Ez dira emaitzarik aurkitu</string>
     <string name="local_source">Iturri lokala</string>
     <string name="latest">Azkenak</string>
-    <string name="download_queue_size_warning">Abisua: deskarga handiek iturriak motelagoak izatea eta/edo %s blokeatzea ekar dezakete.</string>
     <string name="creating_backup">Babeskopia sortzen</string>
     <string name="restore_duration">%1$02d min, %2$02d seg</string>
     <string name="add_tracking">Gehitu jarraipena</string>
@@ -64,7 +61,6 @@
     <string name="label_migration">Migratu</string>
     <string name="label_extensions">Luzapenak</string>
     <string name="label_extension_info">Luzapenaren informazioa</string>
-    <string name="label_help">Laguntza</string>
     <string name="label_more">Gehiago</string>
     <string name="label_settings">Ezarpenak</string>
     <string name="label_download_queue">Deskarga-ilara</string>
@@ -123,9 +119,7 @@
     <string name="database_clean">Datu-basea garbi</string>
     <string name="pref_disable_battery_optimization">Desgaitu bateriaren optimizazioa</string>
     <string name="version">Bertsioa</string>
-    <string name="website">Webgunea</string>
     <string name="licenses">Open Source lizentziak</string>
-    <string name="privacy_policy">Pribatutasun politika</string>
     <string name="label_downloaded_only">Deskargatuak bakarrik</string>
     <string name="pref_incognito_mode">Ezkutuko modua</string>
     <string name="pref_incognito_mode_summary">Irakurketa historia gelditu egiten du</string>
@@ -263,7 +257,6 @@
     <string name="sort_by_upload_date">Igoera dataren arabera</string>
     <string name="confirm_set_image_as_cover">Irudi hau azaleko arte gisa erabili?</string>
     <string name="download_insufficient_space">Ezin izan dira kapituluak deskargatu memorian leku gutxi dagoelako</string>
-    <string name="notification_size_warning">Eguneratze handiek bateriaren erabilera areagotzea eta iturriak motelagoak izatea eragin dezakete</string>
     <string name="download_notifier_download_paused">Deskarga pausatu da</string>
     <string name="pref_low">Baxua</string>
     <string name="pref_lowest">Baxuena</string>
@@ -287,7 +280,7 @@
     <string name="notification_first_add_to_library">Mesedez, gehitu manga zure liburutegian hau egin aurretik</string>
     <string name="transition_pages_loading">Orriak kargatzen…</string>
     <string name="channel_common">Arrunta</string>
-    <string name="information_webview_required">WebView beharrezkoa da Mihon-rentzat</string>
+    <string name="information_webview_required">WebView beharrezkoa da Komado-rentzat</string>
     <string name="download_notifier_text_only_wifi">Ez dago Wi-Fi konexiorik erabilgarri</string>
     <string name="label_default">Lehenetsia</string>
     <string name="track">Jarraipena</string>
@@ -388,7 +381,6 @@
     <string name="action_global_search_hint">Bilaketa globala…</string>
     <string name="clear_history_completed">Historia ezabatu da</string>
     <string name="clear_history_confirmation">Ziur zaude? Historia guztia galduko da.</string>
-    <string name="migration_help_guide">Iturrien migrazio gida</string>
     <string name="migration_dialog_what_to_include">Hautatu sartu nahi dituzun datuak</string>
     <string name="notification_new_chapters">Kapitulu berriak aurkituak</string>
     <string name="information_no_recent_manga">Ez da ezer irakurri azkenaldian</string>
@@ -480,7 +472,6 @@
     <string name="manga_tracking_tab">Jarraipena</string>
     <string name="repeating">Berrirakurtzen</string>
     <string name="pref_show_reading_mode_summary">Erakutsi erabilitako irakurketa modua laburki irakurlea irekitzen denean</string>
-    <string name="tracking_guide">Jarraipen gida</string>
     <string name="pref_auto_update_manga_sync">Eguneratu aurrerapena irakurri ondoren</string>
     <string name="action_track">Jarraitu</string>
     <string name="cache_deleted">Cachea garbitu da. %1$d fitxategi ezabatu dira</string>
@@ -507,7 +498,6 @@
     <string name="pref_download_new_categories_details">Baztertutako kategorietako mangak ez dira deskargatuko, sarturiko kategorietan egon arren.</string>
     <string name="cancelled">Bertan behera utzia</string>
     <string name="on_hiatus">Etenaldian</string>
-    <string name="library_errors_help">Liburutegi eguneraketen akatsak nola konpondu jakiteko, ikusi %1$s</string>
     <string name="action_display_local_badge">Manga lokala</string>
     <string name="notification_chapters_single_and_more">%1$s kapitulua eta %2$d gehiago</string>
     <string name="tracking_info">Norabide bakarreko sinkronizazioa jarraipen-zerbitzuetan kapituluaren aurrerapena eguneratzeko. Konfiguratu manga bakoitzaren jarraipena haien jarraipen botoia erabilita.</string>
@@ -562,19 +552,6 @@
     <string name="relative_time_span_never">Inoiz ez</string>
     <string name="action_sort_random">Ausaz</string>
     <string name="artist">Artista</string>
-    <string name="donationCampaign.title">Aplikazioa gustoko duzu?</string>
-    <string name="donationCampaign.paragraph1">Kaixo! Mihonen atzean dagoen garatzaile nagusia naiz, eta haren garapena ekonomikoki babestea aztertzeko eskatu nahi nizuke. Laguntza nahikoarekin, Mihonen denbora osoz lan egin ahal izango dut eta arazo zaharretan zein oso eskatutako funtzioetan zentratu ahal izango naiz.</string>
-    <string name="donationCampaign.paragraph2">Patreon (hobetsia) edo OpenCollective bitartez dirua eman dezakezu. Galderarik baduzu edo beste metodo batzuk erabiliz lagundu nahi baduzu, jar zaitez nirekin harremanetan Mihonen Discord zerbitzariaren bitartez.</string>
-    <string name="donationCampaign.paragraph3">Nolanahi ere, Mihon boluntarioek eta nik mantentzen jarraituko dugu, eta kode irekikoa izaten jarraituko du.</string>
-    <string name="donationCampaign.contactPlatform">Discord</string>
-    <string name="donationCampaign.dismiss">Baztertu</string>
-    <string name="supportUsScreen.perks">Mezenasek kanal esklusiboetarako sarbidea lortzen dute, abantaila gehiagorekin etorkizunean.</string>
-    <string name="supportUsScreen.donationPlatform.patreon">Patreon (hobetsia)</string>
-    <string name="supportUsScreen.donationPlatform.opencollective">OpenCollective</string>
-    <string name="supportUsScreen.currentlySupportedBy">Gaur egun %d+ mezenasek babesten dute Mihon. Eskerrak eman nahi dizkizuegu guztioi. Mihon are hobea egin dezagun elkarrekin.</string>
-    <string name="supportUsScreen.contactForDetailsMessage">Aukera alternatiboak edo lotutako edozein zalantza argitzeko, gure Discord zerbitzarian sartu.</string>
-    <string name="supportUsScreen.contactPlatform">Discord</string>
-    <string name="label_support_us">Lagun iezaguzu</string>
     <string name="label_upcoming">Etorkizunean</string>
     <string name="unlock_app_title">%s desblokeatu</string>
     <string name="action_copy_link">Esteka kopiatu</string>

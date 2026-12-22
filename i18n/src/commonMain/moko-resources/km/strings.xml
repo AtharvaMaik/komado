@@ -20,7 +20,6 @@
     <string name="label_recent_updates">បច្ចុប្បន្នភាព</string>
     <string name="label_migration">ផ្លាស់ប្ដូរ</string>
     <string name="label_extensions">ប្រភពម៊េងហ្គា</string>
-    <string name="label_help">ជំនួយ</string>
     <string name="label_default">លំនាំដើម</string>
     <string name="action_filter">តម្រង</string>
     <string name="action_filter_bookmarked">បានចំណាំ</string>
@@ -170,7 +169,6 @@
     <string name="publishing_finished">ចេញផ្សាយចប់ហើយ</string>
     <string name="updating_library">កំពុងតែធ្វើបច្ចុប្បន្នភាពបណ្ណាល័យ</string>
     <string name="licensed">មានឡាយសិន</string>
-    <string name="getting_started_guide">ម​គ្គុ​ទេស​ក៍​</string>
     <string name="browse">ស្វែងរក</string>
     <string name="all">ទាំងអស់</string>
     <string name="label_stats">ស្ថិតិ</string>
