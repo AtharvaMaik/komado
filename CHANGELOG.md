@@ -13,7 +13,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 ## [Unreleased]
 ### Added
 - Books: reading statistics, a "Notes and highlights" screen with export, book places, notes and reading time in backups, and more fonts in the book reader: Roboto, Carlito, Gelasio, Garamond and your own TTF or OTF files. Books with notes stay in the app when their file goes missing
-- Open EPUB files from your phone: tap one in a file manager or share it to Mihonz to start reading, or import several files or a whole folder at once from the library menu, an empty library or Browse → Books
+- Open EPUB files from your phone: tap one in a file manager or share it to Komado to start reading, or import several files or a whole folder at once from the library menu, an empty library or Browse → Books
 - Have books read aloud while the sentence is highlighted and the pages turn, also with the screen off, with speed, voice and a sleep timer, and scroll or turn pages hands-free, set the brightness and warmth of the page, follow along with a reading ruler, and look up selected text on Wikipedia
 - Rework the book reader: a single quiet progress number that opens into a card, menus in the colors of the page, an "Aa" sheet with fonts, spacing, layout and freely picked text and page colors, search in the book, bookmarks, highlights and notes, and moving to the next book of an entry
 - Add the "Calm" look, the default theme for new installs: large titles that shrink as you scroll, a floating tab bar, settings in rounded groups, segmented tabs, rounder sheets and gentler animations, with "Show tab labels" and "Start screen" options under Settings → Appearance
@@ -51,6 +51,7 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 - Show a thumbnail next to each chapter when the source provides one, which can be turned on per entry in the chapter settings' Display tab ([@AntsyLich](https://github.com/AntsyLich), [@Secozzi](https://github.com/Secozzi)) ([#4260](https://github.com/mihonapp/mihon/pull/4260))
 
 ### Changed
+- Rename the app from Mihonz to Komado, with a new logo. It installs over Mihonz and keeps the library, settings and downloads
 - Use a new decoder for images Android can't decode itself, like AVIF, JPEG XL and HEIF, and support JPEG 2000 images ([@wwww-wwww](https://github.com/wwww-wwww)) ([#3786](https://github.com/mihonapp/mihon/pull/3786))
 - Keep online chapters cached for a day instead of up to a size limit ([@AntsyLich](https://github.com/AntsyLich))
 - Apply the reader's grayscale and inverted colors to pages only, not to transition, loading and error pages ([@AntsyLich](https://github.com/AntsyLich))
