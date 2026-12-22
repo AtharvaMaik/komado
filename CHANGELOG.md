@@ -10,6 +10,9 @@ The format is a modified version of [Keep a Changelog](https://keepachangelog.co
 ### Changed
 - Books start with smaller text. If you picked a size yourself, it stays
 
+### Fixed
+- Books: scrolling hands-free saves the right place
+
 ## [v0.21.6] - 2026-12-23
 ### Added
 - Search Ocean of PDF in Browse → Books, see covers and download EPUBs straight into your library.

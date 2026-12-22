@@ -44,9 +44,11 @@ class HandsFreeRunner(
                     // Gives the last lines their time before moving on to the next part of the book
                     delay(END_OF_PART_PAUSE)
                     if (atLastResource()) return
+                    // Pausing from here on is no longer in this part
+                    report(view)
+                    page = null
                     navigator.goForward(false)
                     delay(NEW_PART_PAUSE)
-                    page = null
                     last = frameTime()
                     continue
                 }
@@ -77,8 +79,9 @@ class HandsFreeRunner(
     }
 
     private fun report(page: WebView) {
-        val height = page.contentHeight * page.resources.displayMetrics.density
-        if (height > 0) onScrolled((page.scrollY / height).toDouble().coerceIn(0.0, 1.0))
+        // The navigator's web views give it in pixels, unlike others
+        val height = page.contentHeight
+        if (height > 0) onScrolled((page.scrollY / height.toDouble()).coerceIn(0.0, 1.0))
     }
 
     private fun atLastResource(): Boolean {
