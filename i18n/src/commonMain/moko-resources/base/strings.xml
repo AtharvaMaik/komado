@@ -1047,6 +1047,8 @@
     <string name="book_brightness">Brightness</string>
     <string name="book_brightness_system">System</string>
     <string name="book_warmth">Warmth</string>
+    <string name="book_recap_title">Previously</string>
+    <string name="book_recap_continue">Continue</string>
     <string name="book_edge_brightness">Drag left edge for brightness</string>
     <string name="book_ruler">Reading ruler</string>
     <string name="book_ruler_hint">Tap the page to move it, and tap inside it for the menu.</string>

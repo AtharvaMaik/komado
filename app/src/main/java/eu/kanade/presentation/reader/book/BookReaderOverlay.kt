@@ -67,7 +67,7 @@ fun BookReaderOverlay(
     val bottomBarShown = menuShown && handsFree == null
 
     BackHandler(
-        enabled = !pageInFront || state.cardOpen || search?.openedIndex != null,
+        enabled = !pageInFront || state.cardOpen || state.recap != null || search?.openedIndex != null,
     ) { val _ = actions.dismiss() }
 
     BookTheme(colors) {
@@ -151,6 +151,14 @@ fun BookReaderOverlay(
                             .offset { IntOffset(0, -(bottomSpace.toPx() + 48.dp.toPx()).roundToInt()) },
                     )
                 }
+            }
+
+            state.recap?.takeIf { pageInFront }?.let { recap ->
+                RecapCard(
+                    recap = recap,
+                    onContinue = { val _ = actions.dismiss() },
+                    modifier = Modifier.align(Alignment.Center).padding(24.dp),
+                )
             }
 
             AnimatedVisibility(

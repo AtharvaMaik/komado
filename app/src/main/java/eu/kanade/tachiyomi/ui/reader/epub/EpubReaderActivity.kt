@@ -46,6 +46,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import logcat.LogPriority
 import mihon.app.di.AppGraph
 import mihon.core.metro.metroGraph
@@ -68,6 +69,7 @@ import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.util.collectAsState
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Reads epubs of text, laid out by Readium's navigator with the reader's menus drawn over it.
@@ -93,6 +95,8 @@ class EpubReaderActivity : BaseActivity() {
 
         /** How long a jump takes to settle before reading on from what it shows. */
         private val JUMP_DELAY = 600.milliseconds
+
+        private val LOAD_TIMEOUT = 10.seconds
 
         /** How often the book is laid out again while a setting is dragged. */
         private val LAYOUT_INTERVAL = 80.milliseconds
@@ -366,6 +370,13 @@ class EpubReaderActivity : BaseActivity() {
             .launchIn(lifecycleScope)
     }
 
+    /** The first thing on the page the book opens at, once that has loaded and scrolled to its place. */
+    private suspend fun awaitPageStart(navigator: EpubNavigatorFragment): Locator? = withTimeoutOrNull(LOAD_TIMEOUT) {
+        while (navigator.firstVisibleElementLocator() == null) delay(JUMP_DELAY)
+        delay(JUMP_DELAY)
+        navigator.firstVisibleElementLocator()
+    }
+
     private val paginationListener = object : EpubNavigatorFragment.PaginationListener {
         override fun onPageLoaded() {
             // Otherwise the first key pressed after a touch scrolls to the chapter's first link
@@ -409,6 +420,9 @@ class EpubReaderActivity : BaseActivity() {
         navigator.overflow
             .onEach { viewModel.onLayoutChange(navigator.isRightToLeft, navigator.scrollsDown) }
             .launchIn(lifecycleScope)
+        if (viewModel.isRecapDue) {
+            lifecycleScope.launch { awaitPageStart(navigator)?.let { viewModel.recap(it) } }
+        }
         // The marks can have loaded first
         lifecycleScope.launch {
             applyDecorations(viewModel.state.value.annotations, viewModel.state.value.searchHighlight)
@@ -562,7 +576,9 @@ class EpubReaderActivity : BaseActivity() {
     private fun onPageTap(event: TapEvent) {
         if (touchPausedHandsFree) return
         val state = viewModel.state.value
-        val somethingOpen = state.cardOpen || state.panel != null || state.selection != null || state.editingId != null
+        val somethingOpen =
+            state.cardOpen || state.recap != null || state.panel != null || state.selection != null ||
+                state.editingId != null
         if (somethingOpen) {
             val _ = viewModel.dismiss()
             return

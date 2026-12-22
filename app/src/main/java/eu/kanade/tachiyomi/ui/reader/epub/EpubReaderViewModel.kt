@@ -58,6 +58,7 @@ import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.chapter.service.getChapterSort
 import tachiyomi.domain.font.interactor.GetCustomFonts
 import tachiyomi.domain.font.model.CustomFont
+import tachiyomi.domain.history.interactor.GetHistory
 import tachiyomi.domain.manga.interactor.GetManga
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.source.local.LocalSource
@@ -83,6 +84,7 @@ class EpubReaderViewModel(
     private val saver: BookProgressSaver,
     private val readAloudPlayer: ReadAloudPlayer,
     private val getIncognitoState: GetIncognitoState,
+    private val getHistory: GetHistory,
     private val getCustomFonts: GetCustomFonts,
     private val getBookAnnotations: GetBookAnnotations,
     private val insertBookAnnotation: InsertBookAnnotation,
@@ -159,6 +161,13 @@ class EpubReaderViewModel(
 
     private var inFront = false
 
+    /** How many days ago the book was last read, as it was opened. */
+    private var daysAway = 0
+
+    /** Whether the page the book opened at is still to be introduced by what came before it. */
+    var isRecapDue = false
+        private set
+
     init {
         if (hasValidArgs) {
             viewModelScope.launch {
@@ -197,6 +206,8 @@ class EpubReaderViewModel(
         incognitoMode = getIncognitoState.await(manga.source)
         val format = localSource.getFormat(chapter.toSChapter())
         val file = (format as? Format.Epub)?.file ?: error("${chapter.url} is not an epub")
+        val lastRead = getHistory.await(mangaId).find { it.chapterId == chapterId }?.readAt
+        daysAway = lastRead?.let { (Clock.System.now() - it).inWholeDays.toInt() } ?: 0
         val customFonts = getCustomFonts.subscribe().first()
         val publication = publicationOpener.open(file, customFonts)
         val placeRead = getInitialLocator(chapter, publication)
@@ -205,6 +216,8 @@ class EpubReaderViewModel(
         places = positions.map { resource ->
             resource.map { BookPlace(it.locations.position ?: 1, it.locations.totalProgression ?: 0.0) }
         }
+        val isStarted = (placeRead?.locations?.position ?: 1) > 1
+        isRecapDue = daysAway >= RECAP_AFTER_DAYS && note == null && isStarted
         mutableState.update {
             it.copy(
                 manga = manga,
@@ -297,6 +310,7 @@ class EpubReaderViewModel(
                 locator = locator,
                 heard = it.heard.takeIf { aloud },
                 cardOpen = it.cardOpen && !turnedPage,
+                recap = it.recap.takeUnless { turnedPage },
                 jumpOrigin = it.jumpOrigin.takeUnless { turnedPage },
                 selection = null,
             )
@@ -346,6 +360,7 @@ class EpubReaderViewModel(
             current.editingId != null -> mutableState.update { it.copy(editingId = null) }
             current.panel != null -> closePanel()
             current.cardOpen -> closeCard()
+            current.recap != null -> mutableState.update { it.copy(recap = null) }
             current.search?.openedIndex != null -> endSearch()
             else -> return false
         }
@@ -480,6 +495,24 @@ class EpubReaderViewModel(
     override fun copyText(text: String) {
         commandChannel.trySend(Command.Copy(text))
     }
+
+    /** Shows what comes before [pageStart], the first thing on the page the book opened at after some days away. */
+    suspend fun recap(pageStart: Locator) {
+        val current = state.value
+        val publication = current.publication ?: return
+        val text = publication.textBefore(pageStart)
+        if (!isRecapDue) return
+        isRecapDue = false
+        if (text.isBlank()) return
+        mutableState.update {
+            val isStillThere = it.position == current.position && it.isUndisturbed
+            if (isStillThere) it.copy(recap = Recap(daysAway, text)) else it
+        }
+    }
+
+    private val State.isUndisturbed: Boolean
+        get() = panel == null && selection == null && editingId == null && handsFree == null && readAloud == null &&
+            !cardOpen && !menuVisible
 
     fun onLayoutChange(rightToLeft: Boolean, scrollsDown: Boolean) {
         mutableState.update { it.copy(rightToLeft = rightToLeft, scrollsDown = scrollsDown) }
@@ -746,6 +779,8 @@ class EpubReaderViewModel(
         val error: Throwable? = null,
         val menuVisible: Boolean = false,
         val cardOpen: Boolean = false,
+        /** Shown over the page when the book is opened after some days. */
+        val recap: Recap? = null,
         val panel: Panel? = null,
         /** Where the reader was before jumping elsewhere in the book. */
         val jumpOrigin: Locator? = null,

@@ -139,6 +139,10 @@
         <item quantity="one">%1$d non-library entry in database</item>
         <item quantity="other">%1$d non-library entries in database</item>
     </plurals>
+    <plurals name="book_recap_away">
+        <item quantity="one">You were last here %d day ago</item>
+        <item quantity="other">You were last here %d days ago</item>
+    </plurals>
     <plurals name="book_matches">
         <item quantity="one">%1$d match</item>
         <item quantity="other">%1$d matches</item>
