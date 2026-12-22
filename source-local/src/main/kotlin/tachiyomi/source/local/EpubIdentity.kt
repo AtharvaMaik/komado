@@ -29,10 +29,13 @@ fun readBookIdentity(packageDocument: Document, fileName: String, size: Long): B
     )
 }
 
-/** Whether both are the same book: the same identifier, or the same title, author and file size. */
+/**
+ * Whether both are the same file of a book: the same size, and the same identifier or title and author. A corrected
+ * edition keeps its identifier, so that alone isn't enough.
+ */
 fun isSameBook(first: BookIdentity, second: BookIdentity): Boolean {
+    if (first.size != second.size) return false
     if (first.identifier != null && first.identifier == second.identifier) return true
-    return first.size == second.size &&
-        first.title.equals(second.title, ignoreCase = true) &&
+    return first.title.equals(second.title, ignoreCase = true) &&
         first.author.orEmpty().equals(second.author.orEmpty(), ignoreCase = true)
 }

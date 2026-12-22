@@ -104,7 +104,8 @@ private fun CategoryContent(
         onChangeOrder(item.category, target.category)
     }
 
-    LaunchedEffect(nodes) {
+    // Also once a drag ends, as an update during it is skipped
+    LaunchedEffect(nodes, reorderableState.isAnyItemDragging) {
         if (!reorderableState.isAnyItemDragging) {
             nodesState.clear()
             nodesState.addAll(nodes)

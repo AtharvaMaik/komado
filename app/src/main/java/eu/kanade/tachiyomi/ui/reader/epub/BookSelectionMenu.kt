@@ -7,6 +7,7 @@ import android.os.Build
 import android.view.ActionMode
 import android.view.Menu
 import android.view.MenuItem
+import androidx.core.net.toUri
 import eu.kanade.tachiyomi.util.system.toast
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.i18n.MR
@@ -24,6 +25,7 @@ class BookSelectionMenu(
         data object Note : Action
         data object Copy : Action
         data object Search : Action
+        data object Wikipedia : Action
 
         /** Hands the text to another app with [intent]. */
         data class External(val intent: Intent, val extra: String) : Action
@@ -43,24 +45,36 @@ class BookSelectionMenu(
 
     private fun addSystemActions(menu: Menu) {
         val packageManager = context.packageManager
+        val titles = mutableListOf(context.getString(android.R.string.copy))
+        val handled = mutableSetOf<String>()
         // Older versions reach dictionaries and translators through the text processors below
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             listOf(
                 Intent.ACTION_DEFINE to MR.strings.book_define,
                 Intent.ACTION_TRANSLATE to MR.strings.book_translate,
-            ).forEach { (name, title) ->
+            ).forEach { (name, titleRes) ->
                 val intent = Intent(name)
-                if (intent.resolveActivity(packageManager) != null) {
-                    add(menu, context.stringResource(title), Action.External(intent, Intent.EXTRA_TEXT))
-                }
+                val app = intent.resolveActivity(packageManager) ?: return@forEach
+                val title = context.stringResource(titleRes)
+                add(menu, title, Action.External(intent, Intent.EXTRA_TEXT))
+                titles += title
+                handled += app.packageName
             }
         }
+        val wikipedia = context.stringResource(MR.strings.book_wikipedia)
+        add(menu, wikipedia, Action.Wikipedia)
+        titles += wikipedia
+
         val textProcessors = Intent(Intent.ACTION_PROCESS_TEXT).setType(TEXT_TYPE)
-        packageManager.queryIntentActivities(textProcessors, 0).forEach { app ->
+        val processors = packageManager.queryIntentActivities(textProcessors, 0).associateBy {
+            OtherApp(it.loadLabel(packageManager).toString(), it.activityInfo.packageName)
+        }
+        distinctApps(processors.keys.toList(), titles, handled).forEach { app ->
+            val activity = processors.getValue(app).activityInfo
             val intent = Intent(textProcessors)
-                .setClassName(app.activityInfo.packageName, app.activityInfo.name)
+                .setClassName(activity.packageName, activity.name)
                 .putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, true)
-            add(menu, app.loadLabel(packageManager), Action.External(intent, Intent.EXTRA_PROCESS_TEXT))
+            add(menu, app.title, Action.External(intent, Intent.EXTRA_PROCESS_TEXT))
         }
     }
 
@@ -84,6 +98,15 @@ class BookSelectionMenu(
     fun send(action: Action.External, text: String) {
         try {
             context.startActivity(Intent(action.intent).putExtra(action.extra, text))
+        } catch (e: ActivityNotFoundException) {
+            context.toast(e.message)
+        }
+    }
+
+    /** Opens the browser on [term] in the Wikipedia of [language]. */
+    fun openWikipedia(language: String?, term: String) {
+        try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, wikipediaUrl(language, term).toUri()))
         } catch (e: ActivityNotFoundException) {
             context.toast(e.message)
         }

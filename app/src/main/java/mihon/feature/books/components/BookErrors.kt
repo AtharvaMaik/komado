@@ -14,4 +14,5 @@ val BookCatalogError.messageRes: StringResource
         BookCatalogError.Server -> MR.strings.book_error_server
         BookCatalogError.NotACatalog -> MR.strings.book_error_not_catalog
         BookCatalogError.TooLarge -> MR.strings.book_error_too_large
+        BookCatalogError.Storage -> MR.strings.book_error_storage
     }

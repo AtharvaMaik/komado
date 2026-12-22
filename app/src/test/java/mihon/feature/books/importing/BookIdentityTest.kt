@@ -45,7 +45,8 @@ class BookIdentityTest {
 
     @Test
     fun `the same identifier is the same book whatever its details`() {
-        isSameBook(book, book.copy(title = "Emma, revised", size = 2000)).shouldBeTrue()
+        isSameBook(book, book.copy(title = "Emma, retitled")).shouldBeTrue()
+        isSameBook(book, book.copy(size = 2000)).shouldBeFalse()
     }
 
     @Test

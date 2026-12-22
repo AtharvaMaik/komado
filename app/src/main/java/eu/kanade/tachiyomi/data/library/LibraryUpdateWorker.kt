@@ -127,8 +127,7 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
 
         libraryPreferences.lastUpdatedTimestamp.set(Clock.System.now().toEpochMilliseconds())
 
-        val categoryId = inputData.getLong(KEY_CATEGORY, -1L)
-        addMangaToQueue(categoryId)
+        addMangaToQueue(inputData.getLongArray(KEY_CATEGORIES)?.toSet().orEmpty())
 
         return withContext(Dispatchers.IO) {
             try {
@@ -163,13 +162,13 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
     /**
      * Adds list of manga to be updated.
      *
-     * @param categoryId the ID of the category to update, or -1 if no category specified.
+     * @param categoryIds the IDs of the categories to update, or none to follow the update settings.
      */
-    private suspend fun addMangaToQueue(categoryId: Long) {
+    private suspend fun addMangaToQueue(categoryIds: Set<Long>) {
         val libraryManga = getLibraryManga.await()
 
-        val listToUpdate = if (categoryId != -1L) {
-            libraryManga.filter { categoryId in it.categories }
+        val listToUpdate = if (categoryIds.isNotEmpty()) {
+            libraryManga.filter { manga -> manga.categories.any { it in categoryIds } }
         } else {
             val includedCategories = libraryPreferences.updateCategories.get().map { it.toLong() }
             val excludedCategories = libraryPreferences.updateCategoriesExclude.get().map { it.toLong() }
@@ -439,7 +438,7 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
         /**
          * Key for category to update.
          */
-        private const val KEY_CATEGORY = "category"
+        private const val KEY_CATEGORIES = "categories"
 
         fun setupTask(
             context: Context,
@@ -496,6 +495,7 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
         suspend fun startNow(
             workManager: WorkManager,
             category: Category? = null,
+            subFolderIds: Set<Long> = emptySet(),
         ): Boolean {
             if (workManager.isRunning(TAG)) {
                 // Already running either as a scheduled or manual job
@@ -503,7 +503,7 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
             }
 
             val inputData = workDataOf(
-                KEY_CATEGORY to category?.id,
+                KEY_CATEGORIES to category?.let { (subFolderIds + it.id).toLongArray() },
             )
             val request = OneTimeWorkRequestBuilder<LibraryUpdateWorker>()
                 .addTag(TAG)

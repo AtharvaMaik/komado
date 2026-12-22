@@ -21,19 +21,27 @@ import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.FragmentContainerView
 import androidx.fragment.app.commitNow
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withStarted
 import eu.kanade.presentation.reader.book.BookReaderOverlay
 import eu.kanade.tachiyomi.R
 import eu.kanade.tachiyomi.ui.base.activity.BaseActivity
+import eu.kanade.tachiyomi.ui.reader.epub.readaloud.OnPage
+import eu.kanade.tachiyomi.ui.reader.epub.readaloud.whereOnPage
 import eu.kanade.tachiyomi.util.system.copyToClipboard
 import eu.kanade.tachiyomi.util.system.isNightMode
 import eu.kanade.tachiyomi.util.system.toast
 import eu.kanade.tachiyomi.util.view.setComposeContent
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -80,6 +88,11 @@ class EpubReaderActivity : BaseActivity() {
         private const val ANNOTATIONS_GROUP = "annotations"
         private const val SEARCH_GROUP = "search"
         private const val SEARCH_TINT = 0xFFFF9F43.toInt()
+        private const val READ_ALOUD_GROUP = "read_aloud"
+        private const val READ_ALOUD_TINT = 0xFF6FB1E8.toInt()
+
+        /** How long a jump takes to settle before reading on from what it shows. */
+        private val JUMP_DELAY = 600.milliseconds
 
         /** How often the book is laid out again while a setting is dragged. */
         private val LAYOUT_INTERVAL = 80.milliseconds
@@ -87,6 +100,7 @@ class EpubReaderActivity : BaseActivity() {
         private const val PAGE_TOP_PADDING_DP = 16
         private const val PAGE_BOTTOM_PADDING_DP = 40
         private const val EDGE_ZONE = 0.25f
+        private const val DEFAULT_BRIGHTNESS = 50
         private val CENTER_ZONE = 0.33f..0.67f
     }
 
@@ -101,6 +115,14 @@ class EpubReaderActivity : BaseActivity() {
     private val navigatorContainerId = View.generateViewId()
 
     private var selectionMode: ActionMode? = null
+
+    /** Whether the touch going on paused scrolling or page turning, so it does nothing else. */
+    private var touchPausedHandsFree = false
+
+    private var brightnessAtDragStart = 0
+
+    /** The sentence last turned to, so paused reading doesn't pull the reader back to it. */
+    private var followedSentence: Locator? = null
 
     private val navigator: EpubNavigatorFragment?
         get() = supportFragmentManager.findFragmentByTag(NAVIGATOR_TAG) as? EpubNavigatorFragment
@@ -153,6 +175,15 @@ class EpubReaderActivity : BaseActivity() {
         observeState()
     }
 
+    /** Reopening the book on screen, as from the read aloud notification, keeps it as it is. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        val chapterId = intent.getLongExtra(EpubReaderViewModel.EXTRA_CHAPTER, -1)
+        if (chapterId == this.intent.getLongExtra(EpubReaderViewModel.EXTRA_CHAPTER, -1)) return
+        finish()
+        startActivity(Intent(intent).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+    }
+
     private fun createContentView(): View {
         val overlay = ComposeView(this).apply {
             setComposeContent {
@@ -167,10 +198,57 @@ class EpubReaderActivity : BaseActivity() {
             }
         }
         val navigatorContainer = FragmentContainerView(this).apply { id = navigatorContainerId }
+        navigatorContainer.addOnLayoutChangeListener { view, _, _, _, _, _, _, _, _ ->
+            viewModel.onPageLayout(view.paddingTop, view.height - view.paddingBottom)
+        }
+        val page = BookPageLayout(this, ::onTouchPage, brightnessDrag)
+        page.addView(navigatorContainer)
+        val warmth = View(this).apply { visibility = View.GONE }
+        preferences.warmth.changes()
+            .conflate()
+            .onEach {
+                warmth.setWarmth(it)
+                delay(LAYOUT_INTERVAL)
+            }
+            .launchIn(lifecycleScope)
         return FrameLayout(this).apply {
-            addView(navigatorContainer)
+            addView(page)
             addView(overlay)
+            addView(warmth)
             padPage(this, navigatorContainer)
+        }
+    }
+
+    private fun onTouchPage() {
+        touchPausedHandsFree = viewModel.state.value.handsFree?.running == true
+        viewModel.pauseHandsFree()
+    }
+
+    private val brightnessDrag = object : BookPageLayout.EdgeDrag {
+        override fun isEnabled() = preferences.edgeBrightness.get()
+
+        override fun onStart() {
+            brightnessAtDragStart = preferences.brightness.get().takeIf { it >= 0 } ?: DEFAULT_BRIGHTNESS
+            viewModel.showBrightness(brightnessAtDragStart)
+        }
+
+        override fun onDrag(fraction: Float) {
+            val percent = (brightnessAtDragStart + fraction * 100).roundToInt().coerceIn(0, 100)
+            if (percent != preferences.brightness.get()) preferences.brightness.set(percent)
+            viewModel.showBrightness(percent)
+        }
+
+        override fun onEnd() = viewModel.showBrightness(null)
+    }
+
+    private fun applyBrightness(percent: Int) {
+        window.attributes = window.attributes.apply {
+            screenBrightness = if (percent < 0) {
+                WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            } else {
+                // Zero would turn some screens off
+                percent.coerceAtLeast(1) / 100f
+            }
         }
     }
 
@@ -202,7 +280,8 @@ class EpubReaderActivity : BaseActivity() {
             .map { it.publication }
             .filterNotNull()
             .distinctUntilChanged()
-            .onEach(::attachNavigator)
+            // A book can finish opening after the app was left, when fragments can't be added
+            .onEach { publication -> withStarted { attachNavigator(publication) } }
             .launchIn(lifecycleScope)
 
         viewModel.state
@@ -243,7 +322,10 @@ class EpubReaderActivity : BaseActivity() {
             }
             .launchIn(lifecycleScope)
 
-        preferences.keepScreenOn.changes()
+        combine(
+            preferences.keepScreenOn.changes(),
+            viewModel.state.map { it.handsFree?.running == true }.distinctUntilChanged(),
+        ) { always, handsFree -> always || handsFree }
             .onEach { keepOn ->
                 if (keepOn) {
                     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -252,6 +334,17 @@ class EpubReaderActivity : BaseActivity() {
                 }
             }
             .launchIn(lifecycleScope)
+
+        preferences.brightness.changes()
+            .conflate()
+            .onEach {
+                applyBrightness(it)
+                delay(LAYOUT_INTERVAL)
+            }
+            .launchIn(lifecycleScope)
+
+        followReadAloud()
+        runHandsFree()
 
         // Finish when incognito mode is disabled
         graph.basePreferences.incognitoMode.changes()
@@ -292,6 +385,10 @@ class EpubReaderActivity : BaseActivity() {
             .drop(1)
             .onEach(viewModel::onLocatorChange)
             .launchIn(lifecycleScope)
+        // The marks can have loaded first
+        lifecycleScope.launch {
+            applyDecorations(viewModel.state.value.annotations, viewModel.state.value.searchHighlight)
+        }
     }
 
     private fun navigatorConfiguration(): EpubNavigatorFragment.Configuration {
@@ -319,6 +416,89 @@ class EpubReaderActivity : BaseActivity() {
         return configuration
     }
 
+    /** Highlights the sentence being read, turning to it when it isn't on the page. */
+    private fun followReadAloud() {
+        lifecycleScope.launch {
+            // With the screen off there's no page to move, so it catches up on the way back
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.state
+                    .map {
+                        val sentence = it.readAloud?.sentence ?: it.heard
+                        Triple(it.publication, sentence, it.selection != null || it.editingId != null) to
+                            (it.readAloud != null)
+                    }
+                    .distinctUntilChanged()
+                    .collectLatest { (page, aloud) ->
+                        val (publication, sentence, busy) = page
+                        if (publication == null) return@collectLatest
+                        val navigator = navigator ?: return@collectLatest
+                        val marks = listOfNotNull(sentence.takeIf { aloud }).map {
+                            val style = Decoration.Style.Highlight(tint = READ_ALOUD_TINT)
+                            Decoration(id = READ_ALOUD_GROUP, locator = it, style = style)
+                        }
+                        navigator.applyDecorations(marks, READ_ALOUD_GROUP)
+                        // Turning the page would take away what's being written about
+                        if (sentence == null || busy) return@collectLatest
+                        val playing = viewModel.state.value.readAloud?.playing == true
+                        if (!playing && sentence == followedSentence) return@collectLatest
+                        followedSentence = sentence
+                        if (whereOnPage(navigator, publication, sentence) != OnPage.VISIBLE) {
+                            navigator.go(sentence, animated = false)
+                        }
+                    }
+            }
+        }
+    }
+
+    private fun runHandsFree() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                val scrolls = preferences.scroll.changes()
+                val running = viewModel.state.map { it.handsFree?.running == true }.distinctUntilChanged()
+                combine(running, scrolls, ::Pair).collectLatest { (run, scroll) ->
+                    if (!run) return@collectLatest
+                    val navigator = navigator ?: return@collectLatest
+                    val publication = viewModel.state.value.publication ?: return@collectLatest
+                    val runner = HandsFreeRunner(navigator, publication, viewModel::onScrolled)
+                    val speed = { viewModel.state.value.handsFree?.speed ?: preferences.handsFreeSpeed.get() }
+                    if (scroll) {
+                        runner.scroll(speed)
+                    } else {
+                        runner.turnPages(speed, preferences.pageAnimation::get)
+                    }
+                    // Only the end of the book stops it from inside
+                    viewModel.stopHandsFree()
+                }
+            }
+        }
+    }
+
+    /** Reads aloud from the first thing on the page. */
+    private suspend fun readAloudHere() {
+        val navigator = navigator ?: return
+        val publication = viewModel.state.value.publication ?: return
+        val from = navigator.firstVisibleElementLocator() ?: navigator.currentLocator.value
+        viewModel.readAloudFrom(from) { whereOnPage(navigator, publication, it) == OnPage.BEFORE }
+    }
+
+    /** Carries on with the paused sentence, or from the page when the reader has since turned away from it. */
+    private suspend fun resumeReadAloud() {
+        val navigator = navigator ?: return
+        val publication = viewModel.state.value.publication ?: return
+        val sentence = viewModel.state.value.readAloud?.sentence
+        val turnedAway = viewModel.pageTurnedSinceReadAloud &&
+            sentence != null &&
+            whereOnPage(navigator, publication, sentence) != OnPage.VISIBLE
+        if (turnedAway) seekReadAloudToPage() else viewModel.resumeReadAloud()
+    }
+
+    private suspend fun seekReadAloudToPage() {
+        val navigator = navigator ?: return
+        val publication = viewModel.state.value.publication ?: return
+        val from = navigator.firstVisibleElementLocator() ?: navigator.currentLocator.value
+        viewModel.seekReadAloud(from) { whereOnPage(navigator, publication, it) == OnPage.BEFORE }
+    }
+
     private suspend fun applyDecorations(annotations: List<BookAnnotation>, searchHighlight: Locator?) {
         val navigator = navigator ?: return
         val marks = annotations
@@ -339,6 +519,7 @@ class EpubReaderActivity : BaseActivity() {
     }
 
     private fun onPageTap(event: TapEvent) {
+        if (touchPausedHandsFree) return
         val state = viewModel.state.value
         val somethingOpen = state.cardOpen || state.panel != null || state.selection != null || state.editingId != null
         if (somethingOpen) {
@@ -354,21 +535,48 @@ class EpubReaderActivity : BaseActivity() {
         val x = event.point.x / view.width
         val y = event.point.y / view.height
         val rightToLeft = navigator?.overflow?.value?.readingProgression == ReadingProgression.RTL
-        when (preferences.tapZones.get()) {
+        // Which way the tap turns the page, or null if it doesn't
+        val turn = when (preferences.tapZones.get()) {
             // Edges don't turn pages that scroll, as a tap near them is usually part of scrolling
             TapZones.EDGES -> when {
-                preferences.scroll.get() -> viewModel.toggleMenu()
-                x < EDGE_ZONE -> turnPage(forward = rightToLeft)
-                x > 1 - EDGE_ZONE -> turnPage(forward = !rightToLeft)
-                else -> viewModel.toggleMenu()
+                preferences.scroll.get() -> null
+                x < EDGE_ZONE -> rightToLeft
+                x > 1 - EDGE_ZONE -> !rightToLeft
+                else -> null
             }
-            TapZones.FORWARD -> if (x in CENTER_ZONE && y in CENTER_ZONE) {
-                viewModel.toggleMenu()
-            } else {
-                turnPage(forward = true)
-            }
-            TapZones.OFF -> viewModel.toggleMenu()
+            TapZones.FORWARD -> true.takeUnless { x in CENTER_ZONE && y in CENTER_ZONE }
+            TapZones.OFF -> null
         }
+
+        val ruler = readingRuler()
+        if (turn != null) {
+            turnPage(forward = turn)
+            if (ruler != null) viewModel.moveRuler(if (turn) ruler.first() else ruler.last())
+            return
+        }
+        if (ruler != null) {
+            val viewTop = IntArray(2).also(view::getLocationInWindow)[1]
+            val tapped = viewTop + event.point.y
+            val centre = ruler.centreAt(state.rulerY ?: ruler.first())
+            if (!ruler.covers(centre, tapped)) {
+                viewModel.moveRuler(tapped)
+                return
+            }
+        }
+        viewModel.toggleMenu()
+    }
+
+    private fun readingRuler(): ReadingRuler? {
+        val lines = preferences.rulerLines.get()
+        val state = viewModel.state.value
+        if (lines <= 0 || state.pageBottom <= state.pageTop) return null
+        val height = rulerHeight(
+            lines = lines,
+            fontSize = preferences.fontSize.get(),
+            lineHeight = preferences.lineHeight.get(),
+            scaledDensity = resources.displayMetrics.density * resources.configuration.fontScale,
+        )
+        return ReadingRuler(state.pageTop.toFloat(), state.pageBottom.toFloat(), height)
     }
 
     private fun turnPage(forward: Boolean) {
@@ -386,16 +594,23 @@ class EpubReaderActivity : BaseActivity() {
         val pageInFront = state.panel == null && state.selection == null && state.editingId == null && !state.cardOpen
         if (!pageInFront) return super.dispatchKeyEvent(event)
 
-        val useVolumeKeys = preferences.volumeKeys.get() && !state.menuVisible
+        // While it reads aloud the volume keys are for the voice
+        val useVolumeKeys = preferences.volumeKeys.get() && !state.menuVisible && state.readAloud?.playing != true
+        val rightToLeft = navigator?.overflow?.value?.readingProgression == ReadingProgression.RTL
         val forward = when (event.keyCode) {
             KeyEvent.KEYCODE_VOLUME_DOWN -> true.takeIf { useVolumeKeys }
             KeyEvent.KEYCODE_VOLUME_UP -> false.takeIf { useVolumeKeys }
-            KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_SPACE -> true
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_PAGE_UP -> false
+            KeyEvent.KEYCODE_DPAD_RIGHT -> !rightToLeft
+            KeyEvent.KEYCODE_DPAD_LEFT -> rightToLeft
+            KeyEvent.KEYCODE_PAGE_DOWN, KeyEvent.KEYCODE_SPACE -> true
+            KeyEvent.KEYCODE_PAGE_UP -> false
             else -> null
         } ?: return super.dispatchKeyEvent(event)
 
-        if (event.action == KeyEvent.ACTION_DOWN) turnPage(forward)
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            viewModel.pauseHandsFree()
+            turnPage(forward)
+        }
         return true
     }
 
@@ -412,6 +627,10 @@ class EpubReaderActivity : BaseActivity() {
                 BookSelectionMenu.Action.Note ->
                     viewModel.startSelection(locator, EpubReaderViewModel.SelectionAction.NOTE)
                 BookSelectionMenu.Action.Copy -> copyToClipboard(text, text)
+                BookSelectionMenu.Action.Wikipedia -> {
+                    val language = viewModel.state.value.publication?.metadata?.languages?.firstOrNull()
+                    selectionMenu.openWikipedia(language, text)
+                }
                 BookSelectionMenu.Action.Search -> {
                     viewModel.search(text)
                     viewModel.openPanel(EpubReaderViewModel.Panel.SEARCH)
@@ -423,7 +642,20 @@ class EpubReaderActivity : BaseActivity() {
 
     private fun run(command: EpubReaderViewModel.Command) {
         when (command) {
-            is EpubReaderViewModel.Command.Go -> navigator?.go(command.locator, animated = false)
+            is EpubReaderViewModel.Command.Go -> {
+                navigator?.go(command.locator, animated = false)
+                // Reading aloud carries on from where the reader jumped to
+                if (viewModel.state.value.readAloud?.playing == true) {
+                    // Paused meanwhile, so the voice can't turn back
+                    viewModel.toggleReadAloud()
+                    lifecycleScope.launch {
+                        delay(JUMP_DELAY)
+                        seekReadAloudToPage()
+                    }
+                }
+            }
+            EpubReaderViewModel.Command.ReadAloud -> lifecycleScope.launch { readAloudHere() }
+            EpubReaderViewModel.Command.ResumeReadAloud -> lifecycleScope.launch { resumeReadAloud() }
             is EpubReaderViewModel.Command.OpenBook ->
                 startActivity(newIntent(this, command.mangaId, command.chapterId))
             is EpubReaderViewModel.Command.Copy -> copyToClipboard(command.text, command.text)
@@ -465,6 +697,7 @@ class EpubReaderActivity : BaseActivity() {
     }
 
     override fun onPause() {
+        viewModel.pauseHandsFree()
         viewModel.saveHistory()
         super.onPause()
     }

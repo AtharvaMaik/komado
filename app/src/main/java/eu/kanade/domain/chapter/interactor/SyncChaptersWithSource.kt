@@ -78,6 +78,7 @@ class SyncChaptersWithSource(
             }
 
         val dbChapters = chapterRepository.getChapterByMangaId(manga.id)
+            .let { if (source.isLocal()) followRenamedFiles(it, sourceChapters) else it }
         val dbChaptersByUrl = dbChapters.associateBy { it.url }
 
         val newChapters = mutableListOf<Chapter>()
@@ -256,5 +257,22 @@ class SyncChaptersWithSource(
         updateManga.awaitUpdateFetchIntervalAndLastUpdate(manga, timeZone, now, fetchWindow, foundRelease)
 
         return added.filterNot { it.url in changedOrDuplicateReadUrls || it.isExcluded() }
+    }
+
+    /**
+     * Gives the chapters whose local file was renamed their new url, so they keep their progress and notes. A file is
+     * taken for a renamed one if it's the only new one called the same as a chapter whose file is gone.
+     */
+    private suspend fun followRenamedFiles(dbChapters: List<Chapter>, sourceChapters: List<Chapter>): List<Chapter> {
+        val sourceUrls = sourceChapters.map { it.url }.toSet()
+        val dbUrls = dbChapters.map { it.url }.toSet()
+        val goneByName = dbChapters.filterNot { it.url in sourceUrls }.groupBy { it.name }
+        val newByName = sourceChapters.filterNot { it.url in dbUrls }.groupBy { it.name }
+        return dbChapters.map { chapter ->
+            val renamed = newByName[chapter.name]?.singleOrNull()
+            if (renamed == null || goneByName[chapter.name]?.singleOrNull() != chapter) return@map chapter
+            chapterRepository.updateUrl(chapter.id, renamed.url)
+            chapter.copy(url = renamed.url)
+        }
     }
 }

@@ -39,6 +39,10 @@ class ChapterRepositoryImpl(
         partialUpdate(*chapterUpdates.toTypedArray())
     }
 
+    override suspend fun updateUrl(id: Long, url: String) {
+        database.chapterQueries.updateUrl(url = url, id = id)
+    }
+
     override suspend fun updateFromRemote(
         removedIds: List<Long>,
         added: List<Chapter>,

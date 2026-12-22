@@ -155,3 +155,8 @@ SET remote_name = :remoteName,
     remote_stats = :remoteStats,
     remote_has_music = :remoteHasMusic
 WHERE id = :id;
+
+updateUrl:
+UPDATE chapter
+SET remote_url = :url
+WHERE id = :id;

@@ -807,6 +807,7 @@
     <string name="book_error_server">The catalog\'s server had a problem. Try again later.</string>
     <string name="book_error_not_catalog">This isn\'t a book catalog. Look for its OPDS address.</string>
     <string name="book_error_too_large">This page of the catalog is too large to open.</string>
+    <string name="book_error_storage">The book couldn\'t be saved. Check that your phone has free space.</string>
     <string name="book_error_not_epub">The downloaded file isn\'t an EPUB book.</string>
     <string name="book_error_import">Couldn\'t add the book to your library.</string>
     <string name="book_nothing_here">Nothing here</string>
@@ -983,6 +984,31 @@
     <string name="book_fonts_too_large">Larger than 30 MB</string>
     <string name="book_fonts_failed">The file couldn\'t be read</string>
     <string name="book_fonts_already_added">Already added as %s</string>
+    <string name="book_read_aloud">Read aloud</string>
+    <string name="book_previous_sentence">Previous sentence</string>
+    <string name="book_next_sentence">Next sentence</string>
+    <string name="book_speed">Speed</string>
+    <string name="book_speed_times">%s×</string>
+    <string name="book_voice">Voice</string>
+    <string name="book_voice_named">%1$s · %2$d</string>
+    <string name="book_sleep_timer">Sleep timer</string>
+    <string name="book_sleep_minutes">%d min</string>
+    <string name="book_sleep_end_of_chapter">End of chapter</string>
+    <string name="book_no_voice">No voice for %s is installed. Add one in your phone\'s text-to-speech settings.</string>
+    <string name="book_tts_failed">Read aloud couldn\'t speak. Check your phone\'s text-to-speech settings.</string>
+    <string name="book_nothing_to_read">There\'s no text to read here</string>
+    <string name="book_auto_scroll">Auto scroll</string>
+    <string name="book_auto_turn">Auto page turn</string>
+    <string name="book_faster">Faster</string>
+    <string name="book_slower">Slower</string>
+    <string name="book_speed_level">Speed %d</string>
+    <string name="book_wikipedia">Wikipedia</string>
+    <string name="book_brightness">Brightness</string>
+    <string name="book_brightness_system">System</string>
+    <string name="book_warmth">Warmth</string>
+    <string name="book_edge_brightness">Drag left edge for brightness</string>
+    <string name="book_ruler">Reading ruler</string>
+    <string name="book_ruler_hint">Tap the page to move it, and tap inside it for the menu.</string>
     <string name="pref_incognito_mode_extension_summary">Pause reading history for extension</string>
     <string name="notification_incognito_text">Disable incognito mode</string>
     <string name="downloaded_only_summary">Filters all entries in your library</string>
@@ -1025,6 +1051,7 @@
     <string name="local_source_help_guide">Local source guide</string>
     <string name="chapter_not_found">Chapter not found</string>
     <string name="local_invalid_format">Invalid chapter format</string>
+    <string name="local_folder_not_found">This entry\'s folder can\'t be found or opened</string>
     <string name="local_filter_order_by">Order by</string>
     <string name="date">Date</string>
 
