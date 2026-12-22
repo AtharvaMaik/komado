@@ -18,6 +18,9 @@ class CategoryTree(val categories: List<Category>) {
 
     fun children(parentId: Long?): List<Category> = childrenByParent[parentId].orEmpty()
 
+    /** The folder [categoryId] is nested in, or null at the top level. */
+    fun parentId(categoryId: Long): Long? = parentIds[categoryId]
+
     /** The folders from the top level down to and including [categoryId]. */
     fun path(categoryId: Long): List<Category> {
         val path = ArrayDeque<Category>()

@@ -94,6 +94,7 @@
     <string name="action_rename_category">Rename category</string>
     <string name="action_move_category">Set categories</string>
     <string name="delete_category_confirmation">Do you wish to delete the category \"%s\"?</string>
+    <string name="category_rules_sub_folders">Choices also apply to the folders inside a category, unless a folder has its own.</string>
     <string name="delete_category">Delete category</string>
     <string name="action_display_categories_as_folders">Show categories as folders</string>
     <string name="action_move_to_folder">Move to folder</string>

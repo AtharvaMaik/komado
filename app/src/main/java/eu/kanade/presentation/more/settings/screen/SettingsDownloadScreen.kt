@@ -135,7 +135,10 @@ data object SettingsDownloadScreen : SearchableSettings {
         if (showDialog) {
             TriStateListDialog(
                 title = stringResource(MR.strings.categories),
-                message = stringResource(MR.strings.pref_download_new_categories_details),
+                message = categoryRulesMessage(
+                    stringResource(MR.strings.pref_download_new_categories_details),
+                    allCategories,
+                ),
                 items = allCategories,
                 initialChecked = included.mapNotNull { id -> allCategories.find { it.id.toString() == id } },
                 initialInversed = excluded.mapNotNull { id -> allCategories.find { it.id.toString() == id } },

@@ -8,6 +8,14 @@ import tachiyomi.domain.category.model.Category
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 
+/** The [details] of a setting by category, with how it treats sub-folders if there are any. */
+@ReadOnlyComposable
+@Composable
+fun categoryRulesMessage(details: String, categories: List<Category>): String {
+    if (categories.none { it.parentId != null }) return details
+    return details + "\n\n" + stringResource(MR.strings.category_rules_sub_folders)
+}
+
 /**
  * Returns a string of categories name for settings subtitle
  */

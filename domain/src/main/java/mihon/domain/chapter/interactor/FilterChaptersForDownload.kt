@@ -2,6 +2,8 @@ package mihon.domain.chapter.interactor
 
 import dev.zacsweers.metro.Inject
 import tachiyomi.domain.category.interactor.GetCategories
+import tachiyomi.domain.category.model.CategoryFilter
+import tachiyomi.domain.category.model.CategoryTree
 import tachiyomi.domain.chapter.interactor.GetChaptersByMangaId
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.download.service.DownloadPreferences
@@ -58,19 +60,12 @@ class FilterChaptersForDownload(
         if (!favorite) return false
 
         val categories = getCategories.await(id).map { it.id }.ifEmpty { listOf(DEFAULT_CATEGORY_ID) }
-        val includedCategories = downloadPreferences.downloadNewChapterCategories.get().map { it.toLong() }
-        val excludedCategories = downloadPreferences.downloadNewChapterCategoriesExclude.get().map { it.toLong() }
-
-        return when {
-            // Default Download from all categories
-            includedCategories.isEmpty() && excludedCategories.isEmpty() -> true
-            // In excluded category
-            categories.any { it in excludedCategories } -> false
-            // Included category not selected
-            includedCategories.isEmpty() -> true
-            // In included category
-            else -> categories.any { it in includedCategories }
-        }
+        val filter = CategoryFilter(
+            tree = CategoryTree(getCategories.await()),
+            included = downloadPreferences.downloadNewChapterCategories.get(),
+            excluded = downloadPreferences.downloadNewChapterCategoriesExclude.get(),
+        )
+        return filter.matches(categories)
     }
 
     companion object {

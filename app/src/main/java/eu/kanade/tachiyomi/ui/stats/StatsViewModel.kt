@@ -23,6 +23,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.TimeZone
+import tachiyomi.domain.category.interactor.GetCategoryTree
+import tachiyomi.domain.category.model.CategoryFilter
 import tachiyomi.domain.history.interactor.GetTotalReadDuration
 import tachiyomi.domain.library.model.LibraryManga
 import tachiyomi.domain.library.service.LibraryPreferences
@@ -45,6 +47,7 @@ import java.util.Locale
 class StatsViewModel(
     private val downloadManager: DownloadManager,
     private val getLibraryManga: GetLibraryManga,
+    private val getCategoryTree: GetCategoryTree,
     private val getTotalReadDuration: GetTotalReadDuration,
     private val getTracksPerManga: GetTracksPerManga,
     private val preferences: LibraryPreferences,
@@ -113,16 +116,16 @@ class StatsViewModel(
         }
     }
 
-    private fun getGlobalUpdateItemCount(libraryManga: List<LibraryManga>): Int {
-        val includedCategories = preferences.updateCategories.get().map { it.toLong() }
-        val excludedCategories = preferences.updateCategoriesExclude.get().map { it.toLong() }
+    private suspend fun getGlobalUpdateItemCount(libraryManga: List<LibraryManga>): Int {
+        val filter = CategoryFilter(
+            tree = getCategoryTree.await(),
+            included = preferences.updateCategories.get(),
+            excluded = preferences.updateCategoriesExclude.get(),
+        )
         val updateRestrictions = preferences.autoUpdateMangaRestrictions.get()
 
-        return libraryManga.filter {
-            val included = includedCategories.isEmpty() || it.categories.intersect(includedCategories).isNotEmpty()
-            val excluded = it.categories.intersect(excludedCategories).isNotEmpty()
-            included && !excluded
-        }
+        return libraryManga
+            .filter { filter.matches(it.categories) }
             .fastCountNot {
                 (MANGA_NON_COMPLETED in updateRestrictions && it.manga.status == MangaStatus.Completed) ||
                     (MANGA_HAS_UNREAD in updateRestrictions && it.unreadCount != 0L) ||

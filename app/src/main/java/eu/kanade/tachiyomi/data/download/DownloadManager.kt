@@ -25,6 +25,8 @@ import tachiyomi.core.common.storage.extension
 import tachiyomi.core.common.util.system.ImageUtil
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.category.interactor.GetCategories
+import tachiyomi.domain.category.model.CategoryFilter
+import tachiyomi.domain.category.model.CategoryTree
 import tachiyomi.domain.chapter.interactor.GetChapter
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.download.service.DownloadPreferences
@@ -425,15 +427,19 @@ class DownloadManager(
 
     private suspend fun getChaptersToDelete(chapters: List<Chapter>, manga: Manga): List<Chapter> {
         // Retrieve the categories that are set to exclude from being deleted on read
-        val categoriesToExclude = downloadPreferences.removeExcludeCategories.get().map(String::toLong)
+        val deletionFilter = CategoryFilter(
+            tree = CategoryTree(getCategories.await()),
+            included = emptySet(),
+            excluded = downloadPreferences.removeExcludeCategories.get(),
+        )
 
         val categoriesForManga = getCategories.await(manga.id)
             .map { it.id }
-            .ifEmpty { listOf(0) }
-        val filteredCategoryManga = if (categoriesForManga.intersect(categoriesToExclude).isNotEmpty()) {
-            chapters.filterNot { it.read }
-        } else {
+            .ifEmpty { listOf(0L) }
+        val filteredCategoryManga = if (deletionFilter.matches(categoriesForManga)) {
             chapters
+        } else {
+            chapters.filterNot { it.read }
         }
 
         return if (!downloadPreferences.removeBookmarkedChapters.get()) {

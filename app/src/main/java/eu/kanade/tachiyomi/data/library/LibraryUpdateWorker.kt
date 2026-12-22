@@ -50,7 +50,9 @@ import mihon.domain.source.interactor.UpdateMangaFromRemote
 import tachiyomi.core.common.i18n.stringResource
 import tachiyomi.core.common.preference.getAndSet
 import tachiyomi.core.common.util.system.logcat
+import tachiyomi.domain.category.interactor.GetCategoryTree
 import tachiyomi.domain.category.model.Category
+import tachiyomi.domain.category.model.CategoryFilter
 import tachiyomi.domain.chapter.model.Chapter
 import tachiyomi.domain.chapter.model.NoChaptersException
 import tachiyomi.domain.library.model.LibraryManga
@@ -93,6 +95,8 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
     @Inject private lateinit var downloadManager: DownloadManager
 
     @Inject private lateinit var getLibraryManga: GetLibraryManga
+
+    @Inject private lateinit var getCategoryTree: GetCategoryTree
 
     @Inject private lateinit var getManga: GetManga
 
@@ -170,14 +174,12 @@ class LibraryUpdateWorker(private val context: Context, workerParams: WorkerPara
         val listToUpdate = if (categoryIds.isNotEmpty()) {
             libraryManga.filter { manga -> manga.categories.any { it in categoryIds } }
         } else {
-            val includedCategories = libraryPreferences.updateCategories.get().map { it.toLong() }
-            val excludedCategories = libraryPreferences.updateCategoriesExclude.get().map { it.toLong() }
-
-            libraryManga.filter {
-                val included = includedCategories.isEmpty() || it.categories.intersect(includedCategories).isNotEmpty()
-                val excluded = it.categories.intersect(excludedCategories).isNotEmpty()
-                included && !excluded
-            }
+            val filter = CategoryFilter(
+                tree = getCategoryTree.await(),
+                included = libraryPreferences.updateCategories.get(),
+                excluded = libraryPreferences.updateCategoriesExclude.get(),
+            )
+            libraryManga.filter { filter.matches(it.categories) }
         }
 
         val restrictions = libraryPreferences.autoUpdateMangaRestrictions.get()
