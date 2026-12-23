@@ -52,7 +52,7 @@ body:
       label: Komado version
       description: You can find your Komado version in **More → About**.
       placeholder: |
-        Example: "0.21.6"
+        Example: "0.21.7"
     validations:
       required: true
 
